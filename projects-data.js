@@ -565,6 +565,148 @@ window.PROJECTS_DATA = [
     }
   },
   {
+    slug: "jsm-portal-jql",
+    name: "JSM Portal JQL Search",
+    shortTitle: "JSM Portal JQL Search & Reporting",
+    tagline: "Lets portal-only JSM customers run scoped JQL queries, save filters, and build multi-gadget reporting dashboards without needing a Jira license.",
+    platform: "Jira Service Management",
+    category: "jira",
+    badge: "JSM PORTAL · FORGE · REPORTING",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: false,
+    shortDesc:
+      "Enables unlicensed JSM portal customers to run JQL searches, save/share filters, and build chart dashboards—strictly scoped to their organization's issue security levels.",
+    chips: ["JSM Customer Portal", "Scoped JQL Engine", "Custom Dashboards", "View-As & Publishing"],
+    screenshot: "assets/screenshots/jsm-portal-jql.png",
+    screenshotCaption:
+      "Fullscreen Reporting modal launched from the JSM portal user menu showing Quick Search JQL bar, saved filters, organization view-as selector, and Filter Results table.",
+    telemetry: [
+      { label: "Platform", value: "JSM Customer Portal & Jira Admin Page" },
+      { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI + UI Kit" },
+      { label: "Access Control", value: "Org-Scoped JQL Wrapper & Double-Check" },
+      { label: "Reporting", value: "Up to 12 Gadgets · Tables & 6 Chart Types" }
+    ],
+    businessCase: {
+      headline: "Give enterprise JSM portal customers real JQL search and dashboard reporting without buying Jira agent licenses.",
+      problem:
+        "Portal-only customers in Jira Service Management cannot run JQL, build saved filters, or view multi-chart dashboards—forcing support teams to export spreadsheets manually for every client review.",
+      solution:
+        "JSM Portal JQL Search adds a fullscreen Reporting hub to the portal user menu where customers run JQL, save or share filters, and create up to 12-gadget dashboards, while the backend strictly enforces organization-to-security-level isolation.",
+      outcomes: [
+        "Eliminates manual CSV/Excel reporting requests from enterprise JSM portal customers.",
+        "Enforces strict tenant isolation: JQL injection is blocked and every returned ticket is re-verified server-side.",
+        "Supports Author organizations ('View as organization' + cross-org dashboard publishing) with full Forge audit logs."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Resolve Caller Organization Scope",
+        detail: "Looks up the customer's JSM organization memberships (and optional dedicated-user permission mappings stored in Forge secret storage)."
+      },
+      {
+        step: "02",
+        title: "Wrap & Validate Customer JQL",
+        detail: "Rejects unbalanced parentheses/quotes, wraps customer JQL inside project + matching security-level clauses, and re-checks every returned issue."
+      },
+      {
+        step: "03",
+        title: "Fullscreen Reporting & Saved Filters",
+        detail: "Launches a fullscreen Custom UI modal from the portal user menu with Quick Search, server-sorted paginated tables, and personal/org/preset filters."
+      },
+      {
+        step: "04",
+        title: "Dashboards, Charts & Author View-As",
+        detail: "Renders pie, donut, bar, stacked, and created-vs-resolved gadgets while letting authorized authors preview and publish dashboards per organization."
+      }
+    ],
+    modules: [
+      { key: "jql-portal-menu", type: "jiraServiceManagement:portalUserMenuAction", role: "Launches fullscreen Reporting Custom UI for portal customers" },
+      { key: "jql-portal-admin", type: "jira:adminPage", role: "Configures searchable projects, org mappings, fields & presets" },
+      { key: "src/lib/jql.js", type: "Security Wrapper", role: "Enforces org-to-security-level JQL scoping & result verification" },
+      { key: "Forge KVS + Secret Store", type: "storage:app", role: "Stores filters, dashboards & encrypted mapping tokens (kvs.setSecret)" }
+    ],
+    securityPosture:
+      "Every search, chart, and read-only ticket detail runs through server-side organization/security-level enforcement and fails closed on missing or revoked mapping tokens. View-as and publish actions write AUDIT entries to Forge logs.",
+    contactTopic: "ScriptRunner, Backbone Sync & REST APIs",
+    i18n: {
+      de: {
+        shortTitle: "JSM Portal JQL Search & Reporting",
+        tagline: "Ermöglicht JSM-Portalkunden ohne Jira-Lizenz sichere JQL-Abfragen, gespeicherte Filter und Multi-Gadget-Dashboards direkt im Kundenportal.",
+        platform: "Jira Service Management",
+        badge: "JSM PORTAL · FORGE · REPORTING",
+        shortDesc: "Ermöglicht unlizenzierten JSM-Portalkunden JQL-Suchen, geteilte Filter und Diagramm-Dashboards – strikt begrenzt auf die Issue-Security-Level ihrer Organisation.",
+        screenshotCaption: "Vollbild-Reporting-Modal aus dem JSM-Portal-Benutzermenü mit Quick-Search-JQL-Leiste, gespeicherten Filtern, View-as-Auswahl und Ergebnistabelle.",
+        telemetry: [
+          { label: "Plattform", value: "JSM Kundenportal & Jira Admin Page" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI + UI Kit" },
+          { label: "Zugriffskontrolle", value: "Org-gescopte JQL-Kapselung & Doppelprüfung" },
+          { label: "Reporting", value: "Bis 12 Gadgets · Tabellen & 6 Diagrammtypen" }
+        ],
+        businessCase: {
+          headline: "Enterprise-JSM-Portalkunden echtes JQL-Reporting bieten – ganz ohne teure Jira-Agent-Lizenzen.",
+          problem: "Reine Portalkunden in Jira Service Management können weder JQL ausführen noch eigene Filter oder Diagramm-Dashboards bauen – Support-Teams müssen daher ständig manuell Tabellen exportieren.",
+          solution: "JSM Portal JQL Search ergänzt das Portal-Benutzermenü um ein Vollbild-Reporting-Hub für JQL, gespeicherte Filter und Dashboards (bis 12 Gadgets), während das Backend strikt nach Organisation und Security-Level filtert.",
+          outcomes: [
+            "Eliminiert manuelle CSV-/Excel-Report-Anfragen von Enterprise-Portalkunden.",
+            "Erzwingt strikte Mandantentrennung: JQL-Ausbrüche werden blockiert und jedes Ticket serverseitig nachgeprüft.",
+            "Unterstützt Author-Organisationen ('View as organization' & Publishing) mit vollständigen AUDIT-Logs."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Organisations-Scope auflösen", detail: "Ermittelt die JSM-Organisationsmitgliedschaften des Nutzers sowie optionale dedizierte Benutzer-Mappings aus dem Forge Secret Store." },
+          { step: "02", title: "Kunden-JQL prüfen & kapseln", detail: "Blockiert unausgeglichene Klammern/Anführungszeichen, kapselt JQL in Projekt- und Security-Level-Regeln und prüft jedes Ergebnis erneut." },
+          { step: "03", title: "Vollbild-Reporting & Filter", detail: "Öffnet ein Vollbild-Custom-UI-Modal mit Quick Search, serverseitig sortierten Tabellen sowie persönlichen, Org- und Admin-Filtern." },
+          { step: "04", title: "Dashboards, Charts & View-As", detail: "Zeigt Pie-, Donut-, Balken-, Stacked- und Created-vs-Resolved-Charts und erlaubt berechtigten Autoren das Publizieren pro Organisation." }
+        ],
+        modules: [
+          { key: "jql-portal-menu", type: "jiraServiceManagement:portalUserMenuAction", role: "Startet Vollbild-Reporting-UI für Portalkunden" },
+          { key: "jql-portal-admin", type: "jira:adminPage", role: "Konfiguriert Projekte, Org-Mappings, Felder & Vorlagen" },
+          { key: "src/lib/jql.js", type: "Security-Wrapper", role: "Erzwingt Org-zu-Security-Level-Scoping & Ergebnisprüfung" },
+          { key: "Forge KVS + Secret Store", type: "storage:app", role: "Speichert Filter, Dashboards & verschlüsselte Mapping-Tokens" }
+        ],
+        securityPosture: "Jede Suche, jedes Diagramm und jede Ticket-Detailansicht läuft durch serverseitige Organisations- und Security-Level-Prüfungen (Fail-Closed bei ungültigen Tokens) inklusive AUDIT-Logging."
+      },
+      it: {
+        shortTitle: "JSM Portal JQL Search & Reporting",
+        tagline: "Permette ai clienti del portale JSM senza licenza Jira di eseguire query JQL, salvare filtri e creare dashboard di reportistica.",
+        platform: "Jira Service Management",
+        badge: "PORTALE JSM · FORGE · REPORTING",
+        shortDesc: "Consente ai clienti JSM senza licenza di eseguire ricerche JQL, salvare/condividere filtri e costruire dashboard con grafici, isolati rigidamente per organizzazione.",
+        screenshotCaption: "Modale Reporting a schermo intero aperto dal menu utente del portale JSM con barra JQL Quick Search, filtri salvati, selettore View-as e tabella risultati.",
+        telemetry: [
+          { label: "Piattaforma", value: "Portale Clienti JSM & Jira Admin Page" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI + UI Kit" },
+          { label: "Controllo Accessi", value: "Wrapper JQL per Org & Doppia Verifica" },
+          { label: "Reportistica", value: "Fino a 12 Gadget · Tabelle & 6 Tipi Grafici" }
+        ],
+        businessCase: {
+          headline: "Offrire ai clienti enterprise del portale JSM vere ricerche JQL e dashboard senza acquistare licenze Jira agent.",
+          problem: "I clienti solo-portale in Jira Service Management non possono eseguire JQL, salvare filtri o creare dashboard grafiche, costringendo i team di supporto a esportare manualmente fogli di calcolo.",
+          solution: "JSM Portal JQL Search aggiunge un hub Reporting a schermo intero nel menu utente del portale con JQL, filtri condivisibili e dashboard fino a 12 gadget, applicando lato server l'isolamento tra organizzazione e issue security level.",
+          outcomes: [
+            "Elimina le richieste manuali di export CSV/Excel da parte dei clienti enterprise del portale.",
+            "Garantisce isolamento rigoroso: blocca tentativi di JQL injection e riverifica ogni ticket lato server.",
+            "Supporta organizzazioni Author ('View as organization' e pubblicazione multi-org) con log AUDIT completi."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Risoluzione Scope Organizzazione", detail: "Recupera le organizzazioni JSM del chiamante e le eventuali mappature con utenti dedicati salvate nel Secret Store di Forge." },
+          { step: "02", title: "Validazione & Wrapping JQL", detail: "Rifiuta parentesi o virgolette non bilanciate, incapsula la JQL nei vincoli di progetto/security level e ricontrolla ogni issue." },
+          { step: "03", title: "Reporting Fullscreen & Filtri", detail: "Avvia un modale Custom UI a schermo intero con Quick Search, tabelle paginate/ordinate lato server e filtri personali o condivisi." },
+          { step: "04", title: "Dashboard, Grafici & View-As", detail: "Mostra grafici torta, ciambella, barre, stacked e created-vs-resolved consentendo agli autori di pubblicare viste per organizzazione." }
+        ],
+        modules: [
+          { key: "jql-portal-menu", type: "jiraServiceManagement:portalUserMenuAction", role: "Apre la Custom UI Reporting fullscreen per i clienti del portale" },
+          { key: "jql-portal-admin", type: "jira:adminPage", role: "Configura progetti, mappature org, campi approvati e preset" },
+          { key: "src/lib/jql.js", type: "Wrapper Sicurezza", role: "Applica scoping org/security-level e verifica ogni risultato" },
+          { key: "Forge KVS + Secret Store", type: "storage:app", role: "Salva filtri, dashboard e token cifrati (kvs.setSecret)" }
+        ],
+        securityPosture: "Ogni ricerca, grafico e vista ticket passa attraverso controlli lato server di organizzazione e security level (fail-closed su token revocati) con tracciamento AUDIT nei log Forge."
+      }
+    }
+  },
+  {
     slug: "jira-announcer",
     name: "Jira Announcer",
     shortTitle: "Jira Announcer (Forge)",
