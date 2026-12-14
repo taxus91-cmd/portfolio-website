@@ -1,0 +1,982 @@
+/* =========================================================================
+   HOME PAGE LOGIC (index.html)
+   Depends on projects-data.js, i18n.js, and shared-ui.js
+   ========================================================================= */
+
+/* =========================================================================
+   1. CV ROLES, ECOSYSTEM NODES & DEMO AUTOMATION DATA (EN / DE / IT)
+   ========================================================================= */
+const ROLES = [
+  {
+    id: "sg",
+    title: {
+      en: "Application Manager",
+      de: "Application Manager",
+      it: "Application Manager"
+    },
+    company: "Scientific Games",
+    city: { en: "Vienna", de: "Wien", it: "Vienna" },
+    period: { en: "August 2025 – Current", de: "August 2025 – Aktuell", it: "Agosto 2025 – Attuale" },
+    startYear: 2025 + 7 / 12,
+    endYear: 2026 + 11 / 12,
+    bullets: {
+      en: [
+        "Enterprise Platform Administration: Administer and maintain Atlassian products, including Confluence Cloud and Jira Data Center, alongside core system interfaces.",
+        "System Integrations: Architect, build, and maintain custom and backbone integrations utilizing ScriptRunner and mail interfaces for Jira Data Center.",
+        "Cloud Migration Co-Lead: Co-lead the enterprise Jira Cloud migration, overseeing technical due diligence, architectural reviews, and legal/regulatory compliance.",
+        "Add-on & Integration Lifecycle: Scope, evaluate, and test new add-ons and custom extensions to expand platform capabilities.",
+        "Testing & Sandbox Environments: Configure, tailor, and maintain dedicated sandbox and testing environments across Jira and Confluence.",
+        "Platform Security & Availability: Direct architectural reviews and resolve complex technical defects to ensure robust platform security and availability.",
+        "Stakeholder Management: Collaborate with internal teams and external vendors to align technical requirements with business goals."
+      ],
+      de: [
+        "Enterprise-Plattform-Administration: Verwaltung und Betrieb von Atlassian-Produkten (Confluence Cloud, Jira Data Center) sowie zentralen Systemschnittstellen.",
+        "Systemintegrationen: Konzeption, Entwicklung und Wartung von ScriptRunner-, Backbone-Sync- und Mail-Schnittstellen für Jira Data Center.",
+        "Cloud Migration Co-Lead: Co-Leitung der Enterprise-Jira-Cloud-Migration inklusive technischer Due Diligence, Architektur-Reviews und Compliance.",
+        "Add-on- & Integrations-Lifecycle: Bewertung, Evaluierung und Testing neuer Marketplace-Add-ons und eigener Erweiterungen.",
+        "Test- & Sandbox-Umgebungen: Aufbau und Pflege dedizierter Sandbox-Umgebungen für Jira und Confluence.",
+        "Plattformsicherheit & Verfügbarkeit: Leitung von Architektur-Reviews und Lösung komplexer Störungen für höchste Betriebssicherheit.",
+        "Stakeholder-Management: Abstimmung technischer Anforderungen zwischen internen Teams und externen Partnern."
+      ],
+      it: [
+        "Amministrazione Piattaforma Enterprise: Gestione e manutenzione dei prodotti Atlassian, inclusi Confluence Cloud e Jira Data Center, e relative interfacce core.",
+        "Integrazioni di Sistema: Progettazione e manutenzione di integrazioni custom, Backbone Sync, ScriptRunner e interfacce email per Jira Data Center.",
+        "Co-Lead Migrazione Cloud: Co-guida della migrazione enterprise a Jira Cloud, curando due diligence tecnica, review architetturali e conformità normativa.",
+        "Ciclo di Vita Add-on & Integrazioni: Valutazione e test di nuovi add-on ed estensioni personalizzate.",
+        "Ambienti Test & Sandbox: Configurazione e manutenzione di sandbox dedicate per Jira e Confluence.",
+        "Sicurezza & Disponibilità: Guida di review architetturali e risoluzione di difetti complessi per garantire sicurezza e continuità operativa.",
+        "Gestione Stakeholder: Collaborazione con team interni e fornitori esterni per allineare requisiti tecnici e obiettivi aziendali."
+      ]
+    }
+  },
+  {
+    id: "pivot-dir",
+    title: {
+      en: "Director - Consulting Services (Contractor)",
+      de: "Director - Consulting Services (Contractor)",
+      it: "Director - Consulting Services (Contractor)"
+    },
+    company: "Pivot88",
+    city: { en: "Vienna", de: "Wien", it: "Vienna" },
+    period: { en: "March 2023 – August 2025", de: "März 2023 – August 2025", it: "Marzo 2023 – Agosto 2025" },
+    startYear: 2023 + 2 / 12,
+    endYear: 2025 + 7 / 12,
+    bullets: {
+      en: [
+        "Division Leadership & Agile Transition: Led the Agile transformation for the Consulting Division, establishing operational frameworks and client onboarding curricula.",
+        "KPI & Financial Performance: Managed a $1M annual division budget across 16 staff members (>97% CSAT, >80% billability, >95% retention, 50% YoY upsell).",
+        "Go-to-Market & Client Engagement: Directed pre- and post-sales strategies for enterprise accounts, driving platform adoption and expansion.",
+        "Talent Acquisition & Management: Conducted hiring, onboarding, and performance evaluations for team members to scale delivery capabilities."
+      ],
+      de: [
+        "Bereichsleitung & Agile Transformation: Leitung der agilen Transformation der Consulting-Division inklusive operativer Frameworks und Onboarding-Curricula.",
+        "KPI- & Finanzverantwortung: Steuerung eines $1M-Jahresbudgets für 16 Mitarbeitende (>97 % CSAT, >80 % Auslastung, >95 % Retention, 50 % YoY-Upsell).",
+        "Go-to-Market & Kundenbetreuung: Steuerung von Pre- und Post-Sales-Strategien für Enterprise-Kunden zur Steigerung der Plattform-Adoption.",
+        "Recruiting & Teamführung: Einstellung, Einarbeitung und Leistungsbewertung zum Ausbau der Delivery-Kapazitäten."
+      ],
+      it: [
+        "Leadership di Divisione & Transizione Agile: Guida della trasformazione Agile per la divisione Consulting, definendo framework operativi e percorsi di onboarding.",
+        "KPI & Performance Finanziaria: Gestione di un budget annuo di $1M su 16 risorse (>97% CSAT, >80% billability, >95% retention, 50% YoY upsell).",
+        "Go-to-Market & Clienti Enterprise: Direzione delle strategie pre e post-vendita per aumentare adozione ed espansione sugli account enterprise.",
+        "Recruiting & Gestione Team: Selezione, onboarding e valutazioni di performance per scalare le capacità di delivery."
+      ]
+    }
+  },
+  {
+    id: "pivot-po",
+    title: {
+      en: "Product Owner – Training Suite",
+      de: "Product Owner – Training Suite",
+      it: "Product Owner – Training Suite"
+    },
+    company: "Pivot88",
+    city: { en: "Vienna", de: "Wien", it: "Vienna" },
+    period: { en: "July 2022 – March 2023", de: "Juli 2022 – März 2023", it: "Luglio 2022 – Marzo 2023" },
+    startYear: 2022 + 6 / 12,
+    endYear: 2023 + 2 / 12,
+    bullets: {
+      en: [
+        "Product Strategy & Backlog: Managed the product roadmap and Jira backlog, leading cross-functional delivery of new features and client UAT.",
+        "Client Requirements & Scoping: Conducted scoping sessions for enterprise client requirements and served as the primary product SME.",
+        "Onboarding & Asset Creation: Authored and produced multimedia onboarding initiatives and technical documentation for new users."
+      ],
+      de: [
+        "Produktstrategie & Backlog: Verwaltung der Produkt-Roadmap und des Jira-Backlogs sowie bereichsübergreifende Auslieferung und Kunden-UAT.",
+        "Anforderungsanalyse & Scoping: Durchführung von Scoping-Workshops für Enterprise-Kunden als zentraler Product SME.",
+        "Onboarding & Dokumentation: Erstellung multimedialer Onboarding-Formate und technischer Dokumentationen."
+      ],
+      it: [
+        "Strategia di Prodotto & Backlog: Gestione della roadmap e del backlog Jira, guidando il rilascio cross-funzionale di nuove funzionalità e UAT clienti.",
+        "Raccolta Requisiti & Scoping: Conduzione di sessioni di scoping per clienti enterprise come Product SME principale.",
+        "Onboarding & Documentazione: Creazione di percorsi multimediali di onboarding e documentazione tecnica."
+      ]
+    }
+  },
+  {
+    id: "tricentis",
+    title: {
+      en: "Lead Instructional Designer",
+      de: "Lead Instructional Designer",
+      it: "Lead Instructional Designer"
+    },
+    company: "Tricentis GmbH",
+    city: { en: "Vienna", de: "Wien", it: "Vienna" },
+    period: { en: "April 2018 – June 2022", de: "April 2018 – Juni 2022", it: "Aprile 2018 – Giugno 2022" },
+    startYear: 2018 + 3 / 12,
+    endYear: 2022 + 5 / 12,
+    bullets: {
+      en: [
+        "Global Agile Leadership: Served as Scrum Master and Product Owner for development teams across EMEA, APAC, and AMS.",
+        "LMS Architecture & Administration: Managed platform architecture and administration for CSOD and Teachable, co-leading global LMS selection.",
+        "Strategy & Organizational Transformation: Designed blended learning frameworks and authored materials to drive enterprise Agile transitions."
+      ],
+      de: [
+        "Globale Agile-Führung: Scrum Master und Product Owner für Entwicklungsteams in EMEA, APAC und AMS.",
+        "LMS-Architektur & Administration: Plattform-Architektur und Betrieb für CSOD und Teachable sowie Co-Leitung der globalen LMS-Auswahl.",
+        "Strategie & Transformation: Konzeption von Blended-Learning-Frameworks zur Unterstützung unternehmensweiter Agile-Transformationen."
+      ],
+      it: [
+        "Leadership Agile Globale: Scrum Master e Product Owner per team di sviluppo in EMEA, APAC e AMS.",
+        "Architettura & Amministrazione LMS: Gestione architetturale e amministrativa per CSOD e Teachable, co-guidando la selezione LMS globale.",
+        "Strategia & Trasformazione: Progettazione di framework di apprendimento blended per supportare la transizione Agile aziendale."
+      ]
+    }
+  },
+  {
+    id: "tcs",
+    title: {
+      en: "Service Delivery Manager",
+      de: "Service Delivery Manager",
+      it: "Service Delivery Manager"
+    },
+    company: "Tata Consultancy Services",
+    city: { en: "Budapest", de: "Budapest", it: "Budapest" },
+    period: { en: "January 2016 – March 2018", de: "Januar 2016 – März 2018", it: "Gennaio 2016 – Marzo 2018" },
+    startYear: 2016,
+    endYear: 2018 + 2 / 12,
+    bullets: {
+      en: [
+        "Operations & SLA Management: Oversaw regional training, quality, schedules, and SLA compliance across two European locations.",
+        "Cross-Functional Team Leadership: Directed a 50-person multicultural organization, coaching team leads and optimizing team structures.",
+        "Incident & Process Management: Led crisis, outage, and change management protocols while driving regional productivity initiatives."
+      ],
+      de: [
+        "Operations & SLA-Management: Verantwortung für Training, Qualität, Einsatzplanung und SLA-Einhaltung an zwei europäischen Standorten.",
+        "Multikulturelle Teamführung: Leitung einer 50-köpfigen Organisation inklusive Coaching von Teamleads und Strukturoptimierung.",
+        "Incident- & Prozessmanagement: Steuerung von Krisen-, Ausfall- und Change-Protokollen sowie regionalen Produktivitätsinitiativen."
+      ],
+      it: [
+        "Operations & Gestione SLA: Supervisione di formazione, qualità, pianificazione e conformità SLA su due sedi europee.",
+        "Leadership Multiculturale: Direzione di un'organizzazione di 50 persone, coaching dei team lead e ottimizzazione dei processi.",
+        "Incident & Change Management: Gestione di crisi, disservizi, change protocol e iniziative regionali di produttività."
+      ]
+    }
+  }
+];
+
+const DEFAULT_NODES = [
+  {
+    id: "jira-dc",
+    label: "Jira Data Center",
+    cat: "Atlassian",
+    x: 145,
+    y: 78,
+    detail: {
+      en: "Enterprise administration, core system interfaces, security, availability, and defect resolution at Scientific Games (Vienna).",
+      de: "Enterprise-Administration, Kernschnittstellen, Sicherheit, Verfügbarkeit und Störungsbehebung bei Scientific Games (Wien).",
+      it: "Amministrazione enterprise, interfacce core, sicurezza, disponibilità e risoluzione difetti in Scientific Games (Vienna)."
+    }
+  },
+  {
+    id: "conf-cloud",
+    label: "Confluence Cloud",
+    cat: "Atlassian",
+    x: 325,
+    y: 62,
+    detail: {
+      en: "Enterprise knowledge platform administration, governance, and dedicated sandbox testing alongside Jira DC.",
+      de: "Administration der Wissensplattform, Governance und dediziertes Sandbox-Testing parallel zu Jira DC.",
+      it: "Amministrazione della piattaforma documentale, governance e ambienti sandbox dedicati insieme a Jira DC."
+    }
+  },
+  {
+    id: "cloud-mig",
+    label: "Cloud Migration",
+    cat: "Atlassian",
+    x: 245,
+    y: 145,
+    detail: {
+      en: "Cloud Migration Co-Lead overseeing technical due diligence, architectural reviews, and legal/regulatory compliance.",
+      de: "Co-Lead für Cloud-Migration inklusive technischer Due Diligence, Architektur-Reviews und regulatorischer Compliance.",
+      it: "Co-Lead della migrazione Cloud con focus su due diligence tecnica, review architetturali e conformità normativa."
+    }
+  },
+  {
+    id: "sandbox",
+    label: "Sandbox & UAT",
+    cat: "Atlassian",
+    x: 92,
+    y: 170,
+    detail: {
+      en: "Dedicated Jira and Confluence testing environments plus client UAT leadership from Pivot88.",
+      de: "Dedizierte Jira- und Confluence-Testumgebungen sowie Leitung von Kunden-UATs bei Pivot88.",
+      it: "Ambienti di test e sandbox dedicati per Jira e Confluence, oltre alla guida UAT clienti in Pivot88."
+    }
+  },
+  {
+    id: "addons",
+    label: "Add-on & Forge",
+    cat: "Atlassian",
+    x: 415,
+    y: 132,
+    detail: {
+      en: "Built 6 Jira & Confluence Forge apps (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira & Confluence Announcers).",
+      de: "6 eigene Jira- & Confluence-Forge-Apps entwickelt (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira & Confluence Announcer).",
+      it: "Sviluppate 6 app Forge per Jira e Confluence (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira & Confluence Announcer)."
+    }
+  },
+  {
+    id: "scriptrunner",
+    label: "ScriptRunner",
+    cat: "Integrations",
+    x: 560,
+    y: 78,
+    detail: {
+      en: "Custom automation and integration logic built and maintained for Jira Data Center, plus a native Forge replacement showcase.",
+      de: "Eigene Automatisierungs- und Integrationslogik für Jira Data Center sowie eine native Forge-Ersatzlösung.",
+      it: "Logica di automazione e integrazione sviluppata per Jira Data Center, oltre a una suite sostitutiva nativa su Forge."
+    }
+  },
+  {
+    id: "backbone",
+    label: "Backbone Sync",
+    cat: "Integrations",
+    x: 660,
+    y: 158,
+    detail: {
+      en: "Cross-instance issue synchronization and structured field mapping across partner teams.",
+      de: "Instanzübergreifende Issue-Synchronisation und strukturiertes Feld-Mapping zwischen Partner-Teams.",
+      it: "Sincronizzazione delle issue tra istanze diverse e mappatura strutturata dei campi tra team partner."
+    }
+  },
+  {
+    id: "rest-apis",
+    label: "REST APIs",
+    cat: "Integrations",
+    x: 525,
+    y: 185,
+    detail: {
+      en: "API-driven integrations connecting Atlassian tools, external services, and scheduled automation scripts.",
+      de: "API-gestützte Integrationen zwischen Atlassian-Tools, externen Diensten und geplanten Automatisierungen.",
+      it: "Integrazioni basate su API tra strumenti Atlassian, servizi esterni e script schedulati."
+    }
+  },
+  {
+    id: "mail-if",
+    label: "Mail Interfaces",
+    cat: "Integrations",
+    x: 645,
+    y: 248,
+    detail: {
+      en: "Inbound and outbound mail interface configuration for Jira Data Center workflows.",
+      de: "Ein- und ausgehende Mail-Schnittstellen für Jira-Data-Center-Workflows.",
+      it: "Configurazione di interfacce email in ingresso e uscita per i workflow di Jira Data Center."
+    }
+  },
+  {
+    id: "agile",
+    label: "Agile / Scrum",
+    cat: "Delivery",
+    x: 140,
+    y: 268,
+    detail: {
+      en: "CSM & CSPO certified; Scrum Master & PO across EMEA, APAC, and AMS (Tricentis) and Consulting Agile transformation (Pivot88).",
+      de: "CSM- & CSPO-zertifiziert; Scrum Master & PO in EMEA, APAC und AMS (Tricentis) sowie Agile-Transformation bei Pivot88.",
+      it: "Certificato CSM e CSPO; Scrum Master e PO tra EMEA, APAC e AMS (Tricentis) e trasformazione Agile in Pivot88."
+    }
+  },
+  {
+    id: "istqb",
+    label: "ISTQB QA",
+    cat: "Delivery",
+    x: 265,
+    y: 245,
+    detail: {
+      en: "ISTQB Foundations certified; structured UAT, defect triage, and SLA quality control.",
+      de: "ISTQB-Foundations-zertifiziert; strukturiertes UAT, Defect-Triage und SLA-Qualitätssicherung.",
+      it: "Certificato ISTQB Foundations; UAT strutturati, triage difetti e controllo qualità SLA."
+    }
+  },
+  {
+    id: "stakeholders",
+    label: "Stakeholder Mgmt",
+    cat: "Delivery",
+    x: 205,
+    y: 342,
+    detail: {
+      en: "Directed $1M budget / 16 staff at Pivot88 (>97% CSAT) and 50-person team at TCS Budapest.",
+      de: "$1M-Budget / 16 Mitarbeitende bei Pivot88 (>97 % CSAT) und 50-köpfiges Team bei TCS Budapest geführt.",
+      it: "Gestione budget da $1M / 16 persone in Pivot88 (>97% CSAT) e team di 50 persone in TCS Budapest."
+    }
+  },
+  {
+    id: "csod",
+    label: "CSOD LMS",
+    cat: "Delivery",
+    x: 78,
+    y: 342,
+    detail: {
+      en: "CSOD and Teachable LMS architecture and administration at Tricentis GmbH.",
+      de: "Architektur und Administration von CSOD und Teachable LMS bei der Tricentis GmbH.",
+      it: "Architettura e amministrazione delle piattaforme LMS CSOD e Teachable in Tricentis GmbH."
+    }
+  },
+  {
+    id: "job-bot",
+    label: "Job Searcher",
+    cat: "Branching Out",
+    x: 415,
+    y: 278,
+    detail: {
+      en: "Scheduled daily Hermes cron pipeline scraping LinkedIn, karriere.at, and Indeed into SQLite with scoring and HTML email digests.",
+      de: "Tägliche Hermes-Cron-Pipeline für LinkedIn, karriere.at und Indeed mit SQLite-Scoring und HTML-E-Mail-Digests.",
+      it: "Pipeline giornaliera Hermes cron su LinkedIn, karriere.at e Indeed con SQLite, scoring e digest HTML."
+    }
+  },
+  {
+    id: "re-bot",
+    label: "Real Estate Scraper",
+    cat: "Branching Out",
+    x: 560,
+    y: 336,
+    detail: {
+      en: "Multi-portal monitor across Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler with deduplication.",
+      de: "Multi-Portal-Monitor für Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien und Ohne-Makler mit Deduplizierung.",
+      it: "Monitor multi-portale per Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien e Ohne-Makler con deduplicazione."
+    }
+  },
+  {
+    id: "python-sql",
+    label: "Python & SQLite",
+    cat: "Branching Out",
+    x: 380,
+    y: 356,
+    detail: {
+      en: "Local-first automation pipelines, FastAPI runners, pytest suites, and zero-token-cost cron workflows.",
+      de: "Lokale Automatisierungs-Pipelines, FastAPI-Runner, pytest-Suites und deterministische Cron-Workflows ohne Token-Kosten.",
+      it: "Pipeline di automazione locali, runner FastAPI, suite pytest e workflow cron a costo zero di token."
+    }
+  }
+];
+
+const GRAPH_EDGES = [
+  ["jira-dc", "cloud-mig"],
+  ["conf-cloud", "cloud-mig"],
+  ["jira-dc", "sandbox"],
+  ["cloud-mig", "addons"],
+  ["jira-dc", "scriptrunner"],
+  ["scriptrunner", "rest-apis"],
+  ["rest-apis", "backbone"],
+  ["jira-dc", "mail-if"],
+  ["cloud-mig", "istqb"],
+  ["agile", "istqb"],
+  ["agile", "stakeholders"],
+  ["agile", "csod"],
+  ["rest-apis", "job-bot"],
+  ["rest-apis", "re-bot"],
+  ["job-bot", "python-sql"],
+  ["re-bot", "python-sql"]
+];
+
+const DEMO_JOBS = [
+  { title: "Senior Application Manager (w/m/d)", city: "Vienna", mode: "Hybrid", score: 94, source: "karriere.at" },
+  { title: "Atlassian Administrator (f/m/x)", city: "Vienna", mode: "Hybrid", score: 91, source: "Indeed" },
+  { title: "Jira Cloud Migration & ScriptRunner Lead", city: "Vienna", mode: "Remote", score: 88, source: "LinkedIn" },
+  { title: "Product Owner / Agile Delivery Lead", city: "Budapest", mode: "Hybrid", score: 84, source: "LinkedIn" },
+  { title: "Scrum Master (IT Operations)", city: "Vienna", mode: "Hybrid", score: 78, source: "karriere.at" }
+];
+
+const DEMO_PROPERTIES = [
+  {
+    title: {
+      en: "3-Room Apartment, 1210 Floridsdorf",
+      de: "3-Zimmer-Wohnung, 1210 Floridsdorf",
+      it: "Appartamento 3 Locali, 1210 Floridsdorf"
+    },
+    region: "Vienna",
+    price: 395000,
+    portal: "Willhaben",
+    duplicate: false
+  },
+  {
+    title: {
+      en: "3-Room Apartment, 1210 Floridsdorf (repost)",
+      de: "3-Zimmer-Wohnung, 1210 Floridsdorf (Repost)",
+      it: "Appartamento 3 Locali, 1210 Floridsdorf (ripubblicato)"
+    },
+    region: "Vienna",
+    price: 395000,
+    portal: "ImmoScout24",
+    duplicate: true
+  },
+  {
+    title: {
+      en: "2-Room Terrace Flat, 1020 Leopoldstadt",
+      de: "2-Zimmer-Terrassenwohnung, 1020 Leopoldstadt",
+      it: "Bilocale con Terrazza, 1020 Leopoldstadt"
+    },
+    region: "Vienna",
+    price: 485000,
+    portal: "Der Standard Immobilien",
+    duplicate: false
+  },
+  {
+    title: {
+      en: "Row House with Garden, Klosterneuburg",
+      de: "Reihenhaus mit Garten, Klosterneuburg",
+      it: "Villetta a Schiera con Giardino, Klosterneuburg"
+    },
+    region: "Lower Austria",
+    price: 525000,
+    portal: "Ohne-Makler",
+    duplicate: false
+  },
+  {
+    title: {
+      en: "2-Room Starter Flat, Korneuburg",
+      de: "2-Zimmer-Einsteigerwohnung, Korneuburg",
+      it: "Bilocale, Korneuburg"
+    },
+    region: "Lower Austria",
+    price: 318000,
+    portal: "Immowelt",
+    duplicate: false
+  }
+];
+
+const CAT_COLORS = {
+  Atlassian: "#7e9cd8",
+  Integrations: "#5fd38d",
+  Delivery: "#a3a196",
+  "Branching Out": "#e5a93c"
+};
+
+const CAT_KEY_MAP = {
+  Atlassian: "ecosystem.catAtlassian",
+  Integrations: "ecosystem.catIntegrations",
+  Delivery: "ecosystem.catDelivery",
+  "Branching Out": "ecosystem.catBranching"
+};
+
+const state = {
+  range: "all",
+  expandedRoleId: "sg",
+  ecoCat: "All",
+  selectedNodeId: "jira-dc",
+  nodes: DEFAULT_NODES.map((n) => ({ ...n })),
+  assistantEntries: [{ key: "migration", customQ: null }]
+};
+
+/* =========================================================================
+   2. FEATURED ATLASSIAN APPS (TOP 4 ON HOME)
+   ========================================================================= */
+function renderFeaturedAtlassianApps() {
+  const container = document.getElementById("featured-atlassian-grid");
+  if (!container || !window.PROJECTS_DATA || !window.SharedUI) return;
+  const lang = window.SharedUI.getLang();
+  const readPagerText = window.SharedUI.t("built.readPager", "Read 1-Pager →");
+  const featured = window.PROJECTS_DATA.filter((p) => p.featuredOnHome);
+
+  container.innerHTML = featured
+    .map((raw) => {
+      const p = window.SharedUI.localizeProject(raw, lang);
+      return `
+      <a href="app.html?slug=${encodeURIComponent(p.slug)}" class="surface-card project-card project-card-link">
+        <div>
+          <div class="card-thumb">
+            <img src="${p.screenshot}" alt="${p.name}" loading="lazy" />
+          </div>
+          <span class="project-tag ${p.badgeClass}">${p.badge}</span>
+          <h4 class="project-title">${p.shortTitle}</h4>
+          <p class="project-desc">${p.shortDesc}</p>
+        </div>
+        <div>
+          <div class="chip-row" style="margin-bottom:0.85rem;">
+            ${p.chips.map((c) => `<span class="chip">${c}</span>`).join("")}
+          </div>
+          <div class="card-footer-row">
+            <span>${p.platform}</span>
+            <span class="card-cta-arrow">${readPagerText}</span>
+          </div>
+        </div>
+      </a>`;
+    })
+    .join("");
+}
+
+/* =========================================================================
+   3. TRAJECTORY GANTT + EXPANDABLE ROLE CARDS
+   ========================================================================= */
+function renderTrajectory() {
+  const container = document.getElementById("trajectory-container");
+  if (!container || !window.SharedUI) return;
+  const lang = window.SharedUI.getLang();
+  const t = window.SharedUI.t;
+
+  const currentYear = 2026 + 11 / 12;
+  const minYear =
+    state.range === "3y"
+      ? currentYear - 3
+      : state.range === "5y"
+      ? currentYear - 5
+      : state.range === "8y"
+      ? currentYear - 8
+      : 2016;
+  const span = Math.max(1, currentYear - minYear);
+
+  document.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.range === state.range);
+  });
+
+  const visibleRoles = ROLES.filter((r) => r.endYear >= minYear);
+
+  const ganttRows = visibleRoles
+    .map((r) => {
+      const clampedStart = Math.max(minYear, r.startYear);
+      const clampedEnd = Math.min(currentYear, r.endYear);
+      const leftPct = ((clampedStart - minYear) / span) * 100;
+      const widthPct = Math.max(4, ((clampedEnd - clampedStart) / span) * 100);
+      const isOpen = state.expandedRoleId === r.id;
+      const title = r.title[lang] || r.title.en;
+      const city = r.city[lang] || r.city.en;
+      const period = r.period[lang] || r.period.en;
+      const bullets = r.bullets[lang] || r.bullets.en;
+
+      return `
+        <div class="role-row">
+          <button type="button" data-role-toggle="${r.id}" class="role-trigger">
+            <div>
+              <div style="font-size:0.92rem;font-weight:700;color:var(--ink-primary);">${title}</div>
+              <div style="font-size:0.78rem;color:var(--ink-muted);">${r.company}, ${city} &middot; <span class="mono" style="font-size:0.72rem;">${period}</span></div>
+            </div>
+            <div>
+              <div class="gantt-track">
+                <div class="gantt-bar" style="margin-left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></div>
+              </div>
+            </div>
+            <div class="mono" style="text-align:right;font-size:0.85rem;color:var(--ink-muted);">
+              ${isOpen ? "−" : "+"}
+            </div>
+          </button>
+          ${
+            isOpen
+              ? `<ul class="role-bullets">
+                  ${bullets.map((b) => `<li>${b}</li>`).join("")}
+                </ul>`
+              : ""
+          }
+        </div>`;
+    })
+    .join("");
+
+  container.innerHTML = `
+    <div class="mono" style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--ink-muted);margin-bottom:0.5rem;">
+      <span>${t("trajectory.windowStart", "Window start")}: ${Math.floor(minYear)}</span>
+      <span>${visibleRoles.length} ${t("trajectory.rolesShown", "role(s) shown")}</span>
+      <span>${t("trajectory.current", "Current (Dec 2026)")}</span>
+    </div>
+    <div>${ganttRows}</div>`;
+}
+
+/* =========================================================================
+   4. DRAGGABLE / FILTERABLE ECOSYSTEM SVG GRAPH
+   ========================================================================= */
+function renderEcosystem() {
+  const svg = document.getElementById("ecosystem-svg");
+  const inspector = document.getElementById("ecosystem-inspector");
+  if (!svg || !inspector || !window.SharedUI) return;
+  const lang = window.SharedUI.getLang();
+  const t = window.SharedUI.t;
+
+  document.querySelectorAll(".cat-pill").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.ecoCat === state.ecoCat);
+  });
+
+  const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
+  const nodeBg = isDark ? "#272727" : "#ffffff";
+  const nodeInk = isDark ? "#fffef2" : "#1a1a1a";
+  const selInk = "#1a150b";
+
+  const nodeMap = Object.fromEntries(state.nodes.map((n) => [n.id, n]));
+  const isVisible = (n) => state.ecoCat === "All" || n.cat === state.ecoCat;
+
+  const edgesHtml = GRAPH_EDGES.map(([aId, bId]) => {
+    const a = nodeMap[aId];
+    const b = nodeMap[bId];
+    if (!a || !b) return "";
+    const dim = !(isVisible(a) && isVisible(b));
+    return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${dim ? "rgba(163,161,150,0.16)" : "rgba(163,161,150,0.45)"}" stroke-width="1.5" />`;
+  }).join("");
+
+  const nodesHtml = state.nodes
+    .map((n) => {
+      const vis = isVisible(n);
+      const selected = n.id === state.selectedNodeId;
+      const color = CAT_COLORS[n.cat] || "#e5a93c";
+      const pillW = Math.max(98, n.label.length * 6.8 + 22);
+      return `
+        <g class="ecosystem-node" data-node-id="${n.id}" transform="translate(${n.x}, ${n.y})" style="opacity:${vis ? 1 : 0.22};">
+          <rect x="${-pillW / 2}" y="-16" width="${pillW}" height="32" rx="10" fill="${selected ? color : nodeBg}" stroke="${color}" stroke-width="${selected ? 2.2 : 1.4}" />
+          <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="${selected ? selInk : nodeInk}">${n.label}</text>
+        </g>`;
+    })
+    .join("");
+
+  svg.innerHTML = edgesHtml + nodesHtml;
+
+  const sel = nodeMap[state.selectedNodeId] || state.nodes[0];
+  const catLabel = t(CAT_KEY_MAP[sel.cat] || "", sel.cat);
+  const detailText = (sel.detail && (sel.detail[lang] || sel.detail.en)) || "";
+
+  inspector.innerHTML = `
+    <div>
+      <span class="project-tag" style="background:${CAT_COLORS[sel.cat] || "#e5a93c"};color:#1a150b;">${catLabel}</span>
+      <h4 style="margin:0.85rem 0 0;font-size:1.1rem;">${sel.label}</h4>
+      <p style="margin:0.55rem 0 0;font-size:0.84rem;color:var(--ink-secondary);line-height:1.55;">${detailText}</p>
+    </div>
+    <div class="mono" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid var(--border-hairline);font-size:0.7rem;color:var(--ink-muted);">
+      ${t("ecosystem.coords", "Coords")}: (${Math.round(sel.x)}, ${Math.round(sel.y)}) &middot; ${t("ecosystem.dragHint", "Drag node to reposition")}
+    </div>`;
+}
+window.renderEcosystem = renderEcosystem;
+
+(function setupGraphDrag() {
+  const svg = document.getElementById("ecosystem-svg");
+  if (!svg) return;
+  let draggingId = null;
+
+  function toSvgCoords(e) {
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: Math.max(62, Math.min(698, ((e.clientX - rect.left) / rect.width) * 760)),
+      y: Math.max(24, Math.min(376, ((e.clientY - rect.top) / rect.height) * 400))
+    };
+  }
+
+  svg.addEventListener("pointerdown", (e) => {
+    const g = e.target.closest("[data-node-id]");
+    if (!g) return;
+    draggingId = g.dataset.nodeId;
+    state.selectedNodeId = draggingId;
+    g.setPointerCapture(e.pointerId);
+    renderEcosystem();
+  });
+
+  svg.addEventListener("pointermove", (e) => {
+    if (!draggingId) return;
+    const pt = toSvgCoords(e);
+    const node = state.nodes.find((n) => n.id === draggingId);
+    if (node) {
+      node.x = pt.x;
+      node.y = pt.y;
+      renderEcosystem();
+    }
+  });
+
+  svg.addEventListener("pointerup", () => {
+    draggingId = null;
+  });
+})();
+
+/* =========================================================================
+   5. AUTOMATION LAB DEMO PREVIEWS
+   ========================================================================= */
+function renderJobPreview() {
+  const t = window.SharedUI.t;
+  const mode = document.getElementById("job-mode-filter").value;
+  const city = document.getElementById("job-city-filter").value;
+  const minScore = Number(document.getElementById("job-score-filter").value);
+  document.getElementById("job-score-val").textContent = String(minScore);
+
+  const rows = DEMO_JOBS.filter(
+    (j) => (mode === "all" || j.mode === mode) && (city === "all" || j.city === city) && j.score >= minScore
+  );
+
+  const cityLabel = (c) => (c === "Vienna" ? t("auto.cityVienna", "Vienna") : c === "Budapest" ? t("auto.cityBudapest", "Budapest") : c);
+  const modeLabel = (m) => (m === "Hybrid" ? t("auto.modeHybrid", "Hybrid") : m === "Remote" ? t("auto.modeRemote", "Remote") : m);
+
+  document.getElementById("job-preview-rows").innerHTML = rows.length
+    ? rows
+        .map(
+          (j) => `
+        <div class="recessed-box preview-row">
+          <div>
+            <div style="font-size:0.8rem;font-weight:600;">${j.title}</div>
+            <div class="mono" style="font-size:0.68rem;color:var(--ink-muted);">${cityLabel(j.city)} &middot; ${modeLabel(j.mode)} &middot; ${j.source}</div>
+          </div>
+          <span class="project-tag tag-automation">${j.score}%</span>
+        </div>`
+        )
+        .join("")
+    : `<div class="recessed-box" style="padding:0.75rem;font-size:0.78rem;color:var(--ink-muted);">${t("auto.noJobs", "No sample rows match the active filter.")}</div>`;
+}
+
+function renderPropertyPreview() {
+  const lang = window.SharedUI.getLang();
+  const t = window.SharedUI.t;
+  const region = document.getElementById("re-region-filter").value;
+  const cap = Number(document.getElementById("re-cap-filter").value);
+  const dedupe = document.getElementById("re-dedupe-filter").checked;
+
+  const rows = DEMO_PROPERTIES.filter(
+    (p) => (region === "all" || p.region === region) && p.price <= cap && (!dedupe || !p.duplicate)
+  );
+
+  const regLabel = (r) => (r === "Vienna" ? t("auto.regionVienna", "Vienna") : r === "Lower Austria" ? t("auto.regionLowerAustria", "Lower Austria") : r);
+
+  document.getElementById("re-preview-rows").innerHTML = rows.length
+    ? rows
+        .map(
+          (p) => `
+        <div class="recessed-box preview-row">
+          <div>
+            <div style="font-size:0.8rem;font-weight:600;">${p.title[lang] || p.title.en}</div>
+            <div class="mono" style="font-size:0.68rem;color:var(--ink-muted);">${regLabel(p.region)} &middot; ${p.portal}${p.duplicate ? " · " + t("auto.duplicateTag", "duplicate") : ""}</div>
+          </div>
+          <span class="mono" style="font-size:0.78rem;font-weight:700;color:var(--status-live);">&euro;${p.price.toLocaleString("en-US")}</span>
+        </div>`
+        )
+        .join("")
+    : `<div class="recessed-box" style="padding:0.75rem;font-size:0.78rem;color:var(--ink-muted);">${t("auto.noProps", "No sample listings match the active filter.")}</div>`;
+}
+
+/* =========================================================================
+   6. GROUNDED CV ASSISTANT (EN / DE / IT)
+   ========================================================================= */
+const CV_ANSWERS = {
+  migration: {
+    en: "At Scientific Games in Vienna (August 2025 – Current), Federico serves as Application Manager administering Confluence Cloud and Jira Data Center, building ScriptRunner and mail interface integrations, maintaining dedicated sandbox/testing environments, and co-leading the enterprise Jira Cloud migration (technical due diligence, architectural reviews, and legal/regulatory compliance). He has also built 6 Atlassian Forge apps (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Announcer, and Confluence Announcer).",
+    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico als Application Manager Confluence Cloud und Jira Data Center, entwickelt ScriptRunner- sowie Mail-Integrationen, pflegt dedizierte Sandbox-Umgebungen und ist Co-Lead der Enterprise-Jira-Cloud-Migration (technische Due Diligence, Architektur-Reviews und Compliance). Zudem hat er 6 Atlassian-Forge-Apps entwickelt (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Announcer und Confluence Announcer).",
+    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico opera come Application Manager amministrando Confluence Cloud e Jira Data Center, sviluppando integrazioni ScriptRunner e interfacce email, gestendo ambienti sandbox dedicati e co-guidando la migrazione enterprise a Jira Cloud (due diligence tecnica, review architetturali e conformità normativa). Ha inoltre realizzato 6 app Atlassian Forge."
+  },
+  pivot: {
+    en: "As Director - Consulting Services (Contractor) at Pivot88 in Vienna (March 2023 – August 2025), Federico led the Agile transformation for the Consulting Division and managed a $1M annual budget across 16 staff with >97% CSAT, >80% billability, >95% retention, and 50% YoY upsell.",
+    de: "Als Director - Consulting Services (Contractor) bei Pivot88 in Wien (März 2023 – August 2025) leitete Federico die agile Transformation der Consulting-Division und verantwortete ein Jahresbudget von $1M für 16 Mitarbeitende mit >97 % CSAT, >80 % Billability, >95 % Kundenbindung und 50 % YoY-Upsell.",
+    it: "Come Director - Consulting Services (Contractor) in Pivot88 a Vienna (Marzo 2023 – Agosto 2025), Federico ha guidato la trasformazione Agile della divisione Consulting gestendo un budget annuo di $1M su 16 risorse con >97% CSAT, >80% billability, >95% retention e 50% YoY upsell."
+  },
+  scrapers: {
+    en: "Federico built two local automation pipelines: (1) Automated Job Searcher (job-collector) — a daily 19:30 Europe/Vienna Hermes cron job scraping LinkedIn, karriere.at, and Indeed into SQLite, scoring against targeting rules, and emailing a consolidated HTML digest with zero LLM token cost; and (2) Austrian Real Estate Scraper (Immo Scraper Studio) — monitoring Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler with cross-portal deduplication and 14/14 passing pytest tests.",
+    de: "Federico hat zwei lokale Automatisierungs-Pipelines entwickelt: (1) Automatisierte Jobsuche (job-collector) — ein täglicher 19:30-Uhr-Cron-Job für LinkedIn, karriere.at und Indeed mit SQLite-Deduplizierung, Regel-Scoring und HTML-E-Mail-Digest ohne LLM-Token-Kosten; sowie (2) Österreichischer Immobilien-Scraper (Immo Scraper Studio) — für Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien und Ohne-Makler mit portalübergreifender Deduplizierung und 14/14 bestandenen pytest-Tests.",
+    it: "Federico ha realizzato due pipeline locali: (1) Ricerca Lavoro Automatizzata (job-collector) — cron giornaliero alle 19:30 (Vienna) che raccoglie annunci da LinkedIn, karriere.at e Indeed in SQLite con scoring a regole e digest HTML a costo zero di token; e (2) Scraper Immobiliare Austria (Immo Scraper Studio) — monitor multi-portale su Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien e Ohne-Makler con deduplicazione cross-portale e 14/14 test pytest superati."
+  },
+  creds: {
+    en: "Certifications: Certified Scrum Master (CSM), Certified Scrum Product Owner (CSPO), and ISTQB Foundations. Languages: Italian (native), English (bilingual), German (B1), Hungarian (A2). Education: Bachelor Degree Business Administration at MCI Innsbruck (August 2025 – September 2028, forecasted graduation) and High School Diploma at Gregorio Ricci Curbastro High, Lugo (September 2005 – July 2010).",
+    de: "Zertifizierungen: Certified Scrum Master (CSM), Certified Scrum Product Owner (CSPO) und ISTQB Foundations. Sprachen: Italienisch (Muttersprache), Englisch (zweisprachig), Deutsch (B1), Ungarisch (A2). Ausbildung: Bachelorstudium Business Administration am MCI Innsbruck (August 2025 – September 2028, voraussichtlicher Abschluss) und Matura am Gregorio Ricci Curbastro High, Lugo (September 2005 – Juli 2010).",
+    it: "Certificazioni: Certified Scrum Master (CSM), Certified Scrum Product Owner (CSPO) e ISTQB Foundations. Lingue: Italiano (madrelingua), Inglese (bilingue), Tedesco (B1), Ungherese (A2). Formazione: Laurea Triennale in Business Administration presso MCI Innsbruck (Agosto 2025 – Settembre 2028, laurea prevista) e Diploma al Liceo Gregorio Ricci Curbastro, Lugo (Settembre 2005 – Luglio 2010)."
+  },
+  tcs: {
+    en: "Before Pivot88 and Scientific Games, Federico was Lead Instructional Designer at Tricentis GmbH in Vienna (April 2018 – June 2022; Scrum Master/PO across EMEA, APAC, AMS; CSOD & Teachable LMS) and Service Delivery Manager at Tata Consultancy Services in Budapest (January 2016 – March 2018; 50-person multicultural team across two European locations).",
+    de: "Vor Pivot88 und Scientific Games war Federico Lead Instructional Designer bei der Tricentis GmbH in Wien (April 2018 – Juni 2022; Scrum Master/PO in EMEA, APAC, AMS; CSOD & Teachable LMS) sowie Service Delivery Manager bei Tata Consultancy Services in Budapest (Januar 2016 – März 2018; 50-köpfiges multikulturelles Team an zwei europäischen Standorten).",
+    it: "Prima di Pivot88 e Scientific Games, Federico è stato Lead Instructional Designer in Tricentis GmbH a Vienna (Aprile 2018 – Giugno 2022; Scrum Master/PO tra EMEA, APAC e AMS; LMS CSOD e Teachable) e Service Delivery Manager in Tata Consultancy Services a Budapest (Gennaio 2016 – Marzo 2018; team multiculturale di 50 persone su due sedi europee)."
+  },
+  fallback: {
+    en: "Grounded CV summary: Federico Tassinari is an Application Manager & Atlassian Administrator in Vienna (taxus91@gmail.com, +43 6609498486) specializing in Jira Data Center, Confluence Cloud, Cloud migrations, Atlassian Forge apps, ScriptRunner, Backbone Sync, REST APIs, and local Python automation pipelines.",
+    de: "CV-Zusammenfassung: Federico Tassinari ist Application Manager & Atlassian Administrator in Wien (taxus91@gmail.com, +43 6609498486) mit Schwerpunkt auf Jira Data Center, Confluence Cloud, Cloud-Migrationen, Atlassian-Forge-Apps, ScriptRunner, Backbone Sync, REST-APIs und lokalen Python-Automatisierungen.",
+    it: "Riepilogo CV: Federico Tassinari è Application Manager & Amministratore Atlassian a Vienna (taxus91@gmail.com, +43 6609498486), specializzato in Jira Data Center, Confluence Cloud, migrazioni Cloud, app Atlassian Forge, ScriptRunner, Backbone Sync, REST API e automazioni Python."
+  }
+};
+
+function classifyQueryKey(q) {
+  const s = q.toLowerCase();
+  if (s.includes("migration") || s.includes("scientific") || s.includes("jira") || s.includes("confluence") || s.includes("migraz")) return "migration";
+  if (s.includes("pivot") || s.includes("kpi") || s.includes("budget") || s.includes("csat")) return "pivot";
+  if (s.includes("scraper") || s.includes("job") || s.includes("real estate") || s.includes("willhaben") || s.includes("immobil") || s.includes("automat")) return "scrapers";
+  if (s.includes("language") || s.includes("sprache") || s.includes("lingue") || s.includes("cert") || s.includes("zertif") || s.includes("education") || s.includes("ausbildung") || s.includes("mci")) return "creds";
+  if (s.includes("tcs") || s.includes("budapest") || s.includes("tricentis")) return "tcs";
+  return "fallback";
+}
+
+function renderAssistantLog() {
+  const log = document.getElementById("assistant-log");
+  if (!log || !window.SharedUI) return;
+  const lang = window.SharedUI.getLang();
+  const t = window.SharedUI.t;
+  const chipKeys = {
+    migration: "assistant.chipMigration",
+    pivot: "assistant.chipPivot",
+    scrapers: "assistant.chipScrapers",
+    creds: "assistant.chipCreds"
+  };
+
+  log.innerHTML = state.assistantEntries
+    .map((entry) => {
+      const qText = entry.customQ || t(chipKeys[entry.key] || "assistant.chipMigration");
+      const aText = (CV_ANSWERS[entry.key] || CV_ANSWERS.fallback)[lang] || CV_ANSWERS.fallback.en;
+      return `<div style="padding-bottom:0.65rem;border-bottom:1px solid var(--border-hairline);"><div class="mono" style="font-size:0.72rem;font-weight:600;color:var(--accent-primary);">&gt; ${qText}</div><div style="margin-top:0.25rem;color:var(--ink-secondary);">${aText}</div></div>`;
+    })
+    .join("");
+  log.scrollTop = log.scrollHeight;
+}
+
+function renderFullCvModal() {
+  const lang = window.SharedUI.getLang();
+  const t = window.SharedUI.t;
+  document.getElementById("full-cv-body").innerHTML =
+    ROLES.map((r) => {
+      const title = r.title[lang] || r.title.en;
+      const city = r.city[lang] || r.city.en;
+      const period = r.period[lang] || r.period.en;
+      const bullets = r.bullets[lang] || r.bullets.en;
+      return `
+      <div style="padding-bottom:0.9rem;border-bottom:1px solid var(--border-hairline);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;">
+          <strong style="font-size:0.92rem;">${title} — ${r.company}, ${city}</strong>
+          <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">${period}</span>
+        </div>
+        <ul class="role-bullets">
+          ${bullets.map((b) => `<li>${b}</li>`).join("")}
+        </ul>
+      </div>`;
+    }).join("") +
+    `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.8rem;padding-top:0.25rem;">
+      <div class="recessed-box" style="padding:0.85rem;">
+        <div class="meta-label">${t("creds.certsLabel", "Certifications")}</div>
+        <div style="margin-top:0.35rem;color:var(--ink-secondary);">CSM · CSPO · ISTQB Foundations</div>
+      </div>
+      <div class="recessed-box" style="padding:0.85rem;">
+        <div class="meta-label">${t("creds.eduLabel", "Education")}</div>
+        <div style="margin-top:0.35rem;color:var(--ink-secondary);">${t("creds.bbaTitle", "BBA")}, MCI Innsbruck (${t("creds.bbaDates", "Aug 2025 – Sep 2028")})</div>
+      </div>
+      <div class="recessed-box" style="padding:0.85rem;">
+        <div class="meta-label">${t("creds.langsLabel", "Languages")}</div>
+        <div style="margin-top:0.35rem;color:var(--ink-secondary);">IT ${t("creds.langItLvl", "(native)")} · EN ${t("creds.langEnLvl", "(bilingual)")} · DE (B1) · HU (A2)</div>
+      </div>
+    </div>`;
+}
+
+/* =========================================================================
+   7. TELEMETRY KPI COUNTERS & PAGE EVENTS
+   ========================================================================= */
+function animateTelemetryCounters() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const yrSuffix = window.SharedUI ? window.SharedUI.t("telemetry.yearsSuffix", "+ yrs") : "+ yrs";
+  const targets = [
+    { selector: ".kpi-tile:nth-child(1) .kpi-num", end: 10, prefix: "", suffix: yrSuffix },
+    { selector: ".kpi-tile:nth-child(2) .kpi-num", end: 97, prefix: ">", suffix: "%" },
+    { selector: ".kpi-tile:nth-child(3) .kpi-num", end: 80, prefix: ">", suffix: "%" },
+    { selector: ".kpi-tile:nth-child(4) .kpi-num", end: 95, prefix: ">", suffix: "%" },
+    { selector: ".kpi-tile:nth-child(5) .kpi-num", end: 50, prefix: "", suffix: "% YoY" }
+  ];
+
+  targets.forEach(({ selector, end, prefix, suffix }) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const duration = 850;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * end);
+      el.textContent = `${prefix}${val}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+window.animateTelemetryCounters = animateTelemetryCounters;
+
+document.addEventListener("click", (e) => {
+  const rangeBtn = e.target.closest("[data-range]");
+  if (rangeBtn) {
+    state.range = rangeBtn.dataset.range;
+    renderTrajectory();
+    return;
+  }
+
+  const roleBtn = e.target.closest("[data-role-toggle]");
+  if (roleBtn) {
+    const id = roleBtn.dataset.roleToggle;
+    state.expandedRoleId = state.expandedRoleId === id ? "" : id;
+    renderTrajectory();
+    return;
+  }
+
+  const ecoBtn = e.target.closest("[data-eco-cat]");
+  if (ecoBtn) {
+    state.ecoCat = ecoBtn.dataset.ecoCat;
+    renderEcosystem();
+    return;
+  }
+
+  if (e.target.closest("#reset-graph-btn")) {
+    state.nodes = DEFAULT_NODES.map((n) => ({ ...n }));
+    renderEcosystem();
+    window.SharedUI.showToast(window.SharedUI.t("toast.graphReset", "Graph layout reset"));
+    return;
+  }
+
+  const promptBtn = e.target.closest("[data-prompt-key]");
+  if (promptBtn) {
+    state.assistantEntries.push({ key: promptBtn.dataset.promptKey, customQ: null });
+    renderAssistantLog();
+    return;
+  }
+
+  if (e.target.closest("#assistant-clear-btn")) {
+    state.assistantEntries = [];
+    renderAssistantLog();
+    return;
+  }
+
+  if (e.target.closest("#open-cv-btn")) {
+    renderFullCvModal();
+    document.getElementById("cv-modal").classList.add("is-open");
+    return;
+  }
+
+  if (e.target.closest("#print-cv-btn")) {
+    window.print();
+    return;
+  }
+
+  if (e.target.closest("#close-cv-btn") || e.target.id === "cv-modal") {
+    document.getElementById("cv-modal").classList.remove("is-open");
+    return;
+  }
+});
+
+document.getElementById("assistant-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = document.getElementById("assistant-input");
+  const q = input.value.trim();
+  if (!q) return;
+  state.assistantEntries.push({ key: classifyQueryKey(q), customQ: q });
+  renderAssistantLog();
+  input.value = "";
+});
+
+["job-mode-filter", "job-city-filter", "job-score-filter"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", renderJobPreview);
+});
+["re-region-filter", "re-cap-filter", "re-dedupe-filter"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", renderPropertyPreview);
+});
+
+function refreshHomeDynamicSections() {
+  document.title = window.SharedUI.t("title.home");
+  renderFeaturedAtlassianApps();
+  renderTrajectory();
+  renderEcosystem();
+  renderJobPreview();
+  renderPropertyPreview();
+  renderAssistantLog();
+  if (document.getElementById("cv-modal").classList.contains("is-open")) {
+    renderFullCvModal();
+  }
+  window.SharedUI.setupScrollAnimations();
+}
+
+window.addEventListener("ft:langchange", refreshHomeDynamicSections);
+
+/* Initial boot */
+window.SharedUI.initSharedUI();

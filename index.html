@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Federico Tassinari — Atlassian Program &amp; Application Manager</title>
+  <meta name="description"
+    content="Federico Tassinari — Atlassian Program &amp; Application Manager in Vienna. Jira Data Center, Confluence Cloud, Cloud Migrations, ScriptRunner, Backbone Sync, REST APIs, and local automation workflows." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Federico Tassinari — Atlassian Program &amp; Application Manager" />
+  <meta property="og:description"
+    content="Atlassian architecture, Jira Cloud migrations, ScriptRunner &amp; REST API integrations, and local automation pipelines. Open to senior roles and freelance consulting." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Early theme restoration (Warm Charcoal dark default, optional Stone light mode) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ft_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "#profilepage",
+        "name": "Federico Tassinari — Atlassian Program & Application Manager",
+        "inLanguage": ["en", "de", "it"],
+        "mainEntity": { "@id": "#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "#person",
+        "name": "Federico Tassinari",
+        "jobTitle": "Atlassian Application Manager & Integration Lead",
+        "email": "mailto:taxus91@gmail.com",
+        "telephone": "+43 6609498486",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Vienna",
+          "addressCountry": "AT"
+        },
+        "knowsLanguage": ["Italian", "English", "German", "Hungarian"],
+        "knowsAbout": [
+          "Jira Data Center",
+          "Confluence Cloud",
+          "Jira Cloud Migration",
+          "ScriptRunner",
+          "Backbone Sync",
+          "REST APIs",
+          "Atlassian Forge",
+          "Agile / Scrum (CSM, CSPO)",
+          "Python Automation & Web Scraping"
+        ],
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Scientific Games"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html#overview" class="brand">
+        <span class="brand-mark">FT</span>
+        <span>Federico Tassinari</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Section navigation">
+        <a href="#overview" class="nav-link is-current" data-i18n="nav.overview">Overview</a>
+        <a href="built.html" class="nav-link" data-i18n="nav.built">What I've Built</a>
+        <a href="#focus" class="nav-link" data-i18n="nav.focus">How I Work</a>
+        <a href="#trajectory" class="nav-link" data-i18n="nav.trajectory">Trajectory</a>
+        <a href="#assistant" class="nav-link" data-i18n="nav.assistant">CV Assistant</a>
+        <button type="button" class="nav-link" data-open-contact data-i18n="nav.contact">Contact</button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+        </div>
+
+        <button type="button" id="open-search-btn" class="search-trigger" aria-label="Open command search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="kbd">/</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <span id="theme-icon" class="mono">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- 1. OVERVIEW & PROFILE TELEMETRY -->
+    <section id="overview" class="section" aria-label="Overview">
+      <div class="hero-grid">
+        <div class="surface-card hero-card">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="hero.status">Open to Senior Atlassian Roles &amp; Freelance Consulting</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.title">
+            Atlassian Program &amp; Application Manager building reliable platforms and integrations.
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Jira Data Center &amp; Confluence Cloud architecture, Cloud migrations, ScriptRunner, Backbone Sync, REST APIs, and local automation workflows.
+          </p>
+
+          <p class="hero-summary" data-i18n="hero.summary">
+            Currently managing enterprise Atlassian platforms at Scientific Games in Vienna and co-leading the Jira Cloud migration. Previously scaled a $1M consulting division at Pivot88 (&gt;97% CSAT) and led a 50-person multicultural delivery org at TCS Budapest.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="open-cv-btn" class="btn btn-primary" data-i18n="hero.ctaCv">Open Full CV</button>
+            <a href="built.html" class="btn btn-secondary" data-i18n="hero.ctaBuilt">See What I've Built</a>
+            <button type="button" data-open-contact class="btn btn-ghost" data-i18n="hero.ctaContact">Get in Touch</button>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div>
+              <div class="meta-label" data-i18n="hero.metaLocLabel">Location</div>
+              <div class="meta-value" data-i18n="hero.metaLocVal">Vienna, Austria (Hybrid / Remote)</div>
+            </div>
+            <div>
+              <div class="meta-label" data-i18n="hero.metaFocusLabel">Primary Focus</div>
+              <div class="meta-value" data-i18n="hero.metaFocusVal">Atlassian · Forge · REST APIs</div>
+            </div>
+            <div>
+              <div class="meta-label" data-i18n="hero.metaLangLabel">Languages</div>
+              <div class="meta-value" data-i18n="hero.metaLangVal">IT native · EN bilingual · DE B1 · HU A2</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="surface-card telemetry-card" aria-label="Profile Telemetry">
+          <div class="telemetry-head">
+            <div>
+              <strong style="font-size:0.95rem;" data-i18n="telemetry.heading">Profile Telemetry</strong>
+              <div class="mono" style="font-size:0.7rem;color:var(--ink-muted);" data-i18n="telemetry.sub">CV-verified delivery &amp; platform metrics</div>
+            </div>
+            <span class="project-tag tag-live" data-i18n="telemetry.badge">VERIFIED</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="recessed-box kpi-tile">
+              <div class="kpi-num" data-i18n="telemetry.yearsVal">10+ yrs</div>
+              <div class="kpi-label" data-i18n="telemetry.yearsLbl">Tech &amp; service delivery</div>
+            </div>
+            <div class="recessed-box kpi-tile">
+              <div class="kpi-num accent">&gt;97%</div>
+              <div class="kpi-label" data-i18n="telemetry.csatLbl">CSAT at Pivot88</div>
+            </div>
+            <div class="recessed-box kpi-tile">
+              <div class="kpi-num">&gt;80%</div>
+              <div class="kpi-label" data-i18n="telemetry.billLbl">Division billability</div>
+            </div>
+            <div class="recessed-box kpi-tile">
+              <div class="kpi-num">&gt;95%</div>
+              <div class="kpi-label" data-i18n="telemetry.retLbl">Client retention</div>
+            </div>
+            <div class="recessed-box kpi-tile">
+              <div class="kpi-num">50% YoY</div>
+              <div class="kpi-label" data-i18n="telemetry.upsellLbl">Consulting upsell</div>
+            </div>
+            <div class="recessed-box kpi-tile">
+              <div class="kpi-num">$1M / 16</div>
+              <div class="kpi-label" data-i18n="telemetry.budgetLbl">Budget &amp; staff (Pivot88)</div>
+            </div>
+          </div>
+
+          <div class="recessed-box telemetry-footer-bar">
+            <span style="color:var(--ink-muted);" data-i18n="telemetry.tcsOrg">TCS Budapest delivery org</span>
+            <strong class="mono" data-i18n="telemetry.tcsTeam">50-person team</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. WHAT I'VE BUILT (TOP 4 ATLASSIAN APPS + BRANCHING OUT) -->
+    <section id="built" class="section" aria-labelledby="built-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow" data-i18n="built.eyebrow">01 // Portfolio</p>
+          <h2 class="section-title" id="built-heading" data-i18n="built.heading">What I've Built</h2>
+          <p class="section-subtitle" data-i18n="built.subtitle">
+            Featured Jira &amp; Confluence Forge apps below—click any app for a 1-pager explainer, or open the full catalog for all 6 Atlassian apps.
+          </p>
+        </div>
+        <a href="built.html" id="built-see-more-top" class="btn btn-secondary" data-i18n="built.seeMore">See all 6 Atlassian Apps &rarr;</a>
+      </div>
+
+      <h3 class="subsection-label" data-i18n="built.featuredLabel">Featured · Jira &amp; Confluence Forge Apps (Top 4 of 6)</h3>
+      <div id="featured-atlassian-grid" class="cards-grid-2"></div>
+
+      <div class="section-footer-cta">
+        <a href="built.html" id="built-see-more-bottom" class="btn btn-ghost" data-i18n="built.seeMoreBtn">See more apps (6 Jira &amp; Confluence) &rarr;</a>
+      </div>
+
+      <h3 class="subsection-label" data-i18n="built.branchingLabel">On My Own Time · Branching Out (Automations &amp; Scrapers)</h3>
+      <div class="cards-grid-2">
+        <!-- Automated Job Searcher -->
+        <article class="surface-card project-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="project-tag tag-automation" data-i18n="auto.jobBadge">DAILY CRON · 19:30 VIENNA</span>
+              <a href="app.html?slug=job-collector" class="card-cta-arrow mono" style="font-size:0.72rem;" data-i18n="built.readPager">Read 1-Pager &rarr;</a>
+            </div>
+            <h4 class="project-title" data-i18n="auto.jobTitle">Automated Job Searcher (job-collector)</h4>
+            <p class="project-desc" data-i18n="auto.jobDesc">
+              Scheduled daily Hermes cron pipeline scraping LinkedIn, karriere.at, and Indeed, deduplicating into SQLite, scoring against targeting rules, and emailing a consolidated HTML digest — 100% locally with zero LLM token cost.
+            </p>
+
+            <div class="recessed-box filter-bar">
+              <select id="job-mode-filter" class="control-input" aria-label="Filter job work mode">
+                <option value="all" data-i18n="auto.modeAll">Mode: All</option>
+                <option value="Hybrid" data-i18n="auto.modeHybrid">Hybrid</option>
+                <option value="Remote" data-i18n="auto.modeRemote">Remote</option>
+              </select>
+              <select id="job-city-filter" class="control-input" aria-label="Filter job city">
+                <option value="all" data-i18n="auto.cityAll">City: All</option>
+                <option value="Vienna" data-i18n="auto.cityVienna">Vienna</option>
+                <option value="Budapest" data-i18n="auto.cityBudapest">Budapest</option>
+              </select>
+              <label class="control-input" style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+                <span class="mono" style="font-size:0.68rem;"><span data-i18n="auto.minPrefix">Min</span> <strong id="job-score-val">80</strong>%</span>
+                <input id="job-score-filter" type="range" min="70" max="95" step="5" value="80" style="width:4.2rem;accent-color:var(--accent-primary);" />
+              </label>
+            </div>
+
+            <div id="job-preview-rows" class="preview-list"></div>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">Python</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">Hermes Cron</span>
+            <span class="chip">HTML Email Digest</span>
+          </div>
+        </article>
+
+        <!-- Austrian Real Estate Scraper -->
+        <article class="surface-card project-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="project-tag tag-live" data-i18n="auto.reBadge">MULTI-PORTAL · 14/14 TESTS</span>
+              <a href="app.html?slug=real-estate-scraper" class="card-cta-arrow mono" style="font-size:0.72rem;" data-i18n="built.readPager">Read 1-Pager &rarr;</a>
+            </div>
+            <h4 class="project-title" data-i18n="auto.reTitle">Austrian Real Estate Scraper (Immo Scraper Studio)</h4>
+            <p class="project-desc" data-i18n="auto.reDesc">
+              Multi-portal monitor across Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler with cross-portal deduplication, price-change tracking in SQLite, manual/cron runner UI, and SMTP digests.
+            </p>
+
+            <div class="recessed-box filter-bar">
+              <select id="re-region-filter" class="control-input" aria-label="Filter property region">
+                <option value="all" data-i18n="auto.regionAll">Region: All</option>
+                <option value="Vienna" data-i18n="auto.regionVienna">Vienna</option>
+                <option value="Lower Austria" data-i18n="auto.regionLowerAustria">Lower Austria</option>
+              </select>
+              <select id="re-cap-filter" class="control-input" aria-label="Filter property price cap">
+                <option value="550000" data-i18n="auto.cap550">Cap: &le; &euro;550k</option>
+                <option value="420000" data-i18n="auto.cap420">Cap: &le; &euro;420k</option>
+                <option value="350000" data-i18n="auto.cap350">Cap: &le; &euro;350k</option>
+              </select>
+              <label class="control-input" style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
+                <input id="re-dedupe-filter" type="checkbox" checked style="accent-color:var(--accent-primary);" />
+                <span data-i18n="auto.dedupe">Deduplicated</span>
+              </label>
+            </div>
+
+            <div id="re-preview-rows" class="preview-list"></div>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">FastAPI / Python</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">Cross-Portal Dedupe</span>
+            <span class="chip">pytest</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. HOW I WORK & FREELANCE SERVICES -->
+    <section id="focus" class="section" aria-labelledby="focus-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow" data-i18n="focus.eyebrow">02 // Approach &amp; Services</p>
+          <h2 class="section-title" id="focus-heading" data-i18n="focus.heading">How I Work &amp; How I Can Help</h2>
+          <p class="section-subtitle" data-i18n="focus.subtitle">Built for both full-time engineering/management teams and targeted freelance engagements.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid-2">
+        <div>
+          <h3 class="subsection-label" style="margin-top:0;" data-i18n="focus.principlesTitle">Core Principles</h3>
+          <ul class="principle-list">
+            <li class="surface-card principle-item">
+              <div class="principle-title" data-i18n="focus.p1Title">Governance Before Customization</div>
+              <div class="principle-body" data-i18n="focus.p1Body">Keep Jira and Confluence maintainable by exhausting native workflows and clean permissions before writing custom scripts or installing add-ons.</div>
+            </li>
+            <li class="surface-card principle-item">
+              <div class="principle-title" data-i18n="focus.p2Title">Sandbox-First Releases</div>
+              <div class="principle-body" data-i18n="focus.p2Body">Validate schema changes, ScriptRunner rules, and add-on upgrades in dedicated sandbox environments before touching production.</div>
+            </li>
+            <li class="surface-card principle-item">
+              <div class="principle-title" data-i18n="focus.p3Title">Automate Repetitive Toil</div>
+              <div class="principle-body" data-i18n="focus.p3Body">Whether via Jira REST APIs, Backbone Sync, or scheduled Python scrapers, replace manual checks with deterministic, auditable pipelines.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="subsection-label" style="margin-top:0;" data-i18n="focus.tracksTitle">Engagement Tracks</h3>
+          <ul class="principle-list">
+            <li class="surface-card principle-item">
+              <div class="principle-title" data-i18n="focus.t1Title">For Recruiters · Senior Roles</div>
+              <div class="principle-body" data-i18n="focus.t1Body">Atlassian Program / Application Manager, Senior Jira &amp; Confluence Admin, or Technical Delivery Lead (Vienna Hybrid or Remote).</div>
+            </li>
+            <li class="surface-card principle-item">
+              <div class="principle-title" data-i18n="focus.t2Title">For Freelance Clients · Atlassian &amp; Cloud</div>
+              <div class="principle-body" data-i18n="focus.t2Body">Jira Cloud migration readiness &amp; due diligence, ScriptRunner &amp; Backbone Sync integrations, custom Forge apps, and add-on governance.</div>
+            </li>
+            <li class="surface-card principle-item">
+              <div class="principle-title" data-i18n="focus.t3Title">For Freelance Clients · APIs &amp; Automation</div>
+              <div class="principle-body" data-i18n="focus.t3Body">REST API connectors, scheduled data collectors, deduplicated monitoring pipelines, and automated reporting digests.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TRAJECTORY, ECOSYSTEM GRAPH & CREDENTIALS -->
+    <section id="trajectory" class="section" aria-labelledby="trajectory-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow" data-i18n="trajectory.eyebrow">03 // Trajectory</p>
+          <h2 class="section-title" id="trajectory-heading" data-i18n="trajectory.heading">Roles by Year</h2>
+          <p class="section-subtitle" data-i18n="trajectory.subtitle">Interactive timeline across Vienna and Budapest (2016–Current). Click any role to expand CV details.</p>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Timeline range filter">
+          <button type="button" class="seg-btn" data-range="3y">3y</button>
+          <button type="button" class="seg-btn" data-range="5y">5y</button>
+          <button type="button" class="seg-btn" data-range="8y">8y</button>
+          <button type="button" class="seg-btn is-active" data-range="all" data-i18n="trajectory.all">All</button>
+        </div>
+      </div>
+
+      <div id="trajectory-container" class="surface-card gantt-card"></div>
+
+      <!-- Interactive Capability Ecosystem Graph -->
+      <div style="margin-top:2.5rem;">
+        <div class="section-header-row">
+          <div>
+            <h3 style="margin:0;font-size:1.25rem;" data-i18n="ecosystem.heading">Interactive Capability Ecosystem</h3>
+            <p class="section-subtitle" data-i18n="ecosystem.subtitle">Drag any node to rearrange or click to inspect concrete experience.</p>
+          </div>
+          <div class="cat-pills">
+            <button type="button" class="cat-pill is-active" data-eco-cat="All" data-i18n="ecosystem.catAll">All</button>
+            <button type="button" class="cat-pill" data-eco-cat="Atlassian" data-i18n="ecosystem.catAtlassian">Atlassian</button>
+            <button type="button" class="cat-pill" data-eco-cat="Integrations" data-i18n="ecosystem.catIntegrations">Integrations</button>
+            <button type="button" class="cat-pill" data-eco-cat="Delivery" data-i18n="ecosystem.catDelivery">Delivery</button>
+            <button type="button" class="cat-pill" data-eco-cat="Branching Out" data-i18n="ecosystem.catBranching">Branching Out</button>
+          </div>
+        </div>
+
+        <div class="eco-grid">
+          <div class="surface-card graph-box">
+            <div class="graph-toolbar">
+              <span data-i18n="ecosystem.toolbar">ecosystem.svg &middot; drag nodes to rearrange</span>
+              <button type="button" id="reset-graph-btn" class="btn-ghost" style="padding:0.2rem 0.55rem;border-radius:6px;font-size:0.68rem;" data-i18n="ecosystem.reset">Reset layout</button>
+            </div>
+            <div style="width:100%;overflow-x:auto;">
+              <svg id="ecosystem-svg" viewBox="0 0 760 400" style="width:100%;min-width:540px;height:360px;display:block;"></svg>
+            </div>
+          </div>
+
+          <aside id="ecosystem-inspector" class="surface-card inspector-card"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CREDENTIALS & GROUNDED CV ASSISTANT -->
+    <section id="assistant" class="section" aria-labelledby="assistant-heading">
+      <div class="cred-assist-grid">
+        <div class="surface-card" style="padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem;">
+          <div>
+            <p class="section-eyebrow" data-i18n="creds.eyebrow">04 // Credentials</p>
+            <h2 style="margin:0;font-size:1.25rem;" id="assistant-heading" data-i18n="creds.heading">Certifications &amp; Education</h2>
+          </div>
+
+          <div>
+            <div class="meta-label" data-i18n="creds.certsLabel">Certifications</div>
+            <div class="chip-row" style="margin-top:0.5rem;">
+              <span class="chip">Certified Scrum Master (CSM)</span>
+              <span class="chip">Certified Scrum Product Owner (CSPO)</span>
+              <span class="chip">ISTQB Foundations</span>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-hairline);padding-top:1rem;display:flex;flex-direction:column;gap:0.65rem;">
+            <div class="meta-label" data-i18n="creds.eduLabel">Education</div>
+            <div class="recessed-box" style="padding:0.8rem 0.95rem;">
+              <div style="font-size:0.84rem;font-weight:700;" data-i18n="creds.bbaTitle">Bachelor Degree Business Administration</div>
+              <div style="font-size:0.78rem;color:var(--ink-secondary);">MCI Innsbruck</div>
+              <div class="mono" style="font-size:0.7rem;color:var(--ink-muted);margin-top:0.15rem;" data-i18n="creds.bbaDates">Aug 2025 – Sep 2028 (forecasted graduation)</div>
+            </div>
+            <div class="recessed-box" style="padding:0.8rem 0.95rem;">
+              <div style="font-size:0.84rem;font-weight:700;" data-i18n="creds.hsTitle">High School Diploma</div>
+              <div style="font-size:0.78rem;color:var(--ink-secondary);">Gregorio Ricci Curbastro High, Lugo</div>
+              <div class="mono" style="font-size:0.7rem;color:var(--ink-muted);margin-top:0.15rem;" data-i18n="creds.hsDates">Sep 2005 – Jul 2010</div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-hairline);padding-top:1rem;">
+            <div class="meta-label" data-i18n="creds.langsLabel">Languages</div>
+            <div style="margin-top:0.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:0.5rem;font-size:0.78rem;">
+              <div class="recessed-box" style="padding:0.5rem 0.7rem;"><strong data-i18n="creds.langIt">Italian</strong> <span style="color:var(--ink-muted);" data-i18n="creds.langItLvl">(native)</span></div>
+              <div class="recessed-box" style="padding:0.5rem 0.7rem;"><strong data-i18n="creds.langEn">English</strong> <span style="color:var(--ink-muted);" data-i18n="creds.langEnLvl">(bilingual)</span></div>
+              <div class="recessed-box" style="padding:0.5rem 0.7rem;"><strong data-i18n="creds.langDe">German</strong> <span style="color:var(--ink-muted);">(B1)</span></div>
+              <div class="recessed-box" style="padding:0.5rem 0.7rem;"><strong data-i18n="creds.langHu">Hungarian</strong> <span style="color:var(--ink-muted);">(A2)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card" style="padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;padding-bottom:0.9rem;border-bottom:1px solid var(--border-hairline);">
+              <div>
+                <p class="section-eyebrow" data-i18n="assistant.eyebrow">05 // Ask My CV</p>
+                <h3 style="margin:0;font-size:1.2rem;" data-i18n="assistant.heading">Grounded Career Query Panel</h3>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span class="chip" data-i18n="assistant.badge">Grounded in CV facts</span>
+                <button type="button" id="assistant-clear-btn" class="btn-ghost" style="padding:0.25rem 0.6rem;border-radius:7px;font-size:0.72rem;" data-i18n="assistant.clear">Clear</button>
+              </div>
+            </div>
+
+            <div style="margin-top:0.85rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <button type="button" class="prompt-chip" data-prompt-key="migration" data-i18n="assistant.chipMigration">Summarize Jira Cloud migration role</button>
+              <button type="button" class="prompt-chip" data-prompt-key="pivot" data-i18n="assistant.chipPivot">Tell me about Pivot88 KPIs</button>
+              <button type="button" class="prompt-chip" data-prompt-key="scrapers" data-i18n="assistant.chipScrapers">How do the scrapers work?</button>
+              <button type="button" class="prompt-chip" data-prompt-key="creds" data-i18n="assistant.chipCreds">Languages &amp; certifications</button>
+            </div>
+
+            <div id="assistant-log" class="recessed-box assistant-log"></div>
+          </div>
+
+          <form id="assistant-form" style="margin-top:0.9rem;display:flex;gap:0.5rem;">
+            <input id="assistant-input" type="text" class="control-input" data-i18n-placeholder="assistant.placeholder" placeholder="Ask about Jira DC, ScriptRunner, Pivot88, TCS, scrapers..." style="padding:0.6rem 0.85rem;" />
+            <button type="submit" class="btn btn-primary" style="padding:0.55rem 1.1rem;" data-i18n="assistant.ask">Ask</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="surface-card" style="padding:1.85rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+        <div>
+          <p class="section-eyebrow" data-i18n="contact.eyebrow">06 // Contact</p>
+          <h2 class="section-title" id="contact-heading" data-i18n="contact.heading">Let's Connect</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">
+            Hiring for a senior Atlassian / Application Management role, or looking for freelance help with Jira Cloud migrations, ScriptRunner, or automation pipelines?
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <button type="button" data-copy="taxus91@gmail.com" class="btn btn-secondary" data-i18n="contact.copyEmail">Copy Email</button>
+          <button type="button" data-copy="+43 6609498486" class="btn btn-secondary" data-i18n="contact.copyPhone">Copy Phone</button>
+          <button type="button" data-open-contact class="btn btn-primary" data-i18n="contact.sendInquiry">Send Inquiry</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Federico Tassinari &middot; Vienna, Austria &middot; taxus91@gmail.com &middot; +43 6609498486
+    </div>
+  </footer>
+
+  <!-- COMMAND SEARCH PALETTE MODAL (Cmd/Ctrl+K or '/') -->
+  <div id="search-modal" class="modal-backdrop align-top" role="dialog" aria-modal="true" aria-label="Command Search Palette">
+    <div class="modal-panel search-panel">
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.85rem 1rem;border-bottom:1px solid var(--border-hairline);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-muted);flex-shrink:0;">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="search-input" type="text" data-i18n-placeholder="search.placeholder" placeholder="Jump to role, app, project, or section..." style="width:100%;border:0;background:transparent;font-size:0.9rem;outline:none;" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div id="search-results" style="max-height:18rem;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- FULL FORMATTED CV MODAL -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Full Curriculum Vitae">
+    <div class="modal-panel">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border-hairline);">
+        <div>
+          <h2 style="margin:0;font-size:1.3rem;">Federico Tassinari</h2>
+          <div style="font-size:0.84rem;color:var(--ink-secondary);margin-top:0.2rem;" data-i18n="cvModal.subtitle">Application Manager &amp; Atlassian Administrator &middot; Vienna, Austria</div>
+          <div class="mono" style="font-size:0.74rem;color:var(--accent-primary);margin-top:0.25rem;">taxus91@gmail.com &middot; +43 6609498486</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:0.5rem;">
+          <button type="button" id="print-cv-btn" class="btn btn-secondary" style="padding:0.4rem 0.85rem;font-size:0.76rem;" data-i18n="cvModal.print">Print / PDF</button>
+          <button type="button" id="close-cv-btn" class="btn btn-ghost" style="padding:0.4rem 0.85rem;font-size:0.76rem;" data-i18n="cvModal.close">Close</button>
+        </div>
+      </div>
+      <div id="full-cv-body" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:1rem;font-size:0.82rem;"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CONTACT DRAWER -->
+  <div id="contact-drawer" class="drawer-root" aria-hidden="true">
+    <div id="contact-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;padding-bottom:1rem;border-bottom:1px solid var(--border-hairline);">
+          <div>
+            <p class="section-eyebrow" style="margin-bottom:0.2rem;" data-i18n="drawer.eyebrow">Contact &amp; Inquiry</p>
+            <h2 style="margin:0;font-size:1.15rem;">Federico Tassinari</h2>
+            <p style="margin:0.2rem 0 0;font-size:0.78rem;color:var(--ink-muted);" data-i18n="drawer.subtitle">Vienna, Austria &middot; Senior roles &amp; freelance</p>
+          </div>
+          <button type="button" id="close-contact-btn" class="btn-ghost" style="padding:0.35rem 0.7rem;border-radius:8px;font-size:0.76rem;" data-i18n="drawer.close">Close</button>
+        </div>
+
+        <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+          <button type="button" data-copy="taxus91@gmail.com" class="recessed-box" style="padding:0.75rem;text-align:left;">
+            <span class="mono" style="display:block;font-size:0.64rem;color:var(--ink-muted);" data-i18n="drawer.emailHint">EMAIL (click to copy)</span>
+            <span style="display:block;margin-top:0.2rem;font-size:0.76rem;font-weight:600;word-break:break-all;">taxus91@gmail.com</span>
+          </button>
+          <button type="button" data-copy="+43 6609498486" class="recessed-box" style="padding:0.75rem;text-align:left;">
+            <span class="mono" style="display:block;font-size:0.64rem;color:var(--ink-muted);" data-i18n="drawer.phoneHint">PHONE (click to copy)</span>
+            <span style="display:block;margin-top:0.2rem;font-size:0.76rem;font-weight:600;">+43 6609498486</span>
+          </button>
+        </div>
+
+        <form id="contact-form" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.8rem;">
+          <div>
+            <label class="meta-label" for="contact-topic" data-i18n="drawer.topicLabel">Topic</label>
+            <select id="contact-topic" class="control-input" style="margin-top:0.3rem;">
+              <option value="Atlassian Program / Application Manager Role" data-i18n="drawer.topic1">Atlassian Program / Application Manager Role</option>
+              <option value="Jira Cloud Migration & Architecture" data-i18n="drawer.topic2">Jira Cloud Migration &amp; Architecture</option>
+              <option value="ScriptRunner, Backbone Sync & REST APIs" data-i18n="drawer.topic3">ScriptRunner, Backbone Sync &amp; REST APIs</option>
+              <option value="Automation / Scraping Pipeline" data-i18n="drawer.topic4">Automation / Scraping Pipeline</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label" for="contact-name" data-i18n="drawer.nameLabel">Name / Organization</label>
+            <input id="contact-name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+          </div>
+          <div>
+            <label class="meta-label" for="contact-msg" data-i18n="drawer.msgLabel">Message</label>
+            <textarea id="contact-msg" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Compose Email &amp; Summary</button>
+        </form>
+
+        <div id="contact-confirmation" class="recessed-box" style="display:none;margin-top:1rem;padding:0.85rem;font-size:0.78rem;border-color:var(--status-live);"></div>
+      </div>
+
+      <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
+        Opens your mail client via mailto: or copies a formatted summary.
+      </p>
+    </aside>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast"></div>
+
+  <script src="projects-data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="shared-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

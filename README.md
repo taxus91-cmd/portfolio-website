@@ -1,0 +1,17 @@
+# Federico Tassinari — Portfolio & Freelance Website
+
+Personal portfolio, CV, and freelance consulting website focused on Atlassian Platform Administration, Jira Cloud migrations, Atlassian Forge apps, REST APIs, and local Python automation pipelines.
+
+## Structure
+- `index.html` & `app.js` — Home page with Profile Telemetry, Featured Top 4 Atlassian Forge apps, Branching Out automation previews, Principles & Services, Career Trajectory Gantt, Interactive Capability Ecosystem Graph, Credentials, Grounded CV Assistant, and Contact Drawer.
+- `built.html` — Full filterable catalog of all 6 Jira & Confluence Forge apps plus 2 local automation pipelines.
+- `app.html` — Dedicated 1-pager explainer template (`app.html?slug=<slug>`) with Business Case, 4-step architecture breakdown, security posture, and zoomable UI screenshots.
+- `projects-data.js` & `i18n.js` — Complete project registry and EN / DE / IT localization dictionary.
+- `shared-ui.js` & `styles.css` — Shared theme switcher (dark charcoal / light stone), language persistence, command search palette (`/` or `⌘K`), contact drawer, and bidirectional futuristic scroll animations.
+- `assets/screenshots/` — UI screenshots for all showcased apps.
+
+## Local Preview
+```bash
+python3 -m http.server 8789 --bind 127.0.0.1
+```
+Open `http://127.0.0.1:8789/`.

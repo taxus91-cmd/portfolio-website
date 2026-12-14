@@ -1,0 +1,1131 @@
+/* =========================================================================
+   SHARED PROJECT CATALOG REGISTRY (EN + DE + IT)
+   All 6 Atlassian Forge apps (4 featured on home, all 6 on built.html)
+   + 2 branching-out local automation pipelines.
+   ========================================================================= */
+window.PROJECTS_DATA = [
+  {
+    slug: "jira-guard",
+    name: "JiraGuard",
+    shortTitle: "JiraGuard — Governance & Config Manager",
+    tagline: "Continuous configuration auditing, custom field intelligence, permission risk analysis, and remediation tracking natively inside Jira Cloud.",
+    platform: "Jira Cloud",
+    category: "jira",
+    badge: "JIRA CLOUD · FORGE · 7 MODULES",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: true,
+    shortDesc:
+      "Enterprise Jira Cloud governance suite scanning projects, permission schemes, workflows, and custom fields into a scored health dashboard with guided remediation.",
+    chips: ["Atlassian Forge", "React + TypeScript", "Recharts", "Forge KVS"],
+    screenshot: "assets/screenshots/jira-guard.png",
+    screenshotCaption:
+      "JiraGuard Overview dashboard showing overall instance health score, project health distribution, severity breakdown, and configuration insight metrics.",
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud (Global & Admin Page)" },
+      { label: "Runtime & UI", value: "Forge Node.js 22 · React + TS + Recharts" },
+      { label: "Data Residency", value: "100% Forge KVS · Zero External Egress" },
+      { label: "Capabilities", value: "Modules A–G · Scheduled Daily Scans" }
+    ],
+    businessCase: {
+      headline: "Stop configuration drift before it breaks migrations, security, or reporting.",
+      problem:
+        "Growing Jira instances accumulate hundreds of duplicate custom fields, overly permissive default schemes, and divergent project workflows—slowing indexing, exposing sensitive projects, and stalling Cloud migrations.",
+      solution:
+        "JiraGuard runs deterministic scans across company-managed and team-managed projects, calculates a transparent governance score, clusters similar custom fields with evidence caveats, and turns findings into tracked exceptions or Jira remediation issues.",
+      outcomes: [
+        "Replaces ad-hoc spreadsheet audits with repeatable daily or manual governance scans.",
+        "Pinpoints anonymous/broad permission grants and missing issue security coverage in seconds.",
+        "Provides defensible remediation effort estimates and full audit trails per finding."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Collect Inventory via Jira REST API",
+        detail: "Reads projects, workflow schemes, permission schemes, issue types, and custom field contexts using scoped Forge app permissions."
+      },
+      {
+        step: "02",
+        title: "Evaluate Governance Policies",
+        detail: "Applies configurable rules (Modules A–G) across classic and next-gen projects to classify configuration drift, exposure, and lifecycle hygiene."
+      },
+      {
+        step: "03",
+        title: "Score & Cluster Custom Fields",
+        detail: "Scores instance and project health while clustering duplicate/global custom fields without ever blindly recommending unsafe deletions."
+      },
+      {
+        step: "04",
+        title: "Track Exceptions & Remediation",
+        detail: "Stores findings, comments, approved exceptions, and linked Jira remediation tickets inside Forge Key-Value Storage."
+      }
+    ],
+    modules: [
+      { key: "jiraguard-global-page", type: "jira:globalPage", role: "Full governance workbench for Jira admins & leads" },
+      { key: "jiraguard-admin-page", type: "jira:adminPage", role: "Instance administration entry point" },
+      { key: "scheduled-scan-fn", type: "scheduledTrigger", role: "Automated periodic configuration drift scans" },
+      { key: "Forge KVS + Jira REST", type: "storage:app", role: "Stores scan snapshots, policies, exceptions & audit logs" }
+    ],
+    securityPosture:
+      "Runs on Atlassian Forge (Node.js 22) with zero external backend servers. Uses scoped Jira read/write/config permissions and stores all audit overlays inside tenant-isolated Forge KVS.",
+    contactTopic: "Atlassian Program / Application Manager Role",
+    i18n: {
+      de: {
+        shortTitle: "JiraGuard — Governance & Config Manager",
+        tagline: "Kontinuierliche Konfigurations-Audits, Custom-Field-Analyse, Berechtigungs-Risikoprüfung und Remediation-Tracking nativ in Jira Cloud.",
+        badge: "JIRA CLOUD · FORGE · 7 MODULE",
+        shortDesc: "Enterprise-Jira-Cloud-Governance-Suite, die Projekte, Berechtigungsschemata, Workflows und Custom Fields in ein bewertetes Health-Dashboard mit geführter Behebung überführt.",
+        screenshotCaption: "JiraGuard-Übersicht mit Gesamt-Health-Score, Projektverteilung, Schweregrad-Aufschlüsselung und Konfigurations-Metriken.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud (Global & Admin Page)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React + TS + Recharts" },
+          { label: "Datenresidenz", value: "100 % Forge KVS · Kein externer Egress" },
+          { label: "Funktionen", value: "Module A–G · Tägliche geplante Scans" }
+        ],
+        businessCase: {
+          headline: "Konfigurationsdrift stoppen, bevor Migrationen, Sicherheit oder Reports leiden.",
+          problem: "Wachsende Jira-Instanzen sammeln hunderte doppelte Custom Fields, zu offene Standard-Berechtigungsschemata und abweichende Workflows an – was Indizierung bremst, sensible Projekte gefährdet und Cloud-Migrationen verzögert.",
+          solution: "JiraGuard führt deterministische Scans über unternehmens- und teamverwaltete Projekte aus, berechnet einen nachvollziehbaren Governance-Score, gruppiert ähnliche Custom Fields mit Evidenzhinweisen und überführt Befunde in Ausnahmen oder Jira-Tickets.",
+          outcomes: [
+            "Ersetzt Ad-hoc-Tabellen-Audits durch reproduzierbare tägliche oder manuelle Governance-Scans.",
+            "Erkennt anonyme/breite Berechtigungen sowie fehlende Issue-Security-Schemata in Sekunden.",
+            "Liefert belastbare Aufwandsschätzungen und vollständige Audit-Trails pro Befund."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Inventar via Jira REST API erfassen", detail: "Liest Projekte, Workflow- und Berechtigungsschemata, Vorgangstypen sowie Custom-Field-Kontexte über granulare Forge-Berechtigungen." },
+          { step: "02", title: "Governance-Richtlinien auswerten", detail: "Wendet konfigurierbare Regeln (Module A–G) auf Classic- und Next-Gen-Projekte an, um Drift, Risiken und Hygiene zu klassifizieren." },
+          { step: "03", title: "Scores & Custom-Field-Cluster", detail: "Bewertet Instanz- und Projektzustand und erkennt doppelte/globale Felder, ohne jemals unsichere Löschungen blind zu empfehlen." },
+          { step: "04", title: "Ausnahmen & Behebung verfolgen", detail: "Speichert Befunde, Kommentare, genehmigte Ausnahmen und verknüpfte Jira-Tickets direkt im Forge Key-Value Store." }
+        ],
+        modules: [
+          { key: "jiraguard-global-page", type: "jira:globalPage", role: "Vollständige Governance-Workbench für Jira-Admins & Leads" },
+          { key: "jiraguard-admin-page", type: "jira:adminPage", role: "Einstiegspunkt in der Instanz-Administration" },
+          { key: "scheduled-scan-fn", type: "scheduledTrigger", role: "Automatisierte periodische Konfigurations-Scans" },
+          { key: "Forge KVS + Jira REST", type: "storage:app", role: "Speichert Scan-Snapshots, Richtlinien, Ausnahmen & Audit-Logs" }
+        ],
+        securityPosture: "Läuft auf Atlassian Forge (Node.js 22) ohne externe Backend-Server. Nutzt granulare Jira-Berechtigungen und speichert alle Audit-Daten mandantenisoliert in Forge KVS."
+      },
+      it: {
+        shortTitle: "JiraGuard — Governance & Config Manager",
+        tagline: "Audit continui della configurazione, analisi dei Custom Field, verifica dei rischi sui permessi e tracciamento delle correzioni nativamente in Jira Cloud.",
+        badge: "JIRA CLOUD · FORGE · 7 MODULI",
+        shortDesc: "Suite enterprise di governance per Jira Cloud che analizza progetti, schemi permessi, workflow e campi personalizzati in una dashboard con punteggio e rimediazione guidata.",
+        screenshotCaption: "Dashboard principale di JiraGuard con health score globale, distribuzione dei progetti, gravità dei rilievi e indicatori di configurazione.",
+        telemetry: [
+          { label: "Piattaforma", value: "Jira Cloud (Global & Admin Page)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React + TS + Recharts" },
+          { label: "Residenza Dati", value: "100% Forge KVS · Zero Egress Esterno" },
+          { label: "Funzionalità", value: "Moduli A–G · Scansioni Giornaliere" }
+        ],
+        businessCase: {
+          headline: "Fermare la deriva di configurazione prima che comprometta migrazioni, sicurezza o report.",
+          problem: "Le istanze Jira in crescita accumulano centinaia di campi personalizzati duplicati, schemi permessi troppo permissivi e workflow divergenti, rallentando l'indicizzazione ed esponendo progetti sensibili.",
+          solution: "JiraGuard esegue scansioni deterministiche su progetti company-managed e team-managed, calcola un punteggio di governance trasparente, raggruppa i campi duplicati con evidenze chiare e trasforma i rilievi in eccezioni o ticket Jira.",
+          outcomes: [
+            "Sostituisce gli audit manuali su fogli di calcolo con scansioni ripetibili giornaliere o su richiesta.",
+            "Individua permessi anonimi o troppo ampi e coperture di sicurezza mancanti in pochi secondi.",
+            "Fornisce stime di effort difendibili e audit trail completi per ogni rilievo."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Raccolta Inventario via REST API", detail: "Legge progetti, schemi workflow, schemi permessi, tipi di issue e contesti dei campi personalizzati tramite permessi Forge granulari." },
+          { step: "02", title: "Valutazione Policy di Governance", detail: "Applica regole configurabili (Moduli A–G) su progetti classic e next-gen per classificare deriva, esposizioni e igiene." },
+          { step: "03", title: "Scoring & Clustering Campi", detail: "Calcola la salute dell'istanza e raggruppa campi duplicati/globali senza mai suggerire eliminazioni cieche e rischiose." },
+          { step: "04", title: "Tracciamento Eccezioni & Fix", detail: "Salva rilievi, commenti, eccezioni approvate e ticket Jira collegati direttamente nello storage Forge KVS." }
+        ],
+        modules: [
+          { key: "jiraguard-global-page", type: "jira:globalPage", role: "Workbench completa di governance per admin e lead Jira" },
+          { key: "jiraguard-admin-page", type: "jira:adminPage", role: "Punto di accesso nell'amministrazione istanza" },
+          { key: "scheduled-scan-fn", type: "scheduledTrigger", role: "Scansioni periodiche automatiche della configurazione" },
+          { key: "Forge KVS + Jira REST", type: "storage:app", role: "Salva snapshot, policy, eccezioni e log di audit" }
+        ],
+        securityPosture: "Eseguita su Atlassian Forge (Node.js 22) senza server backend esterni. Utilizza permessi Jira granulari e salva tutti i dati in Forge KVS isolato per tenant."
+      }
+    }
+  },
+  {
+    slug: "scriptrunner-lite",
+    name: "ScriptRunner-Lite Showcase",
+    shortTitle: "ScriptRunner-Lite — Zero-Egress Forge Replacement",
+    tagline: "Reproducing 8 core ScriptRunner for Jira capabilities natively on Atlassian Forge with zero external egress.",
+    platform: "Jira Cloud",
+    category: "jira",
+    badge: "JIRA CLOUD · FORGE · 8 CAPABILITIES",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: true,
+    shortDesc:
+      "Native Forge replacement for ScriptRunner reproducing Listeners, Behaviours (UIM), Workflow Validators, Post-Functions, Scheduled Jobs, Enhanced JQL, and a KVS Secret Vault.",
+    chips: ["Atlassian Forge", "UI Modifications", "Workflow Validators", "Encrypted KVS Vault"],
+    screenshot: "assets/screenshots/scriptrunner-lite.png",
+    screenshotCaption:
+      "ScriptRunner-Lite Admin Control & Status dashboard displaying UIM registration scope and the live 8-module Forge capability inventory.",
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud (Admin, Issue Panel & UIM)" },
+      { label: "Runtime & UI", value: "Forge Node.js 22 · UI Kit & Custom UIM" },
+      { label: "Data Residency", value: "Zero External Backend · @forge/kvs Secrets" },
+      { label: "Capabilities", value: "8 ScriptRunner Modules via showcase.meta" }
+    ],
+    businessCase: {
+      headline: "Keep core Jira automation and dynamic field behaviours inside Atlassian's security boundary.",
+      problem:
+        "Teams migrating from Jira Data Center often rely heavily on ScriptRunner for dynamic field rules, workflow gates, JQL functions, and event listeners—creating licensing overhead and third-party data-egress reviews.",
+      solution:
+        "ScriptRunner-Lite demonstrates how all 8 core ScriptRunner patterns can be implemented cleanly on native Atlassian Forge primitives, unified through a shared Jira issue entity property and encrypted KVS secret vault.",
+      outcomes: [
+        "Zero external servers or third-party webhooks required—all automation executes inside Forge.",
+        "Combines Jira Expressions (0ms cold start validators) with async triggers and UI Modifications.",
+        "Idempotent event handling prevents duplicate escalation comments or infinite update loops."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Event Triggers & Idempotent Listeners",
+        detail: "Captures issue created, updated, and commented events, checking properties/showcase.meta before escalating high-priority tickets."
+      },
+      {
+        step: "02",
+        title: "Dynamic Field Behaviours (UIM)",
+        detail: "Uses jira:uiModifications across Create, Issue View, and Transition modals to enforce Root Cause fields dynamically for Bugs."
+      },
+      {
+        step: "03",
+        title: "Workflow Gates & JQL Functions",
+        detail: "Enforces Jira Expression workflow validators, stamps closure timestamps via post-functions, and adds custom stale-issue JQL functions."
+      },
+      {
+        step: "04",
+        title: "Admin Console, Cron & Secret Vault",
+        detail: "Runs daily stale-issue scheduled checks and provides an admin expression console paired with encrypted @forge/kvs secret storage."
+      }
+    ],
+    modules: [
+      { key: "high-priority-listener", type: "trigger", role: "Idempotent escalation listener on issue update/create/comment" },
+      { key: "bug-field-behaviour", type: "jira:uiModifications", role: "Dynamic required-field rules on Bug screens" },
+      { key: "require-resolution-note", type: "jira:workflowValidator", role: "0ms Jira Expression transition guardrail" },
+      { key: "stale-issues-jql", type: "jira:jqlFunction", role: "Enhanced JQL queries over showcase.meta properties" }
+    ],
+    securityPosture:
+      "100% native Atlassian Forge execution with zero external remote backends. API credentials and automation playbooks are stored using @forge/kvs encrypted secret storage.",
+    contactTopic: "ScriptRunner, Backbone Sync & REST APIs",
+    i18n: {
+      de: {
+        shortTitle: "ScriptRunner-Lite — Zero-Egress Forge-Alternative",
+        tagline: "8 zentrale ScriptRunner-Funktionen nativ auf Atlassian Forge umgesetzt – komplett ohne externen Datenabfluss.",
+        badge: "JIRA CLOUD · FORGE · 8 MODULE",
+        shortDesc: "Native Forge-Alternative für ScriptRunner mit Listenern, Behaviours (UIM), Workflow-Validatoren, Post-Functions, Scheduled Jobs, Enhanced JQL und verschlüsseltem KVS-Vault.",
+        screenshotCaption: "ScriptRunner-Lite Admin-Übersicht mit UIM-Registrierungsbereich und dem Live-Inventar aller 8 Forge-Module.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud (Admin, Issue Panel & UIM)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · UI Kit & Custom UIM" },
+          { label: "Datenresidenz", value: "Kein externes Backend · @forge/kvs Secrets" },
+          { label: "Funktionen", value: "8 ScriptRunner-Module über showcase.meta" }
+        ],
+        businessCase: {
+          headline: "Zentrale Jira-Automatisierung und dynamische Feldregeln innerhalb von Atlassians Sicherheitsgrenze halten.",
+          problem: "Teams bei der Migration von Jira Data Center hängen oft stark an ScriptRunner für Feldregeln, Workflow-Gates, JQL-Funktionen und Listener – was Lizenzkosten und Drittanbieter-Sicherheitsprüfungen auslöst.",
+          solution: "ScriptRunner-Lite zeigt, wie sich alle 8 Kernmuster sauber auf nativen Atlassian-Forge-Bausteinen umsetzen lassen – verbunden über eine gemeinsame Issue-Entity-Property und einen verschlüsselten KVS-Secret-Vault.",
+          outcomes: [
+            "Keine externen Server oder Drittanbieter-Webhooks nötig – jede Automatisierung läuft in Forge.",
+            "Kombiniert Jira Expressions (0 ms Kaltstart) mit asynchronen Triggern und UI Modifications.",
+            "Idempotente Ereignisverarbeitung verhindert doppelte Eskalationskommentare oder Endlosschleifen."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Event-Trigger & Idempotente Listener", detail: "Erfasst Create-, Update- und Comment-Ereignisse und prüft properties/showcase.meta vor einer Eskalation." },
+          { step: "02", title: "Dynamische Feld-Behaviours (UIM)", detail: "Nutzt jira:uiModifications in Create-, Issue- und Transition-Dialogen, um Root-Cause-Felder für Bugs dynamisch zu erzwingen." },
+          { step: "03", title: "Workflow-Gates & JQL-Funktionen", detail: "Prüft Jira-Expression-Validatoren, setzt Abschluss-Zeitstempel per Post-Function und ergänzt eigene JQL-Abfragen." },
+          { step: "04", title: "Admin-Konsole, Cron & Secret Vault", detail: "Führt tägliche Stale-Issue-Checks aus und bietet eine Admin-Konsole mit verschlüsseltem @forge/kvs Secret-Speicher." }
+        ],
+        modules: [
+          { key: "high-priority-listener", type: "trigger", role: "Idempotenter Eskalations-Listener bei Issue-Änderungen" },
+          { key: "bug-field-behaviour", type: "jira:uiModifications", role: "Dynamische Pflichtfeld-Regeln auf Bug-Masken" },
+          { key: "require-resolution-note", type: "jira:workflowValidator", role: "0-ms-Jira-Expression-Prüfung vor Statusübergängen" },
+          { key: "stale-issues-jql", type: "jira:jqlFunction", role: "Erweiterte JQL-Abfragen auf showcase.meta-Daten" }
+        ],
+        securityPosture: "100 % native Atlassian-Forge-Ausführung ohne externe Server. API-Zugangsdaten und Playbooks liegen verschlüsselt im @forge/kvs Secret-Speicher."
+      },
+      it: {
+        shortTitle: "ScriptRunner-Lite — Alternativa Forge Zero-Egress",
+        tagline: "8 funzionalità chiave di ScriptRunner per Jira riprodotte nativamente su Atlassian Forge con zero egress esterno.",
+        badge: "JIRA CLOUD · FORGE · 8 MODULI",
+        shortDesc: "Alternativa nativa Forge per ScriptRunner che riproduce Listener, Behaviour (UIM), Workflow Validator, Post-Function, Scheduled Job, Enhanced JQL e un Vault KVS cifrato.",
+        screenshotCaption: "Pannello Admin di ScriptRunner-Lite con l'ambito UIM registrato e l'inventario live degli 8 moduli Forge.",
+        telemetry: [
+          { label: "Piattaforma", value: "Jira Cloud (Admin, Issue Panel & UIM)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · UI Kit & Custom UIM" },
+          { label: "Residenza Dati", value: "Zero Backend Esterni · @forge/kvs Secrets" },
+          { label: "Capacità", value: "8 Moduli ScriptRunner via showcase.meta" }
+        ],
+        businessCase: {
+          headline: "Mantenere automazioni Jira e regole dinamiche sui campi dentro il perimetro di sicurezza Atlassian.",
+          problem: "I team che migrano da Jira Data Center dipendono spesso da ScriptRunner per regole dinamiche sui campi, validatori workflow, funzioni JQL e listener, generando costi di licenza e complesse verifiche di egress.",
+          solution: "ScriptRunner-Lite dimostra come implementare tutti gli 8 pattern principali su primitive native Atlassian Forge, collegati tramite una Issue Entity Property condivisa e un Vault KVS cifrato.",
+          outcomes: [
+            "Zero server esterni o webhook di terze parti: tutta l'automazione gira dentro Forge.",
+            "Combina Jira Expressions (validatori a 0 ms) con trigger asincroni e UI Modifications.",
+            "Gestione idempotente degli eventi per evitare commenti duplicati o loop infiniti."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Trigger Eventi & Listener Idempotenti", detail: "Intercetta creazione, aggiornamento e commenti verificando properties/showcase.meta prima di inviare escalation." },
+          { step: "02", title: "Behaviour Dinamici sui Campi (UIM)", detail: "Usa jira:uiModifications nei modali di creazione, vista e transizione per rendere obbligatoria la Root Cause sui Bug." },
+          { step: "03", title: "Workflow Gate & Funzioni JQL", detail: "Applica validatori Jira Expression, salva timestamp di chiusura via post-function e aggiunge funzioni JQL personalizzate." },
+          { step: "04", title: "Console Admin, Cron & Secret Vault", detail: "Esegue controlli giornalieri sui ticket fermi e offre una console amministrativa con archivio cifrato @forge/kvs." }
+        ],
+        modules: [
+          { key: "high-priority-listener", type: "trigger", role: "Listener idempotente di escalation su update/create/comment" },
+          { key: "bug-field-behaviour", type: "jira:uiModifications", role: "Regole dinamiche sui campi obbligatori per i Bug" },
+          { key: "require-resolution-note", type: "jira:workflowValidator", role: "Controllo di transizione a 0 ms con Jira Expression" },
+          { key: "stale-issues-jql", type: "jira:jqlFunction", role: "Query JQL avanzate sulle proprietà showcase.meta" }
+        ],
+        securityPosture: "Esecuzione 100% nativa su Atlassian Forge senza backend remoti. Credenziali API e playbook sono salvati tramite storage cifrato @forge/kvs."
+      }
+    }
+  },
+  {
+    slug: "jira-checklist",
+    name: "Zero-Egress Issue Checklist",
+    shortTitle: "Zero-Egress Issue Checklist (Forge)",
+    tagline: "Live issue checklists, reusable project templates, workflow guardrails, and JQL-indexed dashboard gadgets—100% Runs on Atlassian.",
+    platform: "Jira Cloud",
+    category: "jira",
+    badge: "RUNS ON ATLASSIAN · ZERO EGRESS",
+    badgeClass: "tag-live",
+    featuredOnHome: true,
+    shortDesc:
+      "Self-contained Jira Cloud checklist suite with live issue panels, project auto-apply templates, mandatory transition validators, and 3 executive dashboard gadgets.",
+    chips: ["Runs on Atlassian", "Dashboard Gadgets", "JQL Entity Props", "AST Markdown"],
+    screenshot: "assets/screenshots/jira-checklist.png",
+    screenshotCaption:
+      "Global Hub dashboard aggregating tracked checklist issues, completion percentage, mandatory open items, status donut breakdown, and assigned items.",
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud (Issue Panel, Hub & Gadgets)" },
+      { label: "Runtime & UI", value: "Forge Node.js 24 · React + Vite Custom UI" },
+      { label: "Data Residency", value: "Zero permissions.external · Forge KVS" },
+      { label: "Modules", value: "Global Hub, 3 Gadgets, Validator & Templates" }
+    ],
+    businessCase: {
+      headline: "Enforce Definition of Done and compliance checklists without sending issue data outside Atlassian.",
+      problem:
+        "Regulated engineering and IT operations teams need repeatable QA, onboarding, and release checklists on Jira issues—but strict security reviews often block third-party marketplace apps that transmit data externally.",
+      solution:
+        "Zero-Egress Issue Checklist omits external permissions completely, storing checklists in Forge KVS, syncing JQL-searchable Jira issue entity properties, and blocking workflow transitions until mandatory items are complete.",
+      outcomes: [
+        "Passes strict security and legal due diligence with zero external network egress.",
+        "Auto-applies standardized checklists by project and issue type on ticket creation.",
+        "Surfaces live completion metrics across teams via bounded JQL dashboard gadgets."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Template Auto-Apply on Issue Creation",
+        detail: "Matches project and issue-type templates when an issue is created and populates structured checklist items with optional mandatory flags."
+      },
+      {
+        step: "02",
+        title: "Safe AST Markdown Issue Panel",
+        detail: "Renders interactive items, @assignees, priorities, and due dates using a pure AST tokenizer without unsafe HTML injection."
+      },
+      {
+        step: "03",
+        title: "JQL Property Sync & Workflow Validator",
+        detail: "Syncs summary counts to Jira Issue Entity Properties so native JQL and workflow validators can block incomplete transitions."
+      },
+      {
+        step: "04",
+        title: "Global Hub & Dashboard Gadgets",
+        detail: "Powers Completion %, Status Pie Chart, and Assigned-to-Me gadgets using bounded JQL queries for fast portfolio visibility."
+      }
+    ],
+    modules: [
+      { key: "issue-checklist-panel", type: "jira:issuePanel", role: "Interactive checklist editor directly inside Jira issues" },
+      { key: "checklist-global-hub", type: "jira:globalPage", role: "Cross-project checklist progress & template management hub" },
+      { key: "checklist-completion-gadget", type: "jira:dashboardGadget", role: "Completion %, Pie Chart & Assigned-to-Me gadgets" },
+      { key: "mandatory-checklist-validator", type: "jira:workflowValidator", role: "Prevents transitions while mandatory items remain open" }
+    ],
+    securityPosture:
+      "Eligible for 'Runs on Atlassian': permissions.external is completely omitted from manifest.yml, all assets are bundled locally, and markdown is parsed via a strict React AST tokenizer.",
+    contactTopic: "Jira Cloud Migration & Architecture",
+    i18n: {
+      de: {
+        shortTitle: "Zero-Egress Issue Checklist (Forge)",
+        tagline: "Live-Checklisten in Vorgängen, wiederverwendbare Projektvorlagen, Workflow-Validatoren und JQL-indizierte Dashboard-Gadgets – 100 % Runs on Atlassian.",
+        badge: "RUNS ON ATLASSIAN · ZERO EGRESS",
+        shortDesc: "Abgeschlossene Jira-Cloud-Checklisten-Suite mit Live-Issue-Panel, automatischen Projektvorlagen, Pflicht-Workflow-Validatoren und 3 Dashboard-Gadgets.",
+        screenshotCaption: "Global-Hub-Dashboard mit verfolgten Checklisten-Issues, Abschlussquote, offenen Pflichtpunkten, Status-Donut und zugewiesenen Aufgaben.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud (Issue Panel, Hub & Gadgets)" },
+          { label: "Runtime & UI", value: "Forge Node.js 24 · React + Vite Custom UI" },
+          { label: "Datenresidenz", value: "Kein permissions.external · Forge KVS" },
+          { label: "Module", value: "Global Hub, 3 Gadgets, Validator & Vorlagen" }
+        ],
+        businessCase: {
+          headline: "Definition of Done und Compliance-Checklisten durchsetzen, ohne Issue-Daten aus Atlassian zu senden.",
+          problem: "Regulierte Engineering- und IT-Teams brauchen standardisierte QA-, Onboarding- und Release-Checklisten in Jira – strenge Sicherheitsprüfungen blockieren jedoch oft Marketplace-Apps mit externem Datenabfluss.",
+          solution: "Zero-Egress Issue Checklist verzichtet komplett auf externe Netzwerk-Berechtigungen, speichert Checklisten in Forge KVS, synchronisiert JQL-durchsuchbare Entity-Properties und blockiert Statusübergänge bei offenen Pflichtpunkten.",
+          outcomes: [
+            "Besteht strenge Security- und Legal-Due-Diligence ohne jeglichen externen Datenverkehr.",
+            "Wendet standardisierte Vorlagen nach Projekt und Vorgangstyp automatisch bei Erstellung an.",
+            "Zeigt Live-Fortschritt über schnelle, begrenzte JQL-Dashboard-Gadgets."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Vorlagen automatisch anwenden", detail: "Ordnet beim Erstellen eines Vorgangs passende Projekt- und Vorgangstyp-Vorlagen samt Pflicht-Flags zu." },
+          { step: "02", title: "Sicheres AST-Markdown-Panel", detail: "Rendert interaktive Punkte, @Zuweisungen, Prioritäten und Fristen über einen reinen AST-Tokenizer ohne unsicheres HTML." },
+          { step: "03", title: "JQL-Sync & Workflow-Validator", detail: "Synchronisiert Summen in Jira Entity Properties, damit JQL und Validatoren unvollständige Übergänge blockieren." },
+          { step: "04", title: "Global Hub & Dashboard-Gadgets", detail: "Versorgt Fortschritts-, Kreisdiagramm- und Meine-Aufgaben-Gadgets mit performanten JQL-Abfragen." }
+        ],
+        modules: [
+          { key: "issue-checklist-panel", type: "jira:issuePanel", role: "Interaktiver Checklisten-Editor direkt im Jira-Vorgang" },
+          { key: "checklist-global-hub", type: "jira:globalPage", role: "Projektübergreifender Hub für Fortschritt & Vorlagen" },
+          { key: "checklist-completion-gadget", type: "jira:dashboardGadget", role: "Fortschritts-, Donut- & Zugewiesen-Gadgets" },
+          { key: "mandatory-checklist-validator", type: "jira:workflowValidator", role: "Blockiert Übergänge bei offenen Pflichtpunkten" }
+        ],
+        securityPosture: "Qualifiziert für 'Runs on Atlassian': permissions.external fehlt komplett in manifest.yml, alle Assets sind lokal gebündelt und Markdown wird per striktem React-AST geparst."
+      },
+      it: {
+        shortTitle: "Zero-Egress Issue Checklist (Forge)",
+        tagline: "Checklist live nelle issue, template di progetto riutilizzabili, validatori di workflow e gadget JQL — 100% Runs on Atlassian.",
+        badge: "RUNS ON ATLASSIAN · ZERO EGRESS",
+        shortDesc: "Suite completa per checklist su Jira Cloud con pannello issue live, applicazione automatica dei template, validatori obbligatori e 3 gadget dashboard.",
+        screenshotCaption: "Dashboard Global Hub con issue monitorate, percentuale di completamento, voci obbligatorie aperte, grafico a ciambella e attività assegnate.",
+        telemetry: [
+          { label: "Piattaforma", value: "Jira Cloud (Issue Panel, Hub & Gadget)" },
+          { label: "Runtime & UI", value: "Forge Node.js 24 · React + Vite Custom UI" },
+          { label: "Residenza Dati", value: "Zero permissions.external · Forge KVS" },
+          { label: "Moduli", value: "Global Hub, 3 Gadget, Validator & Template" }
+        ],
+        businessCase: {
+          headline: "Garantire Definition of Done e checklist di conformità senza inviare dati fuori da Atlassian.",
+          problem: "I team engineering e IT regolamentati necessitano di checklist QA, onboarding e rilascio su Jira, ma le verifiche di sicurezza bloccano spesso app terze con egress dati esterno.",
+          solution: "Zero-Egress Issue Checklist omette del tutto i permessi di rete esterni, salva le checklist in Forge KVS, sincronizza proprietà JQL sulle issue e blocca le transizioni finché le voci obbligatorie non sono chiuse.",
+          outcomes: [
+            "Supera rigorose verifiche legali e di sicurezza con zero traffico dati verso l'esterno.",
+            "Applica automaticamente template standardizzati per progetto e tipo di issue alla creazione.",
+            "Espone metriche di avanzamento in tempo reale tramite gadget dashboard JQL."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Auto-Applicazione Template", detail: "Abbina i template per progetto e tipo issue alla creazione del ticket, popolando le voci e i flag obbligatori." },
+          { step: "02", title: "Pannello Issue con Markdown AST", detail: "Mostra voci interattive, @assegnatari, priorità e scadenze tramite un tokenizer AST puro senza HTML non sicuro." },
+          { step: "03", title: "Sync Proprietà JQL & Validatore", detail: "Sincronizza i conteggi sulle Issue Entity Properties così JQL e validatori bloccano transizioni incomplete." },
+          { step: "04", title: "Global Hub & Gadget Dashboard", detail: "Alimenta i gadget Completamento %, Grafico a Torta e Assegnati a me con query JQL delimitate." }
+        ],
+        modules: [
+          { key: "issue-checklist-panel", type: "jira:issuePanel", role: "Editor checklist interattivo direttamente dentro le issue Jira" },
+          { key: "checklist-global-hub", type: "jira:globalPage", role: "Hub trasversale per stato avanzamento e gestione template" },
+          { key: "checklist-completion-gadget", type: "jira:dashboardGadget", role: "Gadget Completamento %, Torta e Assegnati a me" },
+          { key: "mandatory-checklist-validator", type: "jira:workflowValidator", role: "Impedisce le transizioni con voci obbligatorie ancora aperte" }
+        ],
+        securityPosture: "Idonea per 'Runs on Atlassian': permissions.external è assente da manifest.yml, tutti gli asset sono inclusi localmente e il markdown usa un parser AST React sicuro."
+      }
+    }
+  },
+  {
+    slug: "confluence-command-center",
+    name: "App Command Center",
+    shortTitle: "App Command Center for Confluence",
+    tagline: "Marketplace license tracking, Sydney-timezone renewal alerts, 12-month spend forecasting, and curated executive visibility inside Confluence Cloud.",
+    platform: "Confluence Cloud",
+    category: "confluence",
+    badge: "CONFLUENCE CLOUD · FORGE · FINOPS",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: true,
+    shortDesc:
+      "Tracks purchased Atlassian Marketplace apps, license expiry rollovers, 12-month spend forecasts, and Connect-to-Forge migration status with CSV import/export.",
+    chips: ["Confluence Cloud", "12-Mo Spend Forecast", "Snapshot Macro", "Daily Cron Trigger"],
+    screenshot: "assets/screenshots/confluence-command-center.png",
+    screenshotCaption:
+      "App Command Center overview displaying KPI summaries, 12-month license spend forecast, category distribution, and upcoming Marketplace renewals.",
+    telemetry: [
+      { label: "Platform", value: "Confluence Cloud (Global Page & Macro)" },
+      { label: "Runtime & UI", value: "Forge Node.js 22 · React + TS + Recharts" },
+      { label: "Data Residency", value: "Forge KVS · Group & User Access Control" },
+      { label: "Automation", value: "Daily Sydney-Rollover Renewal Check" }
+    ],
+    businessCase: {
+      headline: "Give IT Ops, Finance, and Atlassian Admins one source of truth for Marketplace app spend and renewals.",
+      problem:
+        "Organizations running 25–50+ Marketplace apps lose track of upcoming annual renewals, surprise seat-tier price jumps, redundant diagramming tools, and Connect apps requiring Forge migration.",
+      solution:
+        "App Command Center ingests Marketplace billing CSVs via non-destructive upsert, evaluates expiry thresholds against Atlassian's Australia/Sydney billing rollover, forecasts 12-month spend, and embeds live read-only Snapshot Macros in Confluence pages.",
+      outcomes: [
+        "Eliminates missed renewal deadlines with automated 90/60/30-day alert thresholds.",
+        "Models upcoming tier-step price jumps as headcount grows month over month.",
+        "Protects sensitive cost data with server-side Confluence admin & allowlisted viewer checks."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "CSV Ingestion & Non-Destructive Upsert",
+        detail: "Validates Marketplace CSV exports, adds new apps, updates billing fields, and preserves admin-curated cost centers, owners, and visibility."
+      },
+      {
+        step: "02",
+        title: "Daily Renewal Trigger (Sydney Rollover)",
+        detail: "Scheduled daily trigger computes days-until-expiry using Australia/Sydney billing cutoffs and flags 90/60/30-day or expired apps."
+      },
+      {
+        step: "03",
+        title: "12-Month Spend & Tier-Jump Forecasting",
+        detail: "Pure forecast helpers project monthly vs. annual renewals and highlight apps crossing billable seat tier thresholds."
+      },
+      {
+        step: "04",
+        title: "Curated Views & Confluence Snapshot Macro",
+        detail: "Separates hidden free connectors from paid spend and lets leadership embed live read-only summaries on Confluence pages."
+      }
+    ],
+    modules: [
+      { key: "app-command-center-page", type: "confluence:globalPage", role: "Full FinOps inventory, forecasting & admin editing hub" },
+      { key: "app-command-center-snapshot", type: "macro", role: "Read-only summary macro embeddable in Confluence pages" },
+      { key: "daily-renewal-check", type: "scheduledTrigger", role: "Daily expiry & renewal threshold recalculation" },
+      { key: "asUser Admin Guard", type: "auth + storage:app", role: "Enforces Confluence admin & allowlisted viewer access" }
+    ],
+    securityPosture:
+      "All CSV parsing, forecasting, and access control stay inside Atlassian Forge. Viewers are authorized server-side via Confluence admin checks plus explicit admin-configured user and group allowlists.",
+    contactTopic: "Jira Cloud Migration & Architecture",
+    i18n: {
+      de: {
+        shortTitle: "App Command Center für Confluence",
+        tagline: "Marketplace-Lizenztracking, Verlängerungswarnungen nach Sydney-Zeitzone, 12-Monats-Kostenprognose und kuratierte Transparenz in Confluence Cloud.",
+        badge: "CONFLUENCE CLOUD · FORGE · FINOPS",
+        shortDesc: "Verfolgt gekaufte Atlassian-Marketplace-Apps, Lizenzabläufe, 12-Monats-Ausgabenprognosen und den Connect-zu-Forge-Migrationsstatus inklusive CSV-Import/-Export.",
+        screenshotCaption: "App Command Center Übersicht mit KPI-Karten, 12-Monats-Ausgabenprognose, Kategorie-Verteilung und anstehenden Marketplace-Verlängerungen.",
+        telemetry: [
+          { label: "Plattform", value: "Confluence Cloud (Global Page & Makro)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React + TS + Recharts" },
+          { label: "Datenresidenz", value: "Forge KVS · Gruppen- & Benutzerzugriff" },
+          { label: "Automatisierung", value: "Tägliche Prüfung (Sydney-Rollover)" }
+        ],
+        businessCase: {
+          headline: "IT Ops, Finance und Atlassian-Admins eine zentrale Quelle für App-Kosten und Verlängerungen geben.",
+          problem: "Unternehmen mit 25–50+ Marketplace-Apps verlieren leicht den Überblick über Jahresverlängerungen, plötzliche Preissprünge bei User-Tiers, redundante Tools und anstehende Connect-zu-Forge-Migrationen.",
+          solution: "App Command Center importiert Abrechnungs-CSVs nicht-destruktiv, berechnet Fristen nach Atlassians Sydney-Rollover, prognostiziert 12-Monats-Kosten und bettet schreibgeschützte Snapshot-Makros direkt in Confluence-Seiten ein.",
+          outcomes: [
+            "Verhindert verpasste Kündigungs- oder Verlängerungsfristen durch 90/60/30-Tage-Schwellenwerte.",
+            "Modelliert bevorstehende User-Tier-Preissprünge bei wachsendem Personalbestand.",
+            "Schützt sensible Kostendaten durch serverseitige Admin- und Allowlist-Prüfungen."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "CSV-Import & Nicht-Destruktiver Upsert", detail: "Validiert Marketplace-CSVs, ergänzt neue Apps und bewahrt gepflegte Kostenstellen, Owner und Sichtbarkeiten." },
+          { step: "02", title: "Täglicher Renewal-Trigger (Sydney)", detail: "Berechnet täglich Restlaufzeiten gemäß Australia/Sydney-Abrechnungsgrenzen und markiert 90/60/30-Tage-Fälle." },
+          { step: "03", title: "12-Monats- & Tier-Jump-Prognose", detail: "Projiziert monatliche vs. jährliche Verlängerungen und zeigt Apps an, die bald höhere Lizenzstufen erreichen." },
+          { step: "04", title: "Kuratierte Ansicht & Snapshot-Makro", detail: "Trennt kostenlose Connectoren von bezahlten Ausgaben und bettet Live-Zusammenfassungen auf Confluence-Seiten ein." }
+        ],
+        modules: [
+          { key: "app-command-center-page", type: "confluence:globalPage", role: "FinOps-Inventar, Kostenprognose & Admin-Bearbeitung" },
+          { key: "app-command-center-snapshot", type: "macro", role: "Schreibgeschütztes Zusammenfassungs-Makro für Seiten" },
+          { key: "daily-renewal-check", type: "scheduledTrigger", role: "Tägliche Neuberechnung der Lizenzabläufe" },
+          { key: "asUser Admin Guard", type: "auth + storage:app", role: "Erzwingt Confluence-Admin- & Allowlist-Zugriffsrechte" }
+        ],
+        securityPosture: "CSV-Parsing, Prognosen und Zugriffskontrolle verbleiben komplett in Atlassian Forge. Betrachter werden serverseitig über Confluence-Admin-Rechte und explizite Allowlists autorisiert."
+      },
+      it: {
+        shortTitle: "App Command Center per Confluence",
+        tagline: "Monitoraggio licenze Marketplace, avvisi di rinnovo con fuso orario Sydney, previsione costi a 12 mesi e visibilità controllata in Confluence Cloud.",
+        badge: "CONFLUENCE CLOUD · FORGE · FINOPS",
+        shortDesc: "Traccia le app Atlassian Marketplace acquistate, le scadenze delle licenze, le previsioni di spesa a 12 mesi e lo stato di migrazione Connect-to-Forge con import/export CSV.",
+        screenshotCaption: "Panoramica di App Command Center con KPI di spesa, grafico previsionale a 12 mesi, ripartizione per categoria e rinnovi imminenti.",
+        telemetry: [
+          { label: "Piattaforma", value: "Confluence Cloud (Global Page & Macro)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React + TS + Recharts" },
+          { label: "Residenza Dati", value: "Forge KVS · Controllo Accessi Utenti/Gruppi" },
+          { label: "Automazione", value: "Controllo Giornaliero (Rollover Sydney)" }
+        ],
+        businessCase: {
+          headline: "Offrire a IT Ops, Finance e Admin Atlassian un'unica fonte di verità su spese e rinnovi Marketplace.",
+          problem: "Le aziende con 25–50+ app Marketplace perdono facilmente visibilità su rinnovi annuali, salti di fascia utenti, strumenti duplicati e app Connect da migrare su Forge.",
+          solution: "App Command Center importa i CSV Marketplace con upsert non distruttivo, valuta le scadenze sul rollover Australia/Sydney, stima la spesa a 12 mesi e integra macro Snapshot in sola lettura nelle pagine Confluence.",
+          outcomes: [
+            "Elimina le scadenze dimenticate con soglie automatiche a 90/60/30 giorni.",
+            "Modella in anticipo i salti di fascia prezzo al crescere degli utenti fatturabili.",
+            "Protegge i dati di costo con verifiche lato server per admin e allowlist approvate."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Import CSV & Upsert Non Distruttivo", detail: "Valida gli export CSV del Marketplace, aggiunge nuove app e preserva centri di costo, owner e visibilità già configurati." },
+          { step: "02", title: "Trigger Giornaliero (Rollover Sydney)", detail: "Calcola ogni giorno i giorni alla scadenza rispetto al fuso Australia/Sydney segnalando soglie a 90/60/30 giorni." },
+          { step: "03", title: "Previsione Spesa 12 Mesi & Tier Jump", detail: "Proietta rinnovi mensili e annuali evidenziando le app prossime al superamento della soglia di utenti." },
+          { step: "04", title: "Viste Curate & Macro Snapshot", detail: "Separa i connettori gratuiti dalla spesa reale e consente di incorporare riepiloghi live nelle pagine Confluence." }
+        ],
+        modules: [
+          { key: "app-command-center-page", type: "confluence:globalPage", role: "Hub completo per inventario FinOps, forecast e modifiche" },
+          { key: "app-command-center-snapshot", type: "macro", role: "Macro di riepilogo in sola lettura per pagine Confluence" },
+          { key: "daily-renewal-check", type: "scheduledTrigger", role: "Ricalcolo giornaliero di scadenze e soglie di rinnovo" },
+          { key: "asUser Admin Guard", type: "auth + storage:app", role: "Applica controlli admin Confluence e allowlist di lettura" }
+        ],
+        securityPosture: "Parsing CSV, previsioni e controllo accessi restano interamente dentro Atlassian Forge. Gli utenti autorizzati sono verificati lato server tramite permessi admin e allowlist."
+      }
+    }
+  },
+  {
+    slug: "jira-announcer",
+    name: "Jira Announcer",
+    shortTitle: "Jira Announcer (Forge)",
+    tagline: "Targeted in-app popup dialogs and flag notices for Jira Cloud users until acknowledged or snoozed.",
+    platform: "Jira Cloud",
+    category: "jira",
+    badge: "JIRA CLOUD · FORGE · PRODUCTION",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: false,
+    shortDesc:
+      "Displays targeted modal popups or bottom-left flags across Jira pages until confirmed, featuring a rich editor, CSV project import (up to 2,000 keys), and read reports.",
+    chips: ["Global Background Script", "CSV 2,000 Projects", "Group/User Targeting", "Read Receipts"],
+    screenshot: "assets/screenshots/jira-announcer.png",
+    screenshotCaption:
+      "Jira Announcer admin console listing active, scheduled, and draft announcements with project/group audience targeting and confirmation counts.",
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud (Admin, Global Page & Background)" },
+      { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI" },
+      { label: "Targeting Scale", value: "Up to 2,000 Projects + Groups & Users" },
+      { label: "Environment", value: "Deployed to Production · Runs on Atlassian" }
+    ],
+    businessCase: {
+      headline: "Reach Jira users where they actually work during migrations, outages, and security rollouts.",
+      problem:
+        "Critical notices about Jira Cloud cutovers, SSO deadlines, or maintenance windows get buried in email and Slack—leading to support spikes and missed compliance steps.",
+      solution:
+        "Jira Announcer adapts Announcer for Jira Data Center onto Forge Cloud using a lightweight global background script that evaluates audience, schedule, and acknowledgement state to display popups or flags directly inside Jira.",
+      outcomes: [
+        "Targets specific Jira projects (imported via CSV and validated against Jira), groups, or named users.",
+        "Tracks exact per-user confirmation receipts with a dedicated 'My announcements' history page.",
+        "Supports optional snooze intervals and revision resets when an announcement changes."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Author & Target in Admin Console",
+        detail: "Admins compose rich markdown/visual notices, pick Popup or Flag display, schedule Show-from/until windows, and import up to 2,000 project keys via CSV."
+      },
+      {
+        step: "02",
+        title: "Lightweight Background Evaluation",
+        detail: "A jira:globalBackgroundScript evaluates live schedules, project context, group memberships, and user acknowledgement/snooze state."
+      },
+      {
+        step: "03",
+        title: "Display Modal or Flag Notice",
+        detail: "Unconfirmed users see a styled dialog or flag with customizable button text and optional snooze cooldown."
+      },
+      {
+        step: "04",
+        title: "Audit Acknowledgements",
+        detail: "Confirmations are persisted in Forge KVS read receipts so admins can inspect who confirmed and revisit notices in 'My announcements'."
+      }
+    ],
+    modules: [
+      { key: "jira-announcer-admin", type: "jira:adminPage", role: "Admin CRUD console, CSV project importer & reader reports" },
+      { key: "jira-announcer-background", type: "jira:globalBackgroundScript", role: "Evaluates pending notices across every Jira page" },
+      { key: "jira-announcer-mine", type: "jira:globalPage", role: "'My announcements' history of confirmed notices" },
+      { key: "jira-announcer-installed", type: "trigger", role: "Seeds initial IT company announcements on install" }
+    ],
+    securityPosture:
+      "Server-side Jira administrator verification (ADMINISTER permission via api.asUser()) guards all management resolvers; all state lives in Forge KVS with zero external egress.",
+    contactTopic: "Atlassian Program / Application Manager Role",
+    i18n: {
+      de: {
+        shortTitle: "Jira Announcer (Forge)",
+        tagline: "Zielgerichtete In-App-Popups und Flag-Hinweise für Jira-Cloud-Nutzer bis zur Bestätigung oder Wiedervorlage.",
+        badge: "JIRA CLOUD · FORGE · PRODUKTION",
+        shortDesc: "Zeigt zielgerichtete Popups oder Flags auf Jira-Seiten bis zur Bestätigung an – mit Rich-Editor, CSV-Projektimport (bis 2.000 Keys) und Lesebestätigungen.",
+        screenshotCaption: "Jira Announcer Admin-Konsole mit aktiven, geplanten und deaktivierten Ankündigungen samt Zielgruppen-Targeting und Bestätigungszahlen.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud (Admin, Global Page & Background)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI" },
+          { label: "Targeting-Umfang", value: "Bis zu 2.000 Projekte + Gruppen & Nutzer" },
+          { label: "Umgebung", value: "In Produktion deployed · Runs on Atlassian" }
+        ],
+        businessCase: {
+          headline: "Jira-Nutzer genau dort erreichen, wo sie arbeiten – bei Migrationen, Wartungen und Security-Rollouts.",
+          problem: "Wichtige Hinweise zu Cloud-Cutovers, SSO-Fristen oder Wartungsfenstern gehen in E-Mails und Slack oft unter und führen zu Support-Anfragen.",
+          solution: "Jira Announcer portiert das Data-Center-Konzept auf Forge Cloud: Ein leichtgewichtiges Background-Script prüft Zielgruppe, Zeitplan und Bestätigungsstatus und blendet Dialoge oder Flags direkt in Jira ein.",
+          outcomes: [
+            "Filtert präzise nach Jira-Projekten (per CSV validiert), Gruppen oder einzelnen Benutzern.",
+            "Erfasst exakte Lesebestätigungen pro Nutzer inklusive persönlicher Übersicht 'My announcements'.",
+            "Unterstützt optionale Snooze-Intervalle und Revisions-Resets bei Änderungen."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Erstellen & Zielgruppe festlegen", detail: "Admins verfassen Hinweise im Visual-/Code-Editor, wählen Popup oder Flag, planen Zeiträume und importieren bis zu 2.000 Projektkeys per CSV." },
+          { step: "02", title: "Leichtgewichtige Hintergrund-Prüfung", detail: "Ein jira:globalBackgroundScript prüft Zeitplan, Projektkontext, Gruppenmitgliedschaft und Bestätigungsstatus." },
+          { step: "03", title: "Dialog oder Flag anzeigen", detail: "Offene Nutzer sehen ein gestyltes Modal oder Flag mit eigenem Button-Text und optionalem Snooze." },
+          { step: "04", title: "Bestätigungen auswerten", detail: "Bestätigungen werden in Forge KVS protokolliert und sind für Admins im Lesebericht sowie für Nutzer abrufbar." }
+        ],
+        modules: [
+          { key: "jira-announcer-admin", type: "jira:adminPage", role: "Admin-Konsole, CSV-Projektimport & Leseberichte" },
+          { key: "jira-announcer-background", type: "jira:globalBackgroundScript", role: "Prüft offene Ankündigungen auf jeder Jira-Seite" },
+          { key: "jira-announcer-mine", type: "jira:globalPage", role: "'My announcements' Archiv bestätigter Hinweise" },
+          { key: "jira-announcer-installed", type: "trigger", role: "Legt bei Installation initiale IT-Ankündigungen an" }
+        ],
+        securityPosture: "Serverseitige Jira-Admin-Prüfung (ADMINISTER via api.asUser()) schützt alle Verwaltungs-Resolver; sämtliche Daten liegen ohne externen Egress in Forge KVS."
+      },
+      it: {
+        shortTitle: "Jira Announcer (Forge)",
+        tagline: "Dialog popup e banner flag mirati dentro Jira Cloud finché l'utente non conferma o posticipa.",
+        badge: "JIRA CLOUD · FORGE · PRODUZIONE",
+        shortDesc: "Mostra popup modali o avvisi in-app nelle pagine Jira fino alla conferma, con editor visuale/codice, import CSV fino a 2.000 progetti e report di lettura.",
+        screenshotCaption: "Console admin di Jira Announcer con annunci attivi, programmati e bozze, targeting per progetti/gruppi e conteggio delle conferme.",
+        telemetry: [
+          { label: "Piattaforma", value: "Jira Cloud (Admin, Global Page & Background)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI" },
+          { label: "Scala Targeting", value: "Fino a 2.000 Progetti + Gruppi e Utenti" },
+          { label: "Ambiente", value: "In Produzione · Runs on Atlassian" }
+        ],
+        businessCase: {
+          headline: "Raggiungere gli utenti Jira dove lavorano davvero durante migrazioni, manutenzioni e rollout di sicurezza.",
+          problem: "Le comunicazioni critiche su cutover Jira Cloud, scadenze SSO o finestre di manutenzione si perdono facilmente tra email e Slack, generando ticket di supporto.",
+          solution: "Jira Announcer porta su Forge Cloud la logica di Announcer for Jira Data Center tramite un background script leggero che valuta audience, pianificazione e conferme direttamente in Jira.",
+          outcomes: [
+            "Filtra con precisione per progetti Jira (importati via CSV e validati), gruppi o singoli utenti.",
+            "Traccia le ricevute di conferma per utente con la pagina dedicata 'My announcements'.",
+            "Supporta intervalli di snooze opzionali e reset automatico alla modifica dell'annuncio."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Creazione & Targeting in Console", detail: "Gli admin compongono avvisi con editor visuale/codice, scelgono Popup o Flag, pianificano le date e importano fino a 2.000 chiavi progetto via CSV." },
+          { step: "02", title: "Valutazione Leggera in Background", detail: "Un jira:globalBackgroundScript verifica pianificazione, progetto corrente, gruppi e stato di conferma/snooze." },
+          { step: "03", title: "Visualizzazione Popup o Flag", detail: "Gli utenti che non hanno ancora confermato vedono un modale o flag con testo del pulsante personalizzabile." },
+          { step: "04", title: "Audit delle Conferme", detail: "Le conferme vengono salvate in Forge KVS per consultare i report di lettura e la cronologia in 'My announcements'." }
+        ],
+        modules: [
+          { key: "jira-announcer-admin", type: "jira:adminPage", role: "Console admin CRUD, import CSV progetti e report lettori" },
+          { key: "jira-announcer-background", type: "jira:globalBackgroundScript", role: "Valuta gli avvisi pendenti su ogni pagina Jira" },
+          { key: "jira-announcer-mine", type: "jira:globalPage", role: "Cronologia 'My announcements' degli avvisi confermati" },
+          { key: "jira-announcer-installed", type: "trigger", role: "Popola annunci IT iniziali all'installazione" }
+        ],
+        securityPosture: "La verifica lato server dei permessi ADMINISTER tramite api.asUser() protegge tutti i resolver di gestione; tutto lo stato resta in Forge KVS senza egress esterno."
+      }
+    }
+  },
+  {
+    slug: "confluence-announcer",
+    name: "Confluence Announcer",
+    shortTitle: "SG Announcer for Confluence (Forge)",
+    tagline: "Space- and audience-targeted popups and mandatory compliance notices across Confluence Cloud—including guest users.",
+    platform: "Confluence Cloud",
+    category: "confluence",
+    badge: "CONFLUENCE CLOUD · FORGE · GUEST ACCESS",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: false,
+    shortDesc:
+      "Confluence Cloud announcer supporting space/group/domain targeting, mandatory non-snoozable popups, CSV space import (up to 2,000 spaces), and guest access.",
+    chips: ["Confluence Cloud", "CSV 2,000 Spaces", "Guest / Unlicensed Access", "Mandatory Mode"],
+    screenshot: "assets/screenshots/confluence-announcer.png",
+    screenshotCaption:
+      "Confluence Announcer admin dashboard managing mandatory ISO policy popups, space-targeted flags, exclusion groups, and acknowledgement tracking.",
+    telemetry: [
+      { label: "Platform", value: "Confluence Cloud (Global Settings & Page)" },
+      { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI" },
+      { label: "Targeting Scale", value: "Up to 2,000 Spaces (incl. ~Personal) + Guests" },
+      { label: "Features", value: "Mandatory Mode · Domain/Group Exclusions" }
+    ],
+    businessCase: {
+      headline: "Deliver mandatory policy acknowledgements and space-specific notices inside Confluence Cloud.",
+      problem:
+        "Organizations migrating from Data Center need space-targeted Confluence announcements for compliance acknowledgements, archival schedules, and external guest portals without relying on third-party servers.",
+      solution:
+        "Confluence Announcer brings full announcement lifecycle management to Confluence Cloud—supporting CSV space validation (including personal spaces), group & claimed-domain exclusions, custom logos, and unlicensed guest support.",
+      outcomes: [
+        "Enforces mandatory non-snoozable popups for critical ISO/security acknowledgements.",
+        "Supports guests (unlicensedAccess) while safely excluding anonymous visitors.",
+        "Validates up to 2,000 space keys via CSV before applying targeting rules."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Configure Spaces, Exclusions & Media",
+        detail: "Admins target spaces (validated against Confluence REST API), exclude groups or claimed email domains, and optionally attach a custom logo."
+      },
+      {
+        step: "02",
+        title: "Confluence Background Script",
+        detail: "Evaluates space keys, group memberships, email domains, and mandatory priority order on every Confluence page load."
+      },
+      {
+        step: "03",
+        title: "Popup / Flag & Guest Support",
+        detail: "Displays prioritized dialogs or flags to licensed users and guests, sorting mandatory compliance notices to the front."
+      },
+      {
+        step: "04",
+        title: "Receipts & Confirmation History",
+        detail: "Records per-user revision receipts in Forge KVS and exposes confirmed announcements under 'My announcements'."
+      }
+    ],
+    modules: [
+      { key: "sg-announcer-admin", type: "confluence:globalSettings", role: "Confluence Settings admin console & CSV space importer" },
+      { key: "sg-announcer-background", type: "confluence:backgroundScript", role: "Runs on pages & guest portals to trigger active notices" },
+      { key: "sg-announcer-mine", type: "confluence:globalPage", role: "Confirmed announcements archive (with unlicensedAccess)" },
+      { key: "Forge KVS Images + State", type: "storage:app", role: "Stores announcements, shrunk logos & read receipts" }
+    ],
+    securityPosture:
+      "Enforces Confluence administrator checks server-side, bounds image payloads safely in Forge KVS, and omits external network egress.",
+    contactTopic: "Jira Cloud Migration & Architecture",
+    i18n: {
+      de: {
+        shortTitle: "SG Announcer für Confluence (Forge)",
+        tagline: "Bereichs- und zielgruppengenaue Popups sowie verpflichtende Compliance-Hinweise in Confluence Cloud – inklusive Gastzugang.",
+        badge: "CONFLUENCE CLOUD · FORGE · GASTZUGANG",
+        shortDesc: "Confluence-Cloud-Announcer mit Space-/Gruppen-/Domain-Targeting, verpflichtenden Popups ohne Snooze, CSV-Space-Import (bis 2.000 Spaces) und Gast-Unterstützung.",
+        screenshotCaption: "Confluence Announcer Admin-Dashboard zur Verwaltung verpflichtender ISO-Richtlinien-Popups, bereichsbezogener Flags und Lesebestätigungen.",
+        telemetry: [
+          { label: "Plattform", value: "Confluence Cloud (Global Settings & Page)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI" },
+          { label: "Targeting-Umfang", value: "Bis 2.000 Spaces (inkl. ~Personal) + Gäste" },
+          { label: "Funktionen", value: "Pflicht-Modus · Domain-/Gruppen-Ausschlüsse" }
+        ],
+        businessCase: {
+          headline: "Verpflichtende Richtlinien-Bestätigungen und bereichsspezifische Hinweise direkt in Confluence Cloud ausspielen.",
+          problem: "Bei der Migration von Data Center brauchen Unternehmen bereichsbezogene Confluence-Hinweise für Compliance, Archivierungen und Gast-Portale – ohne externe Drittanbieter-Server.",
+          solution: "Confluence Announcer bringt das komplette Lifecycle-Management nach Confluence Cloud: CSV-Validierung (inklusive persönlicher Spaces), Gruppen-/Domain-Ausschlüsse, eigene Logos und Support für unlizenzierte Gäste.",
+          outcomes: [
+            "Erzwingt verpflichtende Popups ohne Snooze-Option für kritische ISO-/Security-Hinweise.",
+            "Unterstützt Gäste (unlicensedAccess) bei sicherem Ausschluss anonymer Besucher.",
+            "Validiert bis zu 2.000 Space-Keys per CSV vor Übernahme der Zielgruppenregeln."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Spaces, Ausschlüsse & Logo konfigurieren", detail: "Admins wählen Spaces (per Confluence-REST-API geprüft), schließen Gruppen oder Domains aus und hinterlegen optional ein Logo." },
+          { step: "02", title: "Confluence Background Script", detail: "Prüft Space-Keys, Gruppen, E-Mail-Domains und Pflicht-Prioritäten bei jedem Seitenaufruf in Confluence." },
+          { step: "03", title: "Popup / Flag & Gast-Unterstützung", detail: "Zeigt priorisierte Dialoge oder Flags für lizenzierte Nutzer und Gäste und sortiert Pflichthinweise nach vorn." },
+          { step: "04", title: "Belege & Bestätigungs-Historie", detail: "Speichert Revisions-Quittungen in Forge KVS und zeigt bestätigte Hinweise unter 'My announcements'." }
+        ],
+        modules: [
+          { key: "sg-announcer-admin", type: "confluence:globalSettings", role: "Admin-Konsole in Confluence Settings & CSV-Space-Import" },
+          { key: "sg-announcer-background", type: "confluence:backgroundScript", role: "Läuft auf Seiten & Gastportalen zum Auslösen von Hinweisen" },
+          { key: "sg-announcer-mine", type: "confluence:globalPage", role: "Archiv bestätigter Hinweise (inkl. unlicensedAccess)" },
+          { key: "Forge KVS Images + State", type: "storage:app", role: "Speichert Ankündigungen, skalierte Logos & Lesebelege" }
+        ],
+        securityPosture: "Erzwingt serverseitige Confluence-Admin-Prüfungen, begrenzt Bild-Payloads sicher in Forge KVS und verzichtet auf externen Netzwerkverkehr."
+      },
+      it: {
+        shortTitle: "SG Announcer per Confluence (Forge)",
+        tagline: "Popup mirati per spazio e audience e avvisi di conformità obbligatori in Confluence Cloud — inclusi gli utenti guest.",
+        badge: "CONFLUENCE CLOUD · FORGE · ACCESSO GUEST",
+        shortDesc: "Announcer per Confluence Cloud con targeting per spazio/gruppo/dominio, popup obbligatori non posticipabili, import CSV fino a 2.000 spazi e supporto guest.",
+        screenshotCaption: "Dashboard admin di Confluence Announcer per gestire popup obbligatori su policy ISO, flag per spazio, gruppi esclusi e tracciamento conferme.",
+        telemetry: [
+          { label: "Piattaforma", value: "Confluence Cloud (Global Settings & Page)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React Custom UI" },
+          { label: "Scala Targeting", value: "Fino a 2.000 Spazi (incl. ~Personali) + Guest" },
+          { label: "Funzionalità", value: "Modalità Obbligatoria · Esclusioni Dominio" }
+        ],
+        businessCase: {
+          headline: "Consegnare conferme di policy obbligatorie e avvisi per spazio direttamente in Confluence Cloud.",
+          problem: "Le aziende che migrano da Data Center necessitano di annunci mirati per spazio su policy, archiviazioni e portali guest esterni senza appoggiarsi a server di terze parti.",
+          solution: "Confluence Announcer porta la gestione completa degli annunci su Confluence Cloud con validazione CSV degli spazi (inclusi personali), esclusioni per gruppi/domini, loghi personalizzati e supporto guest.",
+          outcomes: [
+            "Impone popup obbligatori non posticipabili per conferme critiche ISO e sicurezza.",
+            "Supporta gli ospiti (unlicensedAccess) escludendo in sicurezza i visitatori anonimi.",
+            "Valida fino a 2.000 chiavi spazio via CSV prima di applicare il targeting."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Configurazione Spazi, Esclusioni & Logo", detail: "Gli admin selezionano gli spazi (validati via REST API), escludono gruppi o domini aziendali e allegano un logo." },
+          { step: "02", title: "Background Script Confluence", detail: "Valuta chiavi spazio, gruppi, dominio email e priorità degli avvisi obbligatori al caricamento di ogni pagina." },
+          { step: "03", title: "Popup / Flag & Supporto Guest", detail: "Mostra dialoghi o flag ad utenti e guest, dando sempre precedenza agli avvisi obbligatori di compliance." },
+          { step: "04", title: "Ricevute & Storico Conferme", detail: "Salva le conferme per revisione in Forge KVS e le rende consultabili in 'My announcements'." }
+        ],
+        modules: [
+          { key: "sg-announcer-admin", type: "confluence:globalSettings", role: "Console admin nelle impostazioni Confluence & import CSV spazi" },
+          { key: "sg-announcer-background", type: "confluence:backgroundScript", role: "Attiva gli avvisi su pagine Confluence e portali guest" },
+          { key: "sg-announcer-mine", type: "confluence:globalPage", role: "Archivio annunci confermati (con unlicensedAccess)" },
+          { key: "Forge KVS Images + State", type: "storage:app", role: "Salva annunci, loghi ridimensionati e ricevute di lettura" }
+        ],
+        securityPosture: "Applica controlli lato server per amministratori Confluence, limita le dimensioni delle immagini in Forge KVS ed esclude qualsiasi egress di rete."
+      }
+    }
+  },
+  {
+    slug: "job-collector",
+    name: "Automated Job Searcher (job-collector)",
+    shortTitle: "Automated Job Searcher Pipeline",
+    tagline: "Scheduled daily Hermes cron pipeline scraping LinkedIn, karriere.at, and Indeed into SQLite with deterministic scoring and HTML email digests.",
+    platform: "Local Automation",
+    category: "automation",
+    badge: "LOCAL PYTHON · HERMES CRON · ZERO TOKEN COST",
+    badgeClass: "tag-automation",
+    featuredOnHome: false,
+    shortDesc:
+      "Daily 19:30 Vienna pipeline scraping LinkedIn, karriere.at, and Indeed, deduplicating into SQLite, scoring with targeting_rules.json, and emailing an HTML table digest.",
+    chips: ["Python", "SQLite (jobs.db)", "Hermes Cron", "HTML Email Digest"],
+    screenshot: "assets/screenshots/job-collector.png",
+    screenshotCaption:
+      "Daily job-collector digest summary showing scraped volume, SQLite deduplicated baseline across three job boards, and rule-scored matches.",
+    telemetry: [
+      { label: "Schedule", value: "Daily 19:30 (Europe/Vienna) Hermes Cron" },
+      { label: "Sources", value: "LinkedIn · karriere.at · Indeed" },
+      { label: "Storage & Scoring", value: "SQLite (jobs.db) · targeting_rules.json" },
+      { label: "Runtime AI Cost", value: "100% Deterministic · 0 LLM Tokens/Run" }
+    ],
+    businessCase: {
+      headline: "Never miss a senior Atlassian, Product Owner, or Application Manager role—without manual job-board scrolling.",
+      problem:
+        "Checking multiple Austrian and international job boards daily is repetitive, noisy, and full of reposted listings.",
+      solution:
+        "job-collector runs on a deterministic daily schedule, collects new postings across three boards, deduplicates against a persistent SQLite baseline, scores fit via JSON rules, and emails one clean HTML summary table.",
+      outcomes: [
+        "Processes ~190+ listings per run down to only brand-new, high-fit matches.",
+        "Runs 100% locally with zero ongoing LLM token costs.",
+        "Persists every seen job and suggested flag in SQLite for full auditability."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Scheduled Multi-Board Scrape",
+        detail: "Hermes cron triggers the Python collector daily at 19:30 Europe/Vienna across LinkedIn, karriere.at, and Indeed."
+      },
+      {
+        step: "02",
+        title: "SQLite Baseline Deduplication",
+        detail: "Normalizes URLs and job keys against jobs.db so previously seen postings are skipped automatically."
+      },
+      {
+        step: "03",
+        title: "Rule-Based Fit Scoring",
+        detail: "Evaluates titles, locations, and work modes against targeting_rules.json with zero LLM token consumption."
+      },
+      {
+        step: "04",
+        title: "Consolidated HTML Digest",
+        detail: "Formats matching roles into a clean HTML table emailed via SMTP and archived locally in digest_latest.md."
+      }
+    ],
+    modules: [
+      { key: "collectors/*", type: "Python Scrapers", role: "Board adapters for LinkedIn, karriere.at & Indeed" },
+      { key: "jobs.db", type: "SQLite Store", role: "Persistent deduplication & suggested job history" },
+      { key: "targeting_rules.json", type: "Scoring Config", role: "Deterministic keyword, location & seniority rules" },
+      { key: "Hermes Cron (19:30)", type: "Scheduler + SMTP", role: "Automated evening execution and HTML email delivery" }
+    ],
+    securityPosture:
+      "Runs entirely on local infrastructure using environment-isolated SMTP credentials and deterministic Python scripts with zero cloud telemetry.",
+    contactTopic: "Automation / Scraping Pipeline",
+    i18n: {
+      de: {
+        shortTitle: "Automatisierte Jobsuche-Pipeline",
+        tagline: "Täglich geplante Hermes-Cron-Pipeline für LinkedIn, karriere.at und Indeed mit SQLite-Deduplizierung, Regel-Scoring und HTML-E-Mail-Digest.",
+        platform: "Lokale Automatisierung",
+        badge: "LOKALES PYTHON · HERMES CRON · ZERO TOKENS",
+        shortDesc: "Tägliche 19:30-Wien-Pipeline, die LinkedIn, karriere.at und Indeed ausliest, in SQLite dedupliziert, anhand von targeting_rules.json bewertet und einen HTML-Digest mailt.",
+        screenshotCaption: "Tägliche job-collector-Auswertung mit Gesamtvolumen, SQLite-Baseline über drei Jobportale und regelbasierten Top-Treffern.",
+        telemetry: [
+          { label: "Zeitplan", value: "Täglich 19:30 (Europe/Vienna) Hermes Cron" },
+          { label: "Quellen", value: "LinkedIn · karriere.at · Indeed" },
+          { label: "Speicher & Scoring", value: "SQLite (jobs.db) · targeting_rules.json" },
+          { label: "Laufzeit-KI-Kosten", value: "100 % Deterministisch · 0 Token/Lauf" }
+        ],
+        businessCase: {
+          headline: "Keine Senior-Atlassian-, Product-Owner- oder Application-Manager-Stelle verpassen – ohne manuelles Suchen.",
+          problem: "Tägliches Prüfen mehrerer österreichischer und internationaler Jobportale ist zeitraubend, unübersichtlich und voller wiederholter Anzeigen.",
+          solution: "job-collector läuft deterministisch nach Zeitplan, sammelt neue Stellen auf drei Portalen, dedupliziert gegen eine SQLite-Datenbank, bewertet die Passung per JSON-Regeln und sendet eine übersichtliche HTML-Tabelle per E-Mail.",
+          outcomes: [
+            "Filtert ~190+ Anzeigen pro Lauf auf ausschließlich neue, hochrelevante Treffer herunter.",
+            "Läuft 100 % lokal ohne laufende LLM-Token-Kosten.",
+            "Speichert alle gesehenen und vorgeschlagenen Jobs revisionssicher in SQLite."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Geplanter Multi-Portal-Abruf", detail: "Hermes Cron startet den Python-Collector täglich um 19:30 Europe/Vienna für LinkedIn, karriere.at und Indeed." },
+          { step: "02", title: "SQLite-Baseline-Deduplizierung", detail: "Normalisiert URLs und Job-IDs gegen jobs.db, sodass bekannte Stellen automatisch übersprungen werden." },
+          { step: "03", title: "Regelbasiertes Fit-Scoring", detail: "Bewertet Titel, Standort und Arbeitsmodell anhand von targeting_rules.json ohne Token-Verbrauch." },
+          { step: "04", title: "Kompakter HTML-Digest", detail: "Formatiert passende Rollen als HTML-Tabelle per SMTP und archiviert den Bericht lokal in digest_latest.md." }
+        ],
+        modules: [
+          { key: "collectors/*", type: "Python-Scraper", role: "Portal-Adapter für LinkedIn, karriere.at & Indeed" },
+          { key: "jobs.db", type: "SQLite-Datenbank", role: "Dauerhafte Deduplizierung & Verlaufsprotokoll" },
+          { key: "targeting_rules.json", type: "Scoring-Regeln", role: "Deterministische Keyword-, Orts- & Senioritätsregeln" },
+          { key: "Hermes Cron (19:30)", type: "Scheduler + SMTP", role: "Automatisierte Abend-Ausführung und E-Mail-Versand" }
+        ],
+        securityPosture: "Läuft vollständig auf lokaler Infrastruktur mit umgebungsisolierten SMTP-Zugangsdaten und deterministischem Python ohne Cloud-Telemetrie."
+      },
+      it: {
+        shortTitle: "Pipeline Ricerca Lavoro Automatizzata",
+        tagline: "Pipeline giornaliera Hermes cron su LinkedIn, karriere.at e Indeed con deduplicazione SQLite, scoring deterministico e digest HTML via email.",
+        platform: "Automazione Locale",
+        badge: "PYTHON LOCALE · HERMES CRON · ZERO TOKEN",
+        shortDesc: "Pipeline giornaliera alle 19:30 (Vienna) che raccoglie annunci da LinkedIn, karriere.at e Indeed, deduplica in SQLite, assegna punteggi e invia una tabella HTML via email.",
+        screenshotCaption: "Riepilogo giornaliero di job-collector con volumi raccolti, baseline SQLite su tre portali e offerte ad alta compatibilità.",
+        telemetry: [
+          { label: "Pianificazione", value: "Ogni giorno 19:30 (Europe/Vienna) Hermes Cron" },
+          { label: "Fonti", value: "LinkedIn · karriere.at · Indeed" },
+          { label: "Storage & Scoring", value: "SQLite (jobs.db) · targeting_rules.json" },
+          { label: "Costo AI Runtime", value: "100% Deterministico · 0 Token/Esecuzione" }
+        ],
+        businessCase: {
+          headline: "Non perdere ruoli senior Atlassian, Product Owner o Application Manager senza scorrere i portali a mano.",
+          problem: "Controllare ogni giorno più portali lavoro austriaci e internazionali è ripetitivo, dispersivo e pieno di annunci ripubblicati.",
+          solution: "job-collector gira su pianificazione fissa, raccoglie solo i nuovi annunci da tre portali, li deduplica su SQLite, calcola l'affinità tramite regole JSON e invia una tabella HTML pulita via email.",
+          outcomes: [
+            "Riduce ~190+ annunci per ciclo ai soli nuovi profili realmente rilevanti.",
+            "Gira 100% in locale con zero costi ricorrenti di token LLM.",
+            "Conserva ogni annuncio visto e suggerito in SQLite per piena tracciabilità."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Raccolta Multi-Portale Pianificata", detail: "Hermes cron avvia il collector Python alle 19:30 Europe/Vienna su LinkedIn, karriere.at e Indeed." },
+          { step: "02", title: "Deduplicazione su Baseline SQLite", detail: "Normalizza URL e identificativi rispetto a jobs.db saltando automaticamente gli annunci già visti." },
+          { step: "03", title: "Valutazione a Regole Deterministic", detail: "Analizza titoli, località e modalità di lavoro con targeting_rules.json senza consumare token LLM." },
+          { step: "04", title: "Digest HTML Consolidato", detail: "Formatta le posizioni compatibili in una tabella HTML inviata via SMTP e salvata in digest_latest.md." }
+        ],
+        modules: [
+          { key: "collectors/*", type: "Scraper Python", role: "Adattatori per LinkedIn, karriere.at & Indeed" },
+          { key: "jobs.db", type: "Database SQLite", role: "Deduplicazione persistente e storico suggerimenti" },
+          { key: "targeting_rules.json", type: "Config Scoring", role: "Regole deterministiche per parole chiave, città e seniority" },
+          { key: "Hermes Cron (19:30)", type: "Scheduler + SMTP", role: "Esecuzione serale automatica e invio email HTML" }
+        ],
+        securityPosture: "Eseguita interamente su infrastruttura locale con credenziali SMTP isolate nell'ambiente e script Python deterministici senza telemetria cloud."
+      }
+    }
+  },
+  {
+    slug: "real-estate-scraper",
+    name: "Austrian Real Estate Scraper",
+    shortTitle: "Hermes Immo Scraper Studio",
+    tagline: "Multi-portal Austrian property monitor with cross-portal deduplication, SQLite price-change tracking, manual/cron UI, and SMTP digests.",
+    platform: "Local Automation",
+    category: "automation",
+    badge: "FASTAPI · MULTI-PORTAL · 14/14 PYTEST",
+    badgeClass: "tag-live",
+    featuredOnHome: false,
+    shortDesc:
+      "Monitors Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler with cross-portal deduplication, FastAPI control studio, and verified tests.",
+    chips: ["FastAPI / Python", "5 Austrian Portals", "Cross-Portal Dedupe", "pytest (14/14)"],
+    screenshot: "assets/screenshots/real-estate-scraper.png",
+    screenshotCaption:
+      "Immo Scraper Studio web interface showing live filter controls, portal runner status, and deduplicated Austrian property listings.",
+    telemetry: [
+      { label: "Portals Covered", value: "Willhaben, ImmoScout24, Immowelt, Standard, Ohne-Makler" },
+      { label: "Stack", value: "Python 3.12 · FastAPI · SQLite" },
+      { label: "Verification", value: "14/14 Automated pytest Tests Passing" },
+      { label: "Scheduling", value: "Hermes Cron + Manual Studio Runner UI" }
+    ],
+    businessCase: {
+      headline: "Spot genuine Austrian property opportunities first across five fragmented portals without duplicate noise.",
+      problem:
+        "Austrian property listings are duplicated across five portals by agencies and brokers, making price drops hard to track and manual filtering slow.",
+      solution:
+        "Immo Scraper Studio unifies all five portals into one local FastAPI studio and SQLite database, performing exact and cross-portal deduplication, tracking price updates, and dispatching digests on schedule or on demand.",
+      outcomes: [
+        "Eliminates duplicate agency reposts across Willhaben, ImmoScout24, Immowelt, Der Standard, and Ohne-Makler.",
+        "Separates manual filter-tuning runs from automated scheduled SMTP email digests.",
+        "Verified end-to-end with 14/14 passing pytest specs covering dedupe, cron validation, and API workflows."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Five-Portal Adapter Ingestion",
+        detail: "Fetches listings across Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler."
+      },
+      {
+        step: "02",
+        title: "Exact & Cross-Portal Deduplication",
+        detail: "Matches canonical IDs and cross-portal property signatures while updating historical price changes in SQLite."
+      },
+      {
+        step: "03",
+        title: "Studio Control & Filter UI",
+        detail: "FastAPI web UI lets the user refine region/budget filters, run manual scans without inbox spam, and inspect runner logs."
+      },
+      {
+        step: "04",
+        title: "Cron Sync & Email Digest",
+        detail: "Validates cron expressions safely for Europe/Vienna and sends ranked new-listing digests automatically on scheduled runs."
+      }
+    ],
+    modules: [
+      { key: "app/runner.py", type: "Orchestrator", role: "Coordinates manual & scheduled multi-portal runs" },
+      { key: "app/database.py", type: "SQLite + Migrations", role: "Stores listings, price deltas, settings & auto-email flags" },
+      { key: "tests/test_dedup.py", type: "pytest Suite", role: "Verifies exact/cross-portal deduplication & API flows" },
+      { key: "Hermes Cron Sync", type: "Scheduler", role: "Safe subprocess sync with Europe/Vienna cron rules" }
+    ],
+    securityPosture:
+      "Runs locally with validated cron expressions, safe subprocess invocation, and automated pytest regression coverage across API, cron, and deduplication logic.",
+    contactTopic: "Automation / Scraping Pipeline",
+    i18n: {
+      de: {
+        shortTitle: "Hermes Immo Scraper Studio",
+        tagline: "Multi-Portal-Immobilienmonitor für Österreich mit portalübergreifender Deduplizierung, SQLite-Preishistorie, Studio-UI und SMTP-Digests.",
+        platform: "Lokale Automatisierung",
+        badge: "FASTAPI · MULTI-PORTAL · 14/14 PYTEST",
+        shortDesc: "Überwacht Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien und Ohne-Makler mit portalübergreifender Deduplizierung, FastAPI-Studio und verifizierten Tests.",
+        screenshotCaption: "Weboberfläche von Immo Scraper Studio mit Filterprofilen, Portal-Schaltern, Live-Runner-Status und E-Mail-Steuerung.",
+        telemetry: [
+          { label: "Abgedeckte Portale", value: "Willhaben, ImmoScout24, Immowelt, Standard, Ohne-Makler" },
+          { label: "Stack", value: "Python 3.12 · FastAPI · SQLite" },
+          { label: "Verifizierung", value: "14/14 automatisierte pytest-Tests bestanden" },
+          { label: "Zeitplan", value: "Hermes Cron + Manuelle Studio-Oberfläche" }
+        ],
+        businessCase: {
+          headline: "Echte Immobilienangebote in Österreich über fünf Portale hinweg zuerst entdecken – ohne Duplikat-Rauschen.",
+          problem: "Österreichische Immobilieninserate werden von Maklern parallel auf fünf Portalen geschaltet, was Preisänderungen schwer erkennbar und manuelle Filterung mühsam macht.",
+          solution: "Immo Scraper Studio bündelt alle fünf Portale in einer lokalen FastAPI-Oberfläche mit SQLite-Datenbank, exakter sowie portalübergreifender Deduplizierung, Preis-Tracking und geplanten E-Mail-Digests.",
+          outcomes: [
+            "Entfernt doppelte Makler-Inserate über Willhaben, ImmoScout24, Immowelt, Der Standard und Ohne-Makler.",
+            "Trennt manuelle Filter-Testläufe sauber vom automatischen SMTP-Digest-Versand.",
+            "End-to-End verifiziert durch 14/14 bestandene pytest-Tests für Deduplizierung, Cron und API."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "5-Portal-Datenabruf", detail: "Liest Inserate über Adapter für Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien und Ohne-Makler ein." },
+          { step: "02", title: "Exakte & Cross-Portal-Deduplizierung", detail: "Gleicht kanonische IDs sowie Objekt-Signaturen ab und aktualisiert Preisänderungen in SQLite." },
+          { step: "03", title: "Studio-Filter & Runner-UI", detail: "FastAPI-Weboberfläche zum Anpassen von Region/Budget, Ausführen manueller Läufe ohne Postfach-Spam und Log-Ansicht." },
+          { step: "04", title: "Cron-Sync & E-Mail-Digest", detail: "Validiert Cron-Ausdrücke sicher für Europe/Vienna und versendet bei geplanten Läufen automatisch gerankte Digests." }
+        ],
+        modules: [
+          { key: "app/runner.py", type: "Orchestrator", role: "Steuert manuelle & geplante Multi-Portal-Läufe" },
+          { key: "app/database.py", type: "SQLite + Migrationen", role: "Speichert Inserate, Preisdeltas, Einstellungen & Mail-Flags" },
+          { key: "tests/test_dedup.py", type: "pytest-Suite", role: "Prüft exakte/Cross-Portal-Deduplizierung & API-Flows" },
+          { key: "Hermes Cron Sync", type: "Scheduler", role: "Sichere Subprocess-Synchronisation mit Europe/Vienna-Cron" }
+        ],
+        securityPosture: "Läuft lokal mit validierten Cron-Ausdrücken, sicherer Subprocess-Ausführung und automatischer pytest-Abdeckung über API, Cron und Deduplizierung."
+      },
+      it: {
+        shortTitle: "Hermes Immo Scraper Studio",
+        tagline: "Monitor immobiliare multi-portale per l'Austria con deduplicazione cross-portale, storico prezzi SQLite, UI manuale/cron e digest SMTP.",
+        platform: "Automazione Locale",
+        badge: "FASTAPI · MULTI-PORTALE · 14/14 PYTEST",
+        shortDesc: "Monitora Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien e Ohne-Makler con deduplicazione cross-portale, studio FastAPI e test verificati.",
+        screenshotCaption: "Interfaccia web di Immo Scraper Studio con filtri di ricerca, toggle per i portali, terminale live e gestione digest email.",
+        telemetry: [
+          { label: "Portali Coperti", value: "Willhaben, ImmoScout24, Immowelt, Standard, Ohne-Makler" },
+          { label: "Stack", value: "Python 3.12 · FastAPI · SQLite" },
+          { label: "Verifica", value: "14/14 Test Automatici pytest Superati" },
+          { label: "Pianificazione", value: "Hermes Cron + Interfaccia Studio Manuale" }
+        ],
+        businessCase: {
+          headline: "Individuare per primi le reali opportunità immobiliari austriache su cinque portali senza duplicati.",
+          problem: "Gli annunci immobiliari in Austria vengono replicati dalle agenzie su cinque portali diversi, rendendo difficile tracciare i cali di prezzo e lento il filtro manuale.",
+          solution: "Immo Scraper Studio unifica tutti e cinque i portali in uno studio locale FastAPI + SQLite con deduplicazione esatta e cross-portale, tracking dei prezzi e digest email schedulati o manuali.",
+          outcomes: [
+            "Elimina gli annunci duplicati tra Willhaben, ImmoScout24, Immowelt, Der Standard e Ohne-Makler.",
+            "Separa le prove manuali dei filtri dall'invio automatico dei digest SMTP pianificati.",
+            "Verificato end-to-end con 14/14 test pytest su deduplicazione, validazione cron e workflow API."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Raccolta da Cinque Portali", detail: "Estrae gli annunci tramite adattatori per Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien e Ohne-Makler." },
+          { step: "02", title: "Deduplicazione Esatta & Cross-Portale", detail: "Confronta ID canonici e firme degli immobili aggiornando lo storico prezzi in SQLite." },
+          { step: "03", title: "Interfaccia Studio & Filtri", detail: "Web UI FastAPI per affinare filtri di zona/budget, lanciare scansioni manuali senza intasare la posta e leggere i log." },
+          { step: "04", title: "Sync Cron & Digest Email", detail: "Valida in sicurezza le espressioni cron per Europe/Vienna e invia automaticamente digest ordinati." }
+        ],
+        modules: [
+          { key: "app/runner.py", type: "Orchestrator", role: "Coordina esecuzioni manuali e schedulate multi-portale" },
+          { key: "app/database.py", type: "SQLite + Migrazioni", role: "Salva annunci, variazioni prezzo, impostazioni e flag email" },
+          { key: "tests/test_dedup.py", type: "Suite pytest", role: "Verifica deduplicazione esatta/cross-portale e flussi API" },
+          { key: "Hermes Cron Sync", type: "Scheduler", role: "Sincronizzazione sicura dei job cron per Europe/Vienna" }
+        ],
+        securityPosture: "Eseguito in locale con espressioni cron validate, invocazione sicura dei sottoprocessi e copertura automatica pytest su API, cron e deduplicazione."
+      }
+    }
+  }
+];
