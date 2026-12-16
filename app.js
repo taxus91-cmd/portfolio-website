@@ -230,9 +230,9 @@ const DEFAULT_NODES = [
     x: 415,
     y: 132,
     detail: {
-      en: "Built 7 Jira, JSM & Confluence Forge apps (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, JSM Portal JQL Search, Jira & Confluence Announcers).",
-      de: "7 eigene Jira-, JSM- & Confluence-Forge-Apps entwickelt (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, JSM Portal JQL Search, Jira & Confluence Announcer).",
-      it: "Sviluppate 7 app Forge per Jira, JSM e Confluence (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, JSM Portal JQL Search, Jira & Confluence Announcer)."
+      en: "Built 8 Jira, JSM & Confluence Forge apps and toolkits (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcers).",
+      de: "8 eigene Jira-, JSM- & Confluence-Forge-Apps und Toolkits entwickelt (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcer).",
+      it: "Sviluppate 8 app Forge e toolkit per Jira, JSM e Confluence (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcer)."
     }
   },
   {
@@ -755,9 +755,9 @@ function renderPropertyPreview() {
    ========================================================================= */
 const CV_ANSWERS = {
   migration: {
-    en: "At Scientific Games in Vienna (August 2025 – Current), Federico serves as Application Manager administering Confluence Cloud and Jira Data Center, building ScriptRunner and mail interface integrations, maintaining dedicated sandbox/testing environments, and co-leading the enterprise Jira Cloud migration (technical due diligence, architectural reviews, and legal/regulatory compliance). He has also built 7 Atlassian Forge apps (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, JSM Portal JQL Search, Jira Announcer, and Confluence Announcer).",
-    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico als Application Manager Confluence Cloud und Jira Data Center, entwickelt ScriptRunner- sowie Mail-Integrationen, pflegt dedizierte Sandbox-Umgebungen und ist Co-Lead der Enterprise-Jira-Cloud-Migration (technische Due Diligence, Architektur-Reviews und Compliance). Zudem hat er 7 Atlassian-Forge-Apps entwickelt (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, JSM Portal JQL Search, Jira Announcer und Confluence Announcer).",
-    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico opera come Application Manager amministrando Confluence Cloud e Jira Data Center, sviluppando integrazioni ScriptRunner e interfacce email, gestendo ambienti sandbox dedicati e co-guidando la migrazione enterprise a Jira Cloud (due diligence tecnica, review architetturali e conformità normativa). Ha inoltre realizzato 7 app Atlassian Forge."
+    en: "At Scientific Games in Vienna (August 2025 – Current), Federico serves as Application Manager administering Confluence Cloud and Jira Data Center, building ScriptRunner and mail interface integrations, maintaining dedicated sandbox/testing environments, and co-leading the enterprise Jira Cloud migration (technical due diligence, architectural reviews, and legal/regulatory compliance). He has also built 8 Atlassian Forge apps & toolkits (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira Announcer, and Confluence Announcer).",
+    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico als Application Manager Confluence Cloud und Jira Data Center, entwickelt ScriptRunner- sowie Mail-Integrationen, pflegt dedizierte Sandbox-Umgebungen und ist Co-Lead der Enterprise-Jira-Cloud-Migration (technische Due Diligence, Architektur-Reviews und Compliance). Zudem hat er 8 Atlassian-Forge-Apps & Toolkits entwickelt (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira Announcer und Confluence Announcer).",
+    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico opera come Application Manager amministrando Confluence Cloud e Jira Data Center, sviluppando integrazioni ScriptRunner e interfacce email, gestendo ambienti sandbox dedicati e co-guidando la migrazione enterprise a Jira Cloud (due diligence tecnica, review architetturali e conformità normativa). Ha inoltre realizzato 8 app e toolkit Atlassian Forge."
   },
   pivot: {
     en: "As Director - Consulting Services (Contractor) at Pivot88 in Vienna (March 2023 – August 2025), Federico led the Agile transformation for the Consulting Division and managed a $1M annual budget across 16 staff with >97% CSAT, >80% billability, >95% retention, and 50% YoY upsell.",
@@ -962,6 +962,54 @@ document.getElementById("assistant-form").addEventListener("submit", (e) => {
   document.getElementById(id).addEventListener("input", renderPropertyPreview);
 });
 
+function setupHeaderScrollSpy() {
+  const navItems = Array.from(document.querySelectorAll(".header-nav [data-section]"));
+  const sections = navItems
+    .map((el) => document.getElementById(el.dataset.section))
+    .filter(Boolean);
+  if (!navItems.length || !sections.length) return;
+
+  let activeId = "";
+  const setActive = (id) => {
+    if (!id || id === activeId) return;
+    activeId = id;
+    navItems.forEach((el) => {
+      const match = el.dataset.section === id;
+      el.classList.toggle("is-current", match);
+      if (match) el.setAttribute("aria-current", "location");
+      else el.removeAttribute("aria-current");
+    });
+  };
+
+  let rafId = 0;
+  const update = () => {
+    rafId = 0;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    if (window.scrollY + vh >= docHeight - 24) {
+      setActive(sections[sections.length - 1].id);
+      return;
+    }
+    const probeY = Math.min(vh * 0.34, 260);
+    let current = sections[0].id;
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= probeY) {
+        current = sec.id;
+      }
+    }
+    setActive(current);
+  };
+
+  const onScroll = () => {
+    if (rafId) return;
+    rafId = requestAnimationFrame(update);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
+}
+
 function refreshHomeDynamicSections() {
   document.title = window.SharedUI.t("title.home");
   renderFeaturedAtlassianApps();
@@ -980,3 +1028,4 @@ window.addEventListener("ft:langchange", refreshHomeDynamicSections);
 
 /* Initial boot */
 window.SharedUI.initSharedUI();
+setupHeaderScrollSpy();

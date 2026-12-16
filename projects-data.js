@@ -565,6 +565,148 @@ window.PROJECTS_DATA = [
     }
   },
   {
+    slug: "jira-migration-toolkit",
+    name: "Jira Cloud Migration Toolkit",
+    shortTitle: "Jira Cloud Migration Toolkit",
+    tagline: "Read-only Jira Data Center → Cloud readiness assessment, explainable risk register, 8-category estate inventory, and editable Wave 0–3 migration runbook.",
+    platform: "Jira Data Center → Cloud",
+    category: "jira",
+    badge: "JIRA MIGRATION · FORGE & STANDALONE",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: false,
+    shortDesc:
+      "Read-only assessment and planning workbench scoring Cloud migration readiness across 8 estate categories with explainable findings, Wave 0–3 runbooks, and executive PDF/CSV exports.",
+    chips: ["DC → Cloud Assessment", "Readiness & Confidence", "Wave 0–3 Runbook", "Offline CSV/JSON Import"],
+    screenshot: "assets/screenshots/jira-migration-toolkit.png",
+    screenshotCaption:
+      "Overview dashboard displaying distinct Readiness Score (/100), Evidence Coverage (%), Assessment Confidence, severity breakdown, and clickable drill-downs into the 8-category estate inventory.",
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud Forge App & Standalone Web App" },
+      { label: "Runtime & UI", value: "React + TypeScript + Vite · Forge KVS" },
+      { label: "Safety Posture", value: "Strictly Read-Only · Zero Source Writes" },
+      { label: "Scope", value: "8 Estate Categories · Wave 0–3 Runbook" }
+    ],
+    businessCase: {
+      headline: "Replace guesswork and scattered spreadsheets with an explainable, evidence-backed Jira Cloud migration plan.",
+      problem:
+        "Enterprise Jira Data Center to Cloud migrations stall when teams lack clear visibility into scripted workflows, Marketplace app gaps, custom field sprawl, and unassessed evidence—leading to risky cutover dates.",
+      solution:
+        "Jira Cloud Migration Toolkit separates deterministic Readiness Score, Evidence Coverage, and Confidence into transparent metrics, links every risk-register finding to affected inventory items, and organizes remediation into an editable Wave 0–3 runbook with Go/No-Go checklists.",
+      outcomes: [
+        "Inventories 8 source estate dimensions (Projects, Apps, Workflows, Custom Fields, Schemes, Integrations, Users/Orgs, Attachments).",
+        "Recalculates readiness live as owners triage findings, assign waves, and resolve blockers.",
+        "Exports printable executive readiness PDFs plus CSV/JSON snapshots and supports air-gapped offline imports."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Ingest Estate Snapshot (Demo or Offline CSV/JSON)",
+        detail: "Loads the normalized Assessment schema from the built-in Northstar Jira DC synthetic dataset or air-gapped offline CSV/JSON exports without requiring live credentials."
+      },
+      {
+        step: "02",
+        title: "Deterministic Readiness & Confidence Engine",
+        detail: "Evaluates weighted 5-dimension readiness separately from evidence coverage and confidence so missing data never masquerades as a green light."
+      },
+      {
+        step: "03",
+        title: "Explainable Risk Register & Drill-Downs",
+        detail: "Every blocker/high/medium/low finding exposes its rule ID, rationale, evidence, and deep link to the exact project, app, workflow, or scheme."
+      },
+      {
+        step: "04",
+        title: "Wave 0–3 Runbook & Executive Exports",
+        detail: "Assigns projects to migration waves, tracks pilot criteria and Go/No-Go checklists, and generates print-ready executive PDFs and CSV/JSON exports."
+      }
+    ],
+    modules: [
+      { key: "src/shared/readiness.ts", type: "Scoring Engine", role: "Deterministic 5-dimension readiness, coverage & confidence calculations" },
+      { key: "src/shared/types.ts", type: "Domain Model", role: "Strongly typed 8-category estate inventory, findings & runbook schema" },
+      { key: "src/shared/exportImport.ts", type: "Import / Export", role: "Offline CSV/JSON importer & executive CSV/JSON snapshot builders" },
+      { key: "jira:globalPage + adminPage", type: "Atlassian Forge", role: "Packages as a Jira Cloud Forge app with @forge/kvs persistence" }
+    ],
+    securityPosture:
+      "Strictly read-only assessment tool: never writes to a source Jira Data Center instance, stores zero API tokens or credentials in client code, and excludes issue descriptions, comments, and attachment binaries by default.",
+    contactTopic: "Jira Cloud Migration & Architecture",
+    i18n: {
+      de: {
+        shortTitle: "Jira Cloud Migration Toolkit",
+        tagline: "Read-only Jira Data Center → Cloud Readiness-Bewertung, nachvollziehbares Risikoregister, 8-Kategorien-Inventar und editierbares Wave-0–3-Runbook.",
+        platform: "Jira Data Center → Cloud",
+        badge: "JIRA-MIGRATION · FORGE & STANDALONE",
+        shortDesc: "Read-only Bewertungs- und Planungs-Workbench zur Messung der Cloud-Migrationsreife über 8 Kategorien mit erklärbaren Befunden, Wave-0–3-Runbooks und PDF-/CSV-Exporten.",
+        screenshotCaption: "Übersichts-Dashboard mit getrenntem Readiness Score (/100), Evidence Coverage (%), Konfidenz, Schweregrad-Übersicht und Drill-downs in das 8-Kategorien-Inventar.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud Forge-App & Standalone-Web-App" },
+          { label: "Runtime & UI", value: "React + TypeScript + Vite · Forge KVS" },
+          { label: "Sicherheitsmodell", value: "Strikt Read-Only · Keine Schreibzugriffe" },
+          { label: "Umfang", value: "8 Inventar-Kategorien · Wave 0–3 Runbook" }
+        ],
+        businessCase: {
+          headline: "Bauchgefühl und verteilte Tabellen durch einen nachvollziehbaren, evidenzbasierten Jira-Cloud-Migrationsplan ersetzen.",
+          problem: "Enterprise-Migrationen von Jira Data Center in die Cloud stocken, wenn Transparenz über geskriptete Workflows, App-Lücken, Custom-Field-Wildwuchs und fehlende Nachweise fehlt.",
+          solution: "Das Jira Cloud Migration Toolkit trennt Readiness Score, Evidence Coverage und Konfidenz klar voneinander, verknüpft jeden Risikobefund mit den betroffenen Objekten und strukturiert die Umsetzung als Wave-0–3-Runbook mit Go/No-Go-Checkliste.",
+          outcomes: [
+            "Inventarisiert 8 Kategorien (Projekte, Apps, Workflows, Custom Fields, Schemata, Integrationen, Nutzer/Orgs, Anhänge).",
+            "Berechnet die Migrationsreife live neu, sobald Befunde bearbeitet oder Wellen angepasst werden.",
+            "Exportiert druckfertige Executive-PDFs sowie CSV-/JSON-Snapshots und unterstützt Offline-Importe."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Inventar-Snapshot laden (Demo oder Offline)", detail: "Lädt das normalisierte Assessment-Schema aus dem Northstar-Demo-Datensatz oder aus Air-Gapped-CSV-/JSON-Exporten ganz ohne Zugangsdaten." },
+          { step: "02", title: "Deterministische Readiness- & Konfidenz-Engine", detail: "Berechnet gewichtete 5-Dimensionen-Reife getrennt von Nachweisabdeckung und Konfidenz, damit fehlende Daten nie als grünes Licht erscheinen." },
+          { step: "03", title: "Erklärbares Risikoregister & Drill-Downs", detail: "Jeder Blocker-/High-/Medium-/Low-Befund zeigt Regel-ID, Begründung, Nachweis und Deep-Link zum betroffenen Objekt." },
+          { step: "04", title: "Wave-0–3-Runbook & Executive-Exporte", detail: "Ordnet Projekte Migrationswellen zu, verfolgt Pilotkriterien sowie Go/No-Go-Checklisten und erstellt PDF-/CSV-/JSON-Berichte." }
+        ],
+        modules: [
+          { key: "src/shared/readiness.ts", type: "Scoring-Engine", role: "Deterministische 5-Dimensionen-Reife-, Abdeckungs- & Konfidenzberechnung" },
+          { key: "src/shared/types.ts", type: "Domänenmodell", role: "Typisiertes 8-Kategorien-Inventar-, Befund- und Runbook-Schema" },
+          { key: "src/shared/exportImport.ts", type: "Import / Export", role: "Offline-CSV-/JSON-Importer & Executive-Snapshot-Exporter" },
+          { key: "jira:globalPage + adminPage", type: "Atlassian Forge", role: "Paketiert als Jira-Cloud-Forge-App mit @forge/kvs Persistenz" }
+        ],
+        securityPosture: "Striktes Read-Only-Planungstool: schreibt niemals auf Jira Data Center, speichert keine API-Tokens im Frontend und schließt Issue-Texte, Kommentare und Anhänge standardmäßig aus."
+      },
+      it: {
+        shortTitle: "Jira Cloud Migration Toolkit",
+        tagline: "Assessment read-only Jira Data Center → Cloud, registro rischi spiegabile, inventario in 8 categorie e runbook di migrazione Wave 0–3 modificabile.",
+        platform: "Jira Data Center → Cloud",
+        badge: "MIGRAZIONE JIRA · FORGE & STANDALONE",
+        shortDesc: "Workbench read-only di valutazione e pianificazione che misura la prontezza alla migrazione Cloud su 8 categorie con rilievi spiegabili, runbook Wave 0–3 ed export PDF/CSV.",
+        screenshotCaption: "Dashboard Overview con Readiness Score (/100), Copertura Evidenze (%), Confidenza, gravità dei rilievi e drill-down cliccabili nell'inventario a 8 categorie.",
+        telemetry: [
+          { label: "Piattaforma", value: "App Forge Jira Cloud & Web App Standalone" },
+          { label: "Runtime & UI", value: "React + TypeScript + Vite · Forge KVS" },
+          { label: "Sicurezza", value: "Strettamente Read-Only · Zero Scritture" },
+          { label: "Ambito", value: "8 Categorie Inventario · Runbook Wave 0–3" }
+        ],
+        businessCase: {
+          headline: "Sostituire stime approssimative e fogli sparsi con un piano di migrazione Jira Cloud trasparente e basato su evidenze.",
+          problem: "Le migrazioni enterprise da Jira Data Center a Cloud si bloccano quando manca visibilità chiara su workflow con script, gap delle app Marketplace, proliferazione dei campi personalizzati e aree non valutate.",
+          solution: "Jira Cloud Migration Toolkit separa Readiness Score, Copertura Evidenze e Confidenza in metriche distinte, collega ogni rischio agli elementi impattati e organizza la remediation in un runbook Wave 0–3 con checklist Go/No-Go.",
+          outcomes: [
+            "Inventaria 8 dimensioni (Progetti, App, Workflow, Campi Personalizzati, Schemi, Integrazioni, Utenti/Org, Allegati).",
+            "Ricalcola la prontezza in tempo reale man mano che gli owner gestiscono i rilievi e assegnano le wave.",
+            "Esporta PDF esecutivi pronti per la stampa, snapshot CSV/JSON e supporta import offline per ambienti air-gapped."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Caricamento Snapshot (Demo o CSV/JSON Offline)", detail: "Carica lo schema Assessment normalizzato dal dataset sintetico Northstar o da export offline CSV/JSON senza credenziali live." },
+          { step: "02", title: "Motore Deterministico Readiness & Confidenza", detail: "Calcola la prontezza pesata su 5 dimensioni separatamente da copertura e confidenza, così i dati mancanti non sembrano mai un semaforo verde." },
+          { step: "03", title: "Registro Rischi Spiegabile & Drill-Down", detail: "Ogni rilievo (blocker/high/medium/low) mostra ID regola, motivazione, evidenza e link diretto all'elemento impattato." },
+          { step: "04", title: "Runbook Wave 0–3 & Export Esecutivi", detail: "Assegna i progetti alle wave di migrazione, gestisce criteri pilota e checklist Go/No-Go e genera report PDF, CSV e JSON." }
+        ],
+        modules: [
+          { key: "src/shared/readiness.ts", type: "Motore Scoring", role: "Calcolo deterministico di prontezza su 5 dimensioni, copertura e confidenza" },
+          { key: "src/shared/types.ts", type: "Modello Dati", role: "Schema tipizzato per inventario a 8 categorie, rilievi e runbook" },
+          { key: "src/shared/exportImport.ts", type: "Import / Export", role: "Import offline CSV/JSON ed export snapshot esecutivi" },
+          { key: "jira:globalPage + adminPage", type: "Atlassian Forge", role: "Distribuibile come app Forge Jira Cloud con persistenza @forge/kvs" }
+        ],
+        securityPosture: "Strumento di pianificazione rigorosamente read-only: non modifica mai l'istanza Jira Data Center sorgente, non salva token nel frontend ed esclude di default descrizioni, commenti e allegati."
+      }
+    }
+  },
+  {
     slug: "jsm-portal-jql",
     name: "JSM Portal JQL Search",
     shortTitle: "JSM Portal JQL Search & Reporting",
