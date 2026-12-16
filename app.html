@@ -197,7 +197,10 @@
 
               <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
                 <span class="project-tag ${app.badgeClass}">${app.badge}</span>
-                <a href="built.html" class="btn btn-ghost" style="padding:0.4rem 0.9rem;font-size:0.76rem;">${t("explainer.backAll", "← Back to All Apps")}</a>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  ${app.liveUrl ? `<a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.76rem;">${t("explainer.visitLive", "Visit Live Site ↗")}</a>` : ""}
+                  <a href="built.html" class="btn btn-ghost" style="padding:0.4rem 0.9rem;font-size:0.76rem;">${t("explainer.backAll", "← Back to All Apps")}</a>
+                </div>
               </div>
 
               <h1 class="hero-title" style="margin-top:1rem;">${app.name}</h1>

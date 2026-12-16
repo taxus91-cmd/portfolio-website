@@ -91,10 +91,10 @@
         </div>
 
         <div class="cat-pills" id="catalog-filters" role="group" aria-label="Filter projects by platform" style="margin-top:1.35rem;">
-          <button type="button" class="cat-pill is-active" data-cat-filter="all" data-i18n="catalog.filterAll">All (10)</button>
+          <button type="button" class="cat-pill is-active" data-cat-filter="all" data-i18n="catalog.filterAll">All (11)</button>
           <button type="button" class="cat-pill" data-cat-filter="jira" data-i18n="catalog.filterJira">Jira &amp; JSM (6)</button>
           <button type="button" class="cat-pill" data-cat-filter="confluence" data-i18n="catalog.filterConfluence">Confluence Cloud (2)</button>
-          <button type="button" class="cat-pill" data-cat-filter="automation" data-i18n="catalog.filterAutomation">Automations (2)</button>
+          <button type="button" class="cat-pill" data-cat-filter="automation" data-i18n="catalog.filterAutomation">Web &amp; Automations (3)</button>
         </div>
       </div>
     </section>
@@ -244,7 +244,7 @@
         const groups = [
           { title: t("catalog.groupJira", "Jira & JSM · Forge Apps & Toolkits (6)"), items: all.filter((p) => p.category === "jira") },
           { title: t("catalog.groupConfluence", "Confluence Cloud · Forge Apps (2)"), items: all.filter((p) => p.category === "confluence") },
-          { title: t("catalog.groupAutomation", "Branching Out · Local Python Automations (2)"), items: all.filter((p) => p.category === "automation") }
+          { title: t("catalog.groupAutomation", "Branching Out · Web & Python Automations (3)"), items: all.filter((p) => p.category === "automation") }
         ];
         container.innerHTML = groups
           .map(

@@ -1411,5 +1411,148 @@ window.PROJECTS_DATA = [
         securityPosture: "Eseguito in locale con espressioni cron validate, invocazione sicura dei sottoprocessi e copertura automatica pytest su API, cron e deduplicazione."
       }
     }
+  },
+  {
+    slug: "mr-badger-website",
+    name: "Mr. Badger — Italian Coffee Expert",
+    shortTitle: "Mr. Badger — Brand & E-Commerce Website",
+    tagline: "Conversion-focused landing page and online shop for Vienna's Italian coffee brand Mr. Badger, crafted strictly to official brand guidelines.",
+    platform: "Web & Brand Design",
+    category: "automation",
+    badge: "BRAND WEBSITE · LIVE ON GITHUB PAGES",
+    badgeClass: "tag-automation",
+    featuredOnHome: false,
+    liveUrl: "https://taxus91-cmd.github.io/mr-badger-website/",
+    shortDesc:
+      "Official brand landing page & online shop for Mr. Badger (Wien) implementing the four-color guideline palette, custom Gambarino & Be Vietnam Pro typography, SVG logo kit, interactive bundles, and Stempelkarte loyalty showcase.",
+    chips: ["Brand Guidelines UI", "Custom Typography", "E-Commerce UX", "GitHub Pages"],
+    screenshot: "assets/screenshots/mr-badger-website.png",
+    screenshotCaption:
+      "Mr. Badger hero and navigation bar featuring the official Burgundy Brown, Coffee Bean Brown, Cream, and Latte palette, arch-framed espresso photography, batch availability bar, and trademarked badger illustrations.",
+    telemetry: [
+      { label: "Platform", value: "Static Web App · GitHub Pages (HTTPS)" },
+      { label: "Brand System", value: "4-Color Palette · Gambarino & Be Vietnam Pro" },
+      { label: "UX Components", value: "Bundles, Cart Drawer, 5-Step Roast & FAQ" },
+      { label: "Live URL", value: "taxus91-cmd.github.io/mr-badger-website" }
+    ],
+    businessCase: {
+      headline: "Translate a luxury Italian coffee brand booklet into a high-converting digital storefront.",
+      problem:
+        "Early draft templates clashed with Mr. Badger's official Brand Guideline Booklet—using off-brand colors, generic fonts, and inconsistent logo placements that diluted the artisanal Vienna-meets-Italy positioning.",
+      solution:
+        "Rebuilt the storefront from the ground up using the exact four-color brand palette (Burgundy Brown, Coffee Bean Brown, Cream, Latte), locally bundled Gambarino & Be Vietnam Pro fonts, official SVG logo variants for light/dark surfaces, and a conversion-oriented layout with value-anchored coffee bundles and loyalty Stempelkarte.",
+      outcomes: [
+        "100% alignment with the official Mr. Badger Brand Guideline Booklet across colors, typography, logos, and trademarked keyvisuals.",
+        "Conversion-focused structure featuring a live roast-batch bar, bundle selector, interactive roasting journey, comparison table, and FAQ accordion.",
+        "Zero-dependency static architecture deployed publicly on GitHub Pages with instant load times and responsive mobile layout."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Brand Token & Typography System",
+        detail: "Encodes Burgundy Brown (#78211C), Coffee Bean Brown (#370D05), Cream (#E2D3BA), and Latte (#FFF4E5) alongside locally hosted Gambarino and Be Vietnam Pro webfonts."
+      },
+      {
+        step: "02",
+        title: "Official SVG Logo & Keyvisual Rules",
+        detail: "Applies primary, long, circle, and logomark SVG variants according to light/dark background rules and pairs them with web-optimized photography and badger illustrations."
+      },
+      {
+        step: "03",
+        title: "Conversion & Shop Interactions",
+        detail: "Combines sticky roast-batch availability, arch-framed hero trust cards, Genuss-Vorrat & Probier-Set bundles, Stempelkarte loyalty showcase, comparison table, and interactive cart/FAQ controls."
+      },
+      {
+        step: "04",
+        title: "Static Delivery on GitHub Pages",
+        detail: "Published as a fast, self-contained static repository with HTTPS enforced and zero third-party runtime dependencies."
+      }
+    ],
+    modules: [
+      { key: "index.html", type: "Storefront UI", role: "Responsive landing page, bundle shop, comparison table & FAQ accordion" },
+      { key: "assets/fonts/", type: "Local Webfonts", role: "Bundled Gambarino serif & Be Vietnam Pro variable sans-serif" },
+      { key: "assets/logos/", type: "SVG Brand Kit", role: "Primary, Long, Circle, Logomark & Favicon variants for light/dark surfaces" },
+      { key: "assets/keyvisuals/", type: "Illustrations & Media", role: "Trademarked badger illustrations & web-optimized espresso photography" }
+    ],
+    securityPosture:
+      "Pure static HTML/CSS/JS site with locally bundled fonts and assets, zero third-party tracking scripts, and HTTPS enforced via GitHub Pages.",
+    contactTopic: "Automation / Scraping Pipeline",
+    i18n: {
+      de: {
+        shortTitle: "Mr. Badger — Marken- & Shop-Website",
+        tagline: "Konversionsstarke Landingpage und Online-Shop für die Wiener Kaffee-Marke Mr. Badger – exakt nach dem offiziellen Brand Guideline Booklet umgesetzt.",
+        platform: "Web- & Markendesign",
+        badge: "MARKEN-WEBSITE · LIVE AUF GITHUB PAGES",
+        shortDesc: "Offizielle Marken-Landingpage & Shop-Entwurf für Mr. Badger (Wien) mit Vier-Farben-Palette, Gambarino- & Be-Vietnam-Pro-Typografie, SVG-Logokit, Genuss-Paketen und Stempelkarte.",
+        screenshotCaption: "Mr. Badger Hero-Bereich mit offizieller Farbpalette (Burgundy Brown, Coffee Bean Brown, Cream, Latte), Bogen-Fotografie, Röstchargen-Leiste und Dachs-Illustrationen.",
+        telemetry: [
+          { label: "Plattform", value: "Statische Web-App · GitHub Pages (HTTPS)" },
+          { label: "Markensystem", value: "4-Farben-Palette · Gambarino & Be Vietnam Pro" },
+          { label: "UX-Komponenten", value: "Pakete, Warenkorb, 5-Stufen-Röstung & FAQ" },
+          { label: "Live-URL", value: "taxus91-cmd.github.io/mr-badger-website" }
+        ],
+        businessCase: {
+          headline: "Ein hochwertiges italienisches Kaffee-Markenhandbuch in einen konversionsstarken digitalen Auftritt übersetzen.",
+          problem: "Frühere Entwürfe wichen vom offiziellen Brand Guideline Booklet ab – mit falschen Farben, generischen Schriften und uneinheitlichen Logos, die die Markenidentität verwässerten.",
+          solution: "Kompletter Neuaufbau auf Basis der exakten Vier-Farben-Palette (Burgundy Brown, Coffee Bean Brown, Cream, Latte), lokal eingebundener Gambarino- & Be-Vietnam-Pro-Schriften, offizieller SVG-Logos und konversionsorientierter Genuss-Pakete inklusive Stempelkarte.",
+          outcomes: [
+            "100 % treu zum offiziellen Mr. Badger Brand Guideline Booklet bei Farben, Typografie, Logos und Keyvisuals.",
+            "Klare Verkaufsstruktur mit Röstchargen-Anzeige, Paketauswahl, 5-stufiger Röstungsreise, Vergleichstabelle und FAQ-Akkordeon.",
+            "Abhängigkeitsfreie statische Architektur auf GitHub Pages mit schnellen Ladezeiten und responsivem Layout."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Farb-Tokens & Typografie-System", detail: "Implementiert Burgundy Brown (#78211C), Coffee Bean Brown (#370D05), Cream (#E2D3BA) und Latte (#FFF4E5) mit lokal gehosteten Webfonts." },
+          { step: "02", title: "Offizielle SVG-Logos & Keyvisuals", detail: "Setzt Primary-, Long-, Circle- und Logomark-SVGs regelkonform auf hellen/dunklen Hintergründen neben optimierter Fotografie ein." },
+          { step: "03", title: "Conversion- & Shop-Interaktionen", detail: "Verbindet Röstchargen-Leiste, Genuss-Vorrat & Probier-Set, Stempelkarte, Vergleichstabelle sowie Warenkorb- und FAQ-Elemente." },
+          { step: "04", title: "Statisches Hosting auf GitHub Pages", detail: "Ausgeliefert als schnelles, eigenständiges statisches Repository mit erzwungenem HTTPS." }
+        ],
+        modules: [
+          { key: "index.html", type: "Storefront-UI", role: "Responsive Landingpage, Paket-Shop, Vergleichstabelle & FAQ" },
+          { key: "assets/fonts/", type: "Lokale Webfonts", role: "Eingebundene Gambarino-Serif & Be-Vietnam-Pro-Variable-Fonts" },
+          { key: "assets/logos/", type: "SVG-Brand-Kit", role: "Primary-, Long-, Circle-, Logomark- & Favicon-Varianten" },
+          { key: "assets/keyvisuals/", type: "Illustrationen & Medien", role: "Geschützte Dachs-Illustrationen & optimierte Espresso-Fotos" }
+        ],
+        securityPosture: "Reine statische HTML/CSS/JS-Website mit lokal gebündelten Schriften und Assets, ohne Drittanbieter-Tracker und mit erzwungenem HTTPS über GitHub Pages."
+      },
+      it: {
+        shortTitle: "Mr. Badger — Sito Brand & E-Commerce",
+        tagline: "Landing page e shop online orientati alla conversione per il brand di caffè italiano a Vienna Mr. Badger, fedele al 100% al Brand Guideline Booklet.",
+        platform: "Web & Brand Design",
+        badge: "SITO BRAND · LIVE SU GITHUB PAGES",
+        shortDesc: "Landing page ufficiale e vetrina e-commerce per Mr. Badger (Vienna) con palette a 4 colori, font Gambarino & Be Vietnam Pro, logo kit SVG, bundle prodotto e tessera fedeltà Stempelkarte.",
+        screenshotCaption: "Sezione hero di Mr. Badger con palette ufficiale (Burgundy Brown, Coffee Bean Brown, Cream, Latte), fotografia espresso ad arco, barra disponibilità lotto e illustrazioni del tasso.",
+        telemetry: [
+          { label: "Piattaforma", value: "Web App Statica · GitHub Pages (HTTPS)" },
+          { label: "Identità Visiva", value: "Palette 4 Colori · Gambarino & Be Vietnam Pro" },
+          { label: "Componenti UX", value: "Bundle, Carrello, Percorso Tostatura & FAQ" },
+          { label: "URL Live", value: "taxus91-cmd.github.io/mr-badger-website" }
+        ],
+        businessCase: {
+          headline: "Tradurre un brand book di caffè italiano artigianale in una vetrina digitale ad alta conversione.",
+          problem: "Le bozze iniziali si discostavano dal Brand Guideline Booklet ufficiale con colori non coerenti, font generici e loghi usati in modo disomogeneo.",
+          solution: "Ricostruzione completa secondo la palette ufficiale a 4 colori (Burgundy Brown, Coffee Bean Brown, Cream, Latte), font locali Gambarino & Be Vietnam Pro, varianti SVG ufficiali e struttura e-commerce con bundle e Stempelkarte.",
+          outcomes: [
+            "Piena aderenza al Brand Guideline Booklet ufficiale per colori, tipografia, loghi e illustrazioni registrate.",
+            "Struttura orientata alla conversione con barra lotto di tostatura, pacchetti Genuss-Vorrat, tabella comparativa e FAQ.",
+            "Architettura statica senza dipendenze pubblicata su GitHub Pages con caricamento istantaneo e layout responsive."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Token Colore & Sistema Tipografico", detail: "Codifica Burgundy Brown (#78211C), Coffee Bean Brown (#370D05), Cream (#E2D3BA) e Latte (#FFF4E5) con webfont ospitati localmente." },
+          { step: "02", title: "Regole Logo SVG & Keyvisual", detail: "Applica le varianti Primary, Long, Circle e Logomark secondo le regole di contrasto insieme a foto ottimizzate e illustrazioni." },
+          { step: "03", title: "Esperienza Shop & Conversione", detail: "Integra barra lotto, bundle degustazione, Stempelkarte fedeltà, confronto prodotti, carrello interattivo e fisarmonica FAQ." },
+          { step: "04", title: "Pubblicazione Statica su GitHub Pages", detail: "Distribuita come repository statico autonomo con HTTPS attivo e zero dipendenze esterne." }
+        ],
+        modules: [
+          { key: "index.html", type: "UI Storefront", role: "Landing page responsive, shop bundle, tabella comparativa e FAQ" },
+          { key: "assets/fonts/", type: "Webfont Locali", role: "Font Gambarino serif e Be Vietnam Pro variabile inclusi localmente" },
+          { key: "assets/logos/", type: "Brand Kit SVG", role: "Varianti Primary, Long, Circle, Logomark e Favicon" },
+          { key: "assets/keyvisuals/", type: "Illustrazioni & Foto", role: "Illustrazioni registrate del tasso e fotografie espresso ottimizzate" }
+        ],
+        securityPosture: "Sito statico HTML/CSS/JS puro con font e asset inclusi localmente, zero tracker di terze parti e HTTPS forzato tramite GitHub Pages."
+      }
+    }
   }
 ];
