@@ -118,6 +118,7 @@
     const base = [
       { label: `${t("nav.overview")} & ${t("telemetry.heading")}`, type: typeHome, href: "index.html#overview" },
       { label: `${t("nav.built")} — ${t("catalog.title")}`, type: typeCatalog, href: "built.html" },
+      { label: "Advanced Jira Automation Showcase — Release Readiness Gate Simulator", type: typeCatalog, href: "jira-automation.html" },
       { label: t("focus.heading"), type: typeHome, href: "index.html#focus" },
       { label: t("trajectory.heading"), type: typeHome, href: "index.html#trajectory" },
       { label: t("ecosystem.heading"), type: typeHome, href: "index.html#ecosystem-svg" },

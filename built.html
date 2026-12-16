@@ -91,8 +91,9 @@
         </div>
 
         <div class="cat-pills" id="catalog-filters" role="group" aria-label="Filter projects by platform" style="margin-top:1.35rem;">
-          <button type="button" class="cat-pill is-active" data-cat-filter="all" data-i18n="catalog.filterAll">All (11)</button>
+          <button type="button" class="cat-pill is-active" data-cat-filter="all" data-i18n="catalog.filterAll">All (12)</button>
           <button type="button" class="cat-pill" data-cat-filter="jira" data-i18n="catalog.filterJira">Jira &amp; JSM (6)</button>
+          <button type="button" class="cat-pill" data-cat-filter="jira-automation" data-i18n="catalog.filterJiraAuto">Jira Automation (1)</button>
           <button type="button" class="cat-pill" data-cat-filter="confluence" data-i18n="catalog.filterConfluence">Confluence Cloud (2)</button>
           <button type="button" class="cat-pill" data-cat-filter="automation" data-i18n="catalog.filterAutomation">Web &amp; Automations (3)</button>
         </div>
@@ -205,6 +206,68 @@
   <script>
     let activeFilter = "all";
 
+    /* Dedicated registry for Jira Automation showcases (extensible for future automations) */
+    const JIRA_AUTOMATION_SHOWCASES = [
+      {
+        id: "advanced-jira-automation",
+        href: "jira-automation.html",
+        badgeKey: "catalog.jiraAutoBadge",
+        badgeFallback: "CONCEPTUAL DEMO · INTERACTIVE SIMULATOR",
+        badgeClass: "tag-concept",
+        titleKey: "catalog.jiraAutoCardTitle",
+        titleFallback: "Advanced Jira Automation Showcase",
+        descKey: "catalog.jiraAutoCardDesc",
+        descFallback:
+          "Three enterprise Jira Automation case studies (Release Readiness Gate, Stale Issue Escalation, Cross-Project Dependency Sync) plus an interactive local rule simulator, governance checklist, and measurement plan using synthetic data.",
+        chips: ["Release Readiness Gate", "Stale Escalation", "Dependency Sync", "Local Simulator"],
+        platformKey: "catalog.jiraAutoPlatform",
+        platformFallback: "Jira Automation · Synthetic Data",
+        ctaKey: "catalog.openShowcase",
+        ctaFallback: "Open Showcase →",
+        flowSteps: ["Trigger", "Guards", "Branch", "Action", "Audit"]
+      }
+    ];
+
+    function jiraAutomationCardMarkup(item) {
+      const t = window.SharedUI.t;
+      const badge = t(item.badgeKey, item.badgeFallback);
+      const title = t(item.titleKey, item.titleFallback);
+      const desc = t(item.descKey, item.descFallback);
+      const platform = t(item.platformKey, item.platformFallback);
+      const cta = t(item.ctaKey, item.ctaFallback);
+      const flowHtml = item.flowSteps
+        .map((step, i) => `<span class="schematic-pill${i === 2 ? " accent" : ""}">${step}</span>${i < item.flowSteps.length - 1 ? '<span style="color:var(--ink-muted);">&rarr;</span>' : ""}`)
+        .join("");
+
+      return `
+        <a href="${item.href}" class="surface-card project-card project-card-link">
+          <div>
+            <div class="card-thumb card-thumb-schematic" aria-hidden="true">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                <span class="mono" style="font-size:0.66rem;color:var(--accent-primary);font-weight:700;">RULE ARCHITECTURE</span>
+                <span class="state-badge state-pass">4 SCENARIOS</span>
+              </div>
+              <div class="schematic-row">${flowHtml}</div>
+              <div class="mono" style="font-size:0.66rem;color:var(--ink-muted);">
+                Local simulator &middot; Async vs. Validator boundary &middot; Audit trace
+              </div>
+            </div>
+            <span class="project-tag ${item.badgeClass}">${badge}</span>
+            <h4 class="project-title">${title}</h4>
+            <p class="project-desc">${desc}</p>
+          </div>
+          <div>
+            <div class="chip-row" style="margin-bottom:0.85rem;">
+              ${item.chips.map((c) => `<span class="chip">${c}</span>`).join("")}
+            </div>
+            <div class="card-footer-row">
+              <span>${platform}</span>
+              <span class="card-cta-arrow">${cta}</span>
+            </div>
+          </div>
+        </a>`;
+    }
+
     function cardMarkup(raw) {
       const p = window.SharedUI.localizeProject(raw);
       const cta = window.SharedUI.t("catalog.openPager", "Open 1-Pager →");
@@ -242,19 +305,53 @@
 
       if (activeFilter === "all") {
         const groups = [
-          { title: t("catalog.groupJira", "Jira & JSM · Forge Apps & Toolkits (6)"), items: all.filter((p) => p.category === "jira") },
-          { title: t("catalog.groupConfluence", "Confluence Cloud · Forge Apps (2)"), items: all.filter((p) => p.category === "confluence") },
-          { title: t("catalog.groupAutomation", "Branching Out · Web & Python Automations (3)"), items: all.filter((p) => p.category === "automation") }
+          {
+            id: "section-jira-apps",
+            title: t("catalog.groupJira", "Jira & JSM · Forge Apps & Toolkits (6)"),
+            html: all.filter((p) => p.category === "jira").map(cardMarkup).join("")
+          },
+          {
+            id: "section-jira-automation",
+            title: t("catalog.groupJiraAuto", "Jira Automation · Rule Architecture & Interactive Showcases (1)"),
+            subtitle: t(
+              "catalog.groupJiraAutoSub",
+              "Dedicated section for enterprise Jira Automation case studies, guardrails, and interactive design simulators (conceptual demos using synthetic data)."
+            ),
+            html: JIRA_AUTOMATION_SHOWCASES.map(jiraAutomationCardMarkup).join("")
+          },
+          {
+            id: "section-confluence-apps",
+            title: t("catalog.groupConfluence", "Confluence Cloud · Forge Apps (2)"),
+            html: all.filter((p) => p.category === "confluence").map(cardMarkup).join("")
+          },
+          {
+            id: "section-personal-automations",
+            title: t("catalog.groupAutomation", "Branching Out · Web & Python Automations (3)"),
+            html: all.filter((p) => p.category === "automation").map(cardMarkup).join("")
+          }
         ];
         container.innerHTML = groups
           .map(
             (g, idx) => `
-            <h3 class="subsection-label" style="${idx === 0 ? "margin-top:0;" : ""}">${g.title}</h3>
-            <div class="cards-grid-2">
-              ${g.items.map(cardMarkup).join("")}
+            <div id="${g.id}">
+              <h3 class="subsection-label" style="${idx === 0 ? "margin-top:0;" : ""}">${g.title}</h3>
+              ${g.subtitle ? `<p class="section-subtitle" style="margin:-0.35rem 0 1rem;font-size:0.84rem;">${g.subtitle}</p>` : ""}
+              <div class="cards-grid-2">
+                ${g.html}
+              </div>
             </div>`
           )
           .join("");
+      } else if (activeFilter === "jira-automation") {
+        container.innerHTML = `
+          <div id="section-jira-automation">
+            <p class="section-subtitle" style="margin:0 0 1rem;font-size:0.86rem;">
+              ${t("catalog.groupJiraAutoSub", "Dedicated section for enterprise Jira Automation case studies, guardrails, and interactive design simulators (conceptual demos using synthetic data).")}
+            </p>
+            <div class="cards-grid-2">
+              ${JIRA_AUTOMATION_SHOWCASES.map(jiraAutomationCardMarkup).join("")}
+            </div>
+          </div>`;
       } else {
         const filtered = all.filter((p) => p.category === activeFilter);
         container.innerHTML = `

@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Jira Automation Showcase — Federico Tassinari</title>
+  <meta name="description"
+    content="Conceptual Jira Automation architecture showcase by Federico Tassinari: Release Readiness Gate interactive simulator, Stale Issue Escalation, Cross-Project Dependency Sync, governance checklist, and measurement plan." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ft_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html#overview" class="brand">
+        <span class="brand-mark">FT</span>
+        <span>Federico Tassinari</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Section navigation">
+        <a href="index.html#overview" class="nav-link" data-i18n="nav.overview">Overview</a>
+        <a href="built.html" class="nav-link is-current" data-i18n="nav.built">What I've Built</a>
+        <a href="index.html#focus" class="nav-link" data-i18n="nav.focus">How I Work</a>
+        <a href="index.html#trajectory" class="nav-link" data-i18n="nav.trajectory">Trajectory</a>
+        <a href="index.html#assistant" class="nav-link" data-i18n="nav.assistant">CV Assistant</a>
+        <button type="button" class="nav-link" data-open-contact data-i18n="nav.contact">Contact</button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+        </div>
+
+        <button type="button" id="open-search-btn" class="search-trigger" aria-label="Open command search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="kbd">/</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <span id="theme-icon" class="mono">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- 1. HERO -->
+    <section id="automation-hero" class="section" aria-labelledby="hero-heading">
+      <div class="surface-card explainer-card">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="catalog.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="built.html" data-i18n="catalog.built">What I've Built</a>
+          <span aria-hidden="true">/</span>
+          <span>Jira Automation Showcase</span>
+        </nav>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.65rem;">
+          <span class="project-tag tag-concept">CONCEPTUAL PORTFOLIO DEMO · SYNTHETIC DATA ONLY</span>
+          <span class="project-tag tag-atlassian">JIRA AUTOMATION ARCHITECTURE</span>
+        </div>
+
+        <div class="section-header-row" style="margin-bottom:0.75rem;">
+          <div>
+            <h1 id="hero-heading" class="hero-title" style="margin-top:0.2rem;">
+              Advanced Jira Automation — Reliable Rules With Clear Guardrails
+            </h1>
+            <p class="section-subtitle">
+              Three enterprise Jira Automation case studies and an interactive local design simulator showing how I reason about rule scope, permissions, loop prevention, technical boundaries, and operational recovery.
+            </p>
+          </div>
+          <a href="built.html" class="btn btn-secondary">&larr; Back to What I've Built</a>
+        </div>
+
+        <div class="chip-row" style="margin-top:1.15rem;">
+          <a href="#case-release-gate" class="chip">01 · Release Readiness Gate</a>
+          <a href="#release-simulator" class="chip">Interactive Local Simulator</a>
+          <a href="#case-stale-escalation" class="chip">02 · Stale Issue Escalation</a>
+          <a href="#case-dependency-sync" class="chip">03 · Cross-Project Dependency Sync</a>
+          <a href="#quality-checklist" class="chip">Rule Quality Checklist</a>
+          <a href="#measurement-plan" class="chip">Measurement Approach</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OVERVIEW -->
+    <section id="automation-overview" class="section" aria-labelledby="overview-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow">01 // Scope &amp; Honesty Boundary</p>
+          <h2 id="overview-heading" class="section-title">What This Showcase Demonstrates</h2>
+          <p class="section-subtitle">
+            Building a trigger-and-action rule takes minutes. Designing automation that survives real enterprise Jira traffic without loops, permission drift, or silent failures requires discipline.
+          </p>
+        </div>
+      </div>
+
+      <div class="notice-banner" role="note" aria-label="Conceptual demo disclosure">
+        <strong>Conceptual portfolio demos vs. live Jira deployments:</strong> Every case study, issue key (e.g., <code>REL-204</code>, <code>SEC-418</code>), user name, and execution trace on this page is <strong>fictional and synthetic</strong>. This showcase runs 100% locally in your browser and <strong>does not connect to a live Jira instance</strong>. Where a requirement exceeds native Jira Automation's asynchronous execution model, I call that boundary out plainly and specify the right synchronous control.
+      </div>
+    </section>
+
+    <!-- 3. FEATURED CASE STUDY 1: RELEASE READINESS GATE -->
+    <section id="case-release-gate" class="section" aria-labelledby="cs1-heading">
+      <div class="surface-card explainer-card">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+          <span class="project-tag tag-automation">FEATURED CASE STUDY 01</span>
+          <span class="project-tag tag-atlassian">RELEASE GOVERNANCE</span>
+        </div>
+        <h2 id="cs1-heading" class="section-title">Release Readiness Gate</h2>
+        <p class="section-subtitle">
+          Evaluates whether a Release issue has complete deployment metadata, resolved critical blockers, and CAB approval—while preserving a documented exception override path.
+        </p>
+
+        <!-- Explicit Technical Boundary -->
+        <div class="boundary-callout">
+          <h3 class="boundary-callout-title">Technical Boundary: Asynchronous Automation vs. Synchronous Transition Block</h3>
+          <p>
+            Native Jira Automation rules execute <strong>asynchronously after an event occurs</strong>. An Automation rule cannot reliably prevent a user from completing a workflow transition in real time—it can only assess readiness, update fields, notify owners, or revert a status after the fact (which introduces race conditions and confusing UX). <strong>Where a hard transition block is required, use a synchronous Workflow Validator</strong> (native field validator, a Forge Workflow Validator, or ScriptRunner Validator) and let Jira Automation handle pre-flight readiness checks, linked-issue lookups, exception auditing, and notifications.
+          </p>
+        </div>
+
+        <!-- Compact Visual Flow Diagram -->
+        <div class="flow-diagram" role="region" aria-label="Release Readiness Gate flow diagram">
+          <p class="flow-diagram-label">Rule Flow · Trigger &rarr; Conditions &rarr; Branch &rarr; Actions &rarr; Audit / Recovery</p>
+          <p class="sr-only">
+            Flow summary: Trigger on Release issue update or daily 08:30 readiness schedule. Guard checks narrow project scope, excludes service actor, and checks hash change. Conditions evaluate required metadata, linked critical blockers, and approval state. Branch routes to Ready for review on pass, Approved with Exception on valid override, or Not Ready with owner notification on failure. Lookup or permission errors alert the automation owner for manual recovery.
+          </p>
+          <ol class="flow-track">
+            <li class="flow-node">
+              <span class="flow-node-stage">1. Trigger</span>
+              <span class="flow-node-title">Issue Updated / Daily Schedule</span>
+              <span class="flow-node-detail">Scoped to <code>project = REL</code> &amp; <code>issuetype = Release</code>.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">2. Conditions</span>
+              <span class="flow-node-title">Metadata, Links &amp; Approval</span>
+              <span class="flow-node-detail">Check 3 required fields, linked Critical/Blocker status, CAB approval.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">3. Branch</span>
+              <span class="flow-node-title">Pass / Fail / Override</span>
+              <span class="flow-node-detail">Evaluate authorized override only when a non-security check fails.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">4. Actions</span>
+              <span class="flow-node-title">Stamp State &amp; Notify</span>
+              <span class="flow-node-detail">Update Readiness Assessment field + send deduplicated alert.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">5. Audit / Recovery</span>
+              <span class="flow-node-title">Log &amp; Error Fallback</span>
+              <span class="flow-node-detail">Record timestamp/actor; page rule owner on API or lookup failure.</span>
+            </li>
+          </ol>
+          <div class="flow-branches">
+            <div class="flow-branch-box">
+              <strong>FAILURE PATH (CHECKS FAIL · NO OVERRIDE)</strong>
+              Sets <code>Readiness Assessment = Not Ready</code>, writes missing criteria to summary field, notifies Release Lead once per state change. Companion Workflow Validator blocks transition.
+            </div>
+            <div class="flow-branch-box">
+              <strong>EXCEPTION PATH (AUTHORIZED OVERRIDE)</strong>
+              Verifies approver belongs to <code>cab-override-approvers</code> and reason is &ge; 20 chars. Marks <code>Approved with Exception</code>, adds <code>readiness-override</code> label, alerts CAB audit channel.
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Case Study Breakdown -->
+        <div class="spec-grid">
+          <div class="spec-item">
+            <h4>Business Problem &amp; Users Affected</h4>
+            <p>Release managers and CAB approvers manually verify rollback plans, open blockers, and sign-offs before deployment windows. Missing items surface late in release meetings, delaying deployments or forcing ad-hoc Slack approvals with no audit trail.</p>
+          </div>
+          <div class="spec-item">
+            <h4>Jira Context &amp; Assumptions</h4>
+            <p>Fictional <code>REL</code> project for Release issues linked via <code>is blocked by</code> / <code>implements</code> to <code>ENG</code>, <code>SEC</code>, and <code>QA</code> projects. Custom fields: <em>Rollback Plan</em>, <em>Deployment Window</em>, <em>Risk Tier</em>, <em>CAB Approval</em>, <em>Readiness Assessment</em>, <em>Override Approver</em>, and <em>Override Reason</em>.</p>
+          </div>
+          <div class="spec-item">
+            <h4>Trigger, Conditions &amp; Branching</h4>
+            <ul class="spec-list">
+              <li><strong>Triggers:</strong> Field value changed (monitored readiness fields) + daily 08:30 scheduled JQL sweep for active releases.</li>
+              <li><strong>Conditions:</strong> Project = <code>REL</code>, Type = Release, Status = <em>In Readiness Review</em>, Actor &ne; service account.</li>
+              <li><strong>Branches:</strong> All pass &rarr; Ready; Fail + valid override (no open Critical security blocker) &rarr; Approved with Exception; Fail &rarr; Not Ready.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Actions, Permissions &amp; Rule Actor</h4>
+            <ul class="spec-list">
+              <li><strong>Rule Actor:</strong> Dedicated service account <code>svc-release-automation</code> (not a personal admin account).</li>
+              <li><strong>Least Privilege:</strong> Browse Projects across <code>REL/ENG/SEC/QA</code>; Edit Issues &amp; Add Comments strictly in <code>REL</code> only.</li>
+              <li><strong>Actions:</strong> Stamp <code>Readiness Assessment</code>, <code>Last Readiness Check</code>, structured audit comment, and targeted notification.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Safeguards Against Loops &amp; Duplicates</h4>
+            <ul class="spec-list">
+              <li>Trigger ignores updates authored by <code>svc-release-automation</code>.</li>
+              <li>Only writes to Jira when the computed readiness state or failure summary actually differs from the stored value.</li>
+              <li>Stores a compact failure fingerprint so scheduled sweeps do not resend identical alerts every morning.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Error Handling, Tests &amp; Measurement</h4>
+            <ul class="spec-list">
+              <li><strong>Error handling:</strong> If linked-issue lookup fails (e.g., restricted security project), mark <code>Assessment Error</code> and notify the rule owner rather than falsely passing.</li>
+              <li><strong>Test scenarios:</strong> Full pass, missing metadata, open Critical blocker, valid override, unauthorized override attempt, restricted linked issue.</li>
+              <li><strong>Measurement:</strong> Track first-review pass rate and override frequency by reason (see Measurement Approach below).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Readable Rule Outline -->
+        <h3 class="subsection-label">Readable Rule Outline (Pseudocode)</h3>
+        <pre class="rule-outline-box" aria-label="Release Readiness Gate rule outline in plain language">RULE: Release Readiness Gate (Scope: project = REL, issuetype = Release)
+ACTOR: svc-release-automation (Browse REL/ENG/SEC/QA; Edit/Comment REL only)
+
+WHEN: Monitored readiness field changes OR daily 08:30 CET scheduled review
+GUARD:
+  - Status is "In Readiness Review"
+  - Trigger actor != svc-release-automation
+
+EVALUATE:
+  1. metadata_ok   = Rollback Plan, Deployment Window, and Risk Tier are non-empty
+  2. blockers_ok   = Lookup linked ("is blocked by" / "implements") Critical/Blocker issues -> 0 unresolved
+  3. sec_blocker   = Any unresolved linked issue in project SEC with priority Critical
+  4. approval_ok   = CAB Approval == "Approved"
+  5. override_ok   = Override Approver in group "cab-override-approvers" AND length(Override Reason) >= 20
+
+DECISION:
+  IF metadata_ok AND blockers_ok AND approval_ok:
+    Set Readiness Assessment = "Ready for review" + stamp Last Readiness Check
+  ELSE IF override_ok AND NOT sec_blocker:
+    Set Readiness Assessment = "Approved with Exception"
+    Add label "readiness-override", log approver + reason, notify #cab-audit
+  ELSE:
+    Set Readiness Assessment = "Not Ready"
+    Write failed criteria list; notify Release Lead (only if failure fingerprint changed)
+
+HARD ENFORCEMENT (SEPARATE SYNCHRONOUS CONTROL):
+  On transition "Promote to Ready", configure a Workflow Validator (Forge / ScriptRunner)
+  requiring Readiness Assessment in ("Ready for review", "Approved with Exception").</pre>
+      </div>
+
+      <!-- INTERACTIVE LOCAL RULE SIMULATOR -->
+      <div id="release-simulator" class="surface-card sim-card" style="margin-top:1.25rem;" aria-labelledby="sim-heading">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:0.75rem;">
+          <div>
+            <p class="section-eyebrow">Interactive Design Simulator · Local Synthetic Data</p>
+            <h3 id="sim-heading" class="section-title" style="font-size:1.3rem;">Simulate the Release Readiness Gate</h3>
+            <p class="section-subtitle" style="margin-top:0.3rem;">
+              Select a fictional release scenario below to inspect the trigger, condition checks, branch decision, actions performed or skipped, synchronous control boundary, and synthetic audit log. This is a <strong>design simulator</strong>, not a live Jira Automation execution.
+            </p>
+          </div>
+          <span class="evidence-tag">Demonstrated in this local simulator</span>
+        </div>
+
+        <div class="sim-scenario-grid" role="group" aria-label="Select a release readiness test scenario">
+          <button type="button" class="sim-scenario-btn is-active" data-sim-scenario="ready" aria-pressed="true">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="sim-scenario-title">1. Ready</span>
+              <span class="state-badge state-pass">PASS</span>
+            </div>
+            <span class="sim-scenario-hint">Metadata present, linked work complete, approval recorded.</span>
+          </button>
+
+          <button type="button" class="sim-scenario-btn" data-sim-scenario="missing_metadata" aria-pressed="false">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="sim-scenario-title">2. Missing metadata</span>
+              <span class="state-badge state-fail">FAIL</span>
+            </div>
+            <span class="sim-scenario-hint">Rollback plan and deployment window are empty.</span>
+          </button>
+
+          <button type="button" class="sim-scenario-btn" data-sim-scenario="unresolved_work" aria-pressed="false">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="sim-scenario-title">3. Unresolved work</span>
+              <span class="state-badge state-fail">FAIL</span>
+            </div>
+            <span class="sim-scenario-hint">Linked critical security issue SEC-418 is still open.</span>
+          </button>
+
+          <button type="button" class="sim-scenario-btn" data-sim-scenario="override_approved" aria-pressed="false">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="sim-scenario-title">4. Override approved</span>
+              <span class="state-badge state-warn">WARNING</span>
+            </div>
+            <span class="sim-scenario-hint">Check fails, but named approver logs an override reason.</span>
+          </button>
+        </div>
+
+        <div id="sim-output" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </section>
+
+    <!-- 4. CASE STUDY 2: STALE ISSUE ESCALATION -->
+    <section id="case-stale-escalation" class="section" aria-labelledby="cs2-heading">
+      <div class="surface-card explainer-card">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+          <span class="project-tag tag-automation">CASE STUDY 02</span>
+          <span class="project-tag tag-atlassian">SLA &amp; QUEUE HYGIENE</span>
+        </div>
+        <h2 id="cs2-heading" class="section-title">Stale Issue Escalation</h2>
+        <p class="section-subtitle">
+          Detects active work that has stopped progressing, respects working calendars and legitimate waiting states, and escalates cleanly without spamming assignees.
+        </p>
+
+        <div class="flow-diagram" role="region" aria-label="Stale Issue Escalation flow diagram">
+          <p class="flow-diagram-label">Rule Flow · Schedule &rarr; Calendar &amp; Scope Filter &rarr; Tier Branch &rarr; Escalate &rarr; Dedupe Stamp</p>
+          <p class="sr-only">
+            Flow summary: Scheduled rule runs hourly during business hours Monday to Friday 09:00 to 18:00 CET excluding public holidays. Narrow JQL excludes paused, blocked, and waiting statuses. Branches evaluate issue priority thresholds and whether an assignee exists. Actions send tier-1 reminder to assignee or route unassigned issues to team lead, and tier-2 escalation to manager. Last Escalation Tier and Timestamp prevent duplicate reminders in the same stale window.
+          </p>
+          <ol class="flow-track">
+            <li class="flow-node">
+              <span class="flow-node-stage">1. Trigger</span>
+              <span class="flow-node-title">Hourly Business Schedule</span>
+              <span class="flow-node-detail">Mon–Fri, 09:00–18:00 CET; skips configured holiday dates.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">2. Conditions</span>
+              <span class="flow-node-title">Priority &amp; Exclusion Filter</span>
+              <span class="flow-node-detail">Excludes <code>Waiting for Customer</code>, <code>Blocked - External</code>, <code>On Hold</code>.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">3. Branch</span>
+              <span class="flow-node-title">Tier 1 / Tier 2 / Unassigned</span>
+              <span class="flow-node-detail">P1 Incident &gt; 4h, P2 Bug &gt; 2 business days, Story &gt; 5 business days.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">4. Actions</span>
+              <span class="flow-node-title">Targeted Nudge &amp; Stamp</span>
+              <span class="flow-node-detail">Notify assignee (or component lead if unassigned) + stamp tier.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">5. Audit / Recovery</span>
+              <span class="flow-node-title">Reset &amp; Fallback Owner</span>
+              <span class="flow-node-detail">Companion reset on real activity; fallback queue if user inactive.</span>
+            </li>
+          </ol>
+          <div class="flow-branches">
+            <div class="flow-branch-box">
+              <strong>OWNERSHIP GAP PATH (UNASSIGNED OR INACTIVE USER)</strong>
+              If <code>assignee</code> is empty or deactivated in Jira, routes directly to Component Lead or Project Triage Lead instead of failing silently.
+            </div>
+            <div class="flow-branch-box">
+              <strong>DEDUPLICATION GUARD</strong>
+              Checks <code>Last Escalation Tier</code> and <code>Last Escalation At</code> before sending; a stale issue is nudged once at Tier 1 and once at Tier 2 until meaningful progress resets the state.
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <h4>Business Problem &amp; Users Affected</h4>
+            <p>High-priority incidents and bugs sit untouched when an assignee switches context, goes on leave, or leaves a ticket unassigned. Team leads discover stalled items only during weekly stand-ups or customer escalations.</p>
+          </div>
+          <div class="spec-item">
+            <h4>Jira Context &amp; Assumptions</h4>
+            <p>Applies to fictional <code>SUP</code> (JSM) and <code>ENG</code> (Jira Software) projects. Uses working-hours logic (Mon–Fri 09:00–18:00 CET) and a small lookup table of public holidays so weekend hours never trigger false Monday-morning escalations.</p>
+          </div>
+          <div class="spec-item">
+            <h4>Trigger, Conditions &amp; Branching</h4>
+            <ul class="spec-list">
+              <li><strong>Trigger:</strong> Scheduled JQL limited to active statuses (<code>In Progress</code>, <code>In Review</code>, <code>Open</code>) and updated older than the shortest threshold.</li>
+              <li><strong>Exclusions:</strong> Skips <code>Waiting for Customer</code>, <code>Blocked - External</code>, <code>On Hold</code>, and issues with label <code>escalation-paused</code>.</li>
+              <li><strong>Branching:</strong> Thresholds vary by Priority + Issue Type (e.g., P1 Incident 4 business hours; P2 Bug 2 business days; Task/Story 5 business days).</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Actions, Permissions &amp; Rule Actor</h4>
+            <ul class="spec-list">
+              <li><strong>Rule Actor:</strong> <code>svc-sla-escalation</code> with Browse, Edit (escalation tracking fields only), and Add Comment permissions in <code>SUP</code> and <code>ENG</code>.</li>
+              <li><strong>Tier 1 Action:</strong> Single comment + direct notification to Assignee (or Component Lead if unassigned).</li>
+              <li><strong>Tier 2 Action:</strong> Escalation to Team Lead / Engineering Manager if still inactive after a second business-hours window.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Loop Prevention &amp; Repeated-Alert Suppression</h4>
+            <ul class="spec-list">
+              <li>Stores <code>Last Escalation Tier</code> (0/1/2) in an issue entity property so the rule's own comment does not mask or re-trigger staleness.</li>
+              <li>A lightweight companion trigger resets <code>Last Escalation Tier = 0</code> only when a human user changes status or adds a non-bot comment.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Error Handling, Tests &amp; Expected Outcome</h4>
+            <ul class="spec-list">
+              <li><strong>Error handling:</strong> Inactive assignee or missing Component Lead falls back to the Project Lead and logs a warning for admin cleanup.</li>
+              <li><strong>Tests:</strong> Friday 17:30 P1 ticket over weekend, paused status exclusion, unassigned ticket, inactive assignee, human comment resetting Tier 1.</li>
+              <li><strong>Measurement:</strong> Time from issue becoming stale to first human owner action, plus volume of Tier 2 escalations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CASE STUDY 3: CROSS-PROJECT DEPENDENCY SYNC -->
+    <section id="case-dependency-sync" class="section" aria-labelledby="cs3-heading">
+      <div class="surface-card explainer-card">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+          <span class="project-tag tag-automation">CASE STUDY 03</span>
+          <span class="project-tag tag-atlassian">MULTI-PROJECT GOVERNANCE</span>
+        </div>
+        <h2 id="cs3-heading" class="section-title">Cross-Project Dependency Sync</h2>
+        <p class="section-subtitle">
+          Keeps target dates and dependency readiness aligned across linked projects using strict source-of-truth ownership, loop protection, and visible drift detection.
+        </p>
+
+        <div class="flow-diagram" role="region" aria-label="Cross-Project Dependency Sync flow diagram">
+          <p class="flow-diagram-label">Rule Flow · Source Change &rarr; Ownership &amp; Loop Guard &rarr; Allowlisted Link Branch &rarr; Safe Field Write &rarr; Drift Audit</p>
+          <p class="sr-only">
+            Flow summary: Trigger on Target Date or Dependency Status update in source project. Guard confirms issue is the authoritative source of truth and actor is not the sync service account. Branch iterates only allowlisted link types and target projects. Actions write only safe fields when values actually differ, stamping sync correlation timestamp. Permission or write failures mark the issue Sync Drift Detected and alert the integration owner.
+          </p>
+          <ol class="flow-track">
+            <li class="flow-node">
+              <span class="flow-node-stage">1. Trigger</span>
+              <span class="flow-node-title">Safe Field Updated</span>
+              <span class="flow-node-detail">Only fires on <code>Target Date</code>, <code>Dependency State</code>, or <code>Risk Flag</code>.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">2. Conditions</span>
+              <span class="flow-node-title">Source-of-Truth &amp; Loop Guard</span>
+              <span class="flow-node-detail">Confirms upstream owner role &amp; actor &ne; <code>svc-dep-sync</code>.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">3. Branch</span>
+              <span class="flow-node-title">Allowlisted Linked Issues</span>
+              <span class="flow-node-detail">Traverses <code>blocks</code> links into allowlisted projects only.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">4. Actions</span>
+              <span class="flow-node-title">Diff-Checked Field Sync</span>
+              <span class="flow-node-detail">Updates downstream read-only mirror fields only if values differ.</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true"></li>
+            <li class="flow-node">
+              <span class="flow-node-stage">5. Audit / Recovery</span>
+              <span class="flow-node-title">Drift Flag &amp; Nightly Check</span>
+              <span class="flow-node-detail">Marks <code>Sync State = Drift</code> on failure; nightly sweep flags mismatches.</span>
+            </li>
+          </ol>
+          <div class="flow-branches">
+            <div class="flow-branch-box">
+              <strong>SOURCE-OF-TRUTH DIRECTION (ONE-WAY)</strong>
+              Upstream delivery issue (e.g., <code>PLAT-112</code>) owns <code>Target Date</code> and <code>Dependency State</code>. Downstream consumer (<code>APP-409</code>) receives read-only mirror fields—eliminating bidirectional ping-pong loops.
+            </div>
+            <div class="flow-branch-box">
+              <strong>PERMISSION FAILURE &amp; MANUAL RECOVERY</strong>
+              If a target project restricts edit access or changes field screens, the rule flags <code>Sync State = Error / Drift</code> on the source issue and notifies the integration owner with the exact target key for manual reconciliation.
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <h4>Business Problem &amp; Users Affected</h4>
+            <p>Platform and product teams track linked dependencies across separate Jira projects. When an upstream delivery date slips, downstream product managers miss the change until sprint planning, or teams set up naive two-way rules that cause infinite update loops and audit log noise.</p>
+          </div>
+          <div class="spec-item">
+            <h4>Safe Fields vs. Excluded Fields</h4>
+            <ul class="spec-list">
+              <li><strong>Safe to sync:</strong> <code>Upstream Target Date</code>, <code>Upstream Dependency Status</code>, and <code>Dependency Risk Flag</code> into dedicated downstream mirror fields.</li>
+              <li><strong>Explicitly excluded:</strong> Workflow status transitions, assignees, story points, and internal comments (avoids workflow violations and leaking restricted discussion).</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Direction, Links &amp; Project Boundaries</h4>
+            <ul class="spec-list">
+              <li><strong>Direction:</strong> Strictly one-way from authoritative upstream issue (<code>blocks</code>) to downstream dependent issue (<code>is blocked by</code>).</li>
+              <li><strong>Boundary:</strong> Allowlisted project keys only (e.g., <code>PLAT</code>, <code>APP</code>, <code>SEC</code>) and capped link fan-out (max 25 linked issues per event) to protect Jira Automation execution limits.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Loop Prevention &amp; Duplicate-Event Handling</h4>
+            <ul class="spec-list">
+              <li>Rule actor <code>svc-dep-sync</code> is excluded from re-triggering the rule ("Allow rule trigger" stays disabled).</li>
+              <li>Value-equality check compares source value against target mirror field before issuing an edit—duplicate webhook deliveries become zero-op no-writes.</li>
+              <li>Stamps <code>Last Synced At</code> + <code>Source Issue Key</code> on downstream mirror for traceability.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Permissions, Retries &amp; Drift Visibility</h4>
+            <ul class="spec-list">
+              <li><strong>Permissions:</strong> <code>svc-dep-sync</code> holds Browse + Edit Issues solely on allowlisted projects; never granted global Jira Admin.</li>
+              <li><strong>Drift visibility:</strong> Dedicated <code>Sync Status</code> field (<code>In Sync</code> / <code>Drift Detected</code> / <code>Sync Error</code>) visible on boards and dashboards, backed by a nightly reconciliation JQL sweep.</li>
+              <li><strong>Recovery:</strong> Failed syncs notify the named rule owner with source/target keys and support a manual "Re-sync Dependency" trigger action.</li>
+            </ul>
+          </div>
+          <div class="spec-item">
+            <h4>Test Scenarios &amp; Measurement</h4>
+            <ul class="spec-list">
+              <li><strong>Tests:</strong> Upstream date change propagates once; identical value update produces 0 writes; link to non-allowlisted project is ignored; removed edit permission marks <code>Sync Error</code>; deleted link clears stale warning.</li>
+              <li><strong>Measurement:</strong> Count of duplicate/failed sync attempts and drift incidents caught by nightly reconciliation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RULE QUALITY CHECKLIST -->
+    <section id="quality-checklist" class="section" aria-labelledby="checklist-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow">04 // Production Readiness Standard</p>
+          <h2 id="checklist-heading" class="section-title">Rule Quality Checklist</h2>
+          <p class="section-subtitle">
+            Ten engineering checks I apply before promoting any Jira Automation rule from sandbox to production.
+          </p>
+        </div>
+      </div>
+
+      <div class="checklist-grid">
+        <div class="checklist-item">
+          <span class="checklist-num">01</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Narrow project and issue scope</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Avoid global rules unless genuinely cross-site. Constrain by project, issue type, and status to protect monthly execution quotas.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">02</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Named owner and service actor</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Run rules under a dedicated service account—never a personal admin—and document a human owner in the rule description.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">03</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Least required permissions</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Grant Browse, Edit, or Comment only on the exact projects the rule touches; avoid blanket Jira Admin permissions.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">04</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Clear source of truth</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Every synchronized field has one authoritative owner and explicit direction so two rules never fight over the same field.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">05</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Duplicate-event and loop protection</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Exclude the service actor, check value equality before writing, and leave "Allow rule trigger" disabled unless explicitly architected.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">06</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Safe handling of missing or changed data</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Handle empty fields, deactivated assignees, renamed statuses, and restricted linked issues without silently passing checks.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">07</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Useful audit log messages</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Write concise log lines capturing issue key, branch taken, and reason—enough to diagnose issues without leaking sensitive data.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">08</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Failure notification and recovery owner</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Route rule execution errors to an active owner or ops channel with a documented manual reconciliation step.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">09</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Test coverage for edge cases</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Validate happy path, missing metadata, permission denials, weekend/holiday boundaries, and overrides in sandbox before go-live.</p>
+          </div>
+        </div>
+        <div class="checklist-item">
+          <span class="checklist-num">10</span>
+          <div>
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">Review cadence and deprecation plan</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--ink-secondary);">Schedule quarterly rule audits to retire unused rules, prune noisy alerts, and verify compatibility after workflow changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MEASUREMENT APPROACH -->
+    <section id="measurement-plan" class="section" aria-labelledby="metrics-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow">05 // Evidence &amp; Measurement Plan</p>
+          <h2 id="metrics-heading" class="section-title">How I Would Measure Impact After Deployment</h2>
+          <p class="section-subtitle">
+            Because these case studies are conceptual designs, no live customer metrics or invented time savings are claimed here. Below is the baseline-and-tracking plan I would establish in a real Jira deployment.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Case Study</th>
+              <th scope="col">How It Is Measured</th>
+              <th scope="col">Evidence Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Percentage of releases passing checks on first review</strong></td>
+              <td>Release Readiness Gate</td>
+              <td>Count <code>REL</code> issues reaching <code>Ready for review</code> on their first assessment vs. total releases entering review.</td>
+              <td><span class="evidence-tag">Illustrative target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Exceptions and overrides by reason</strong></td>
+              <td>Release Readiness Gate</td>
+              <td>Group issues carrying label <code>readiness-override</code> by approver and categorized override reason during monthly CAB reviews.</td>
+              <td><span class="evidence-tag">Demonstrated in this local simulator</span></td>
+            </tr>
+            <tr>
+              <td><strong>Time from issue becoming stale to owner action</strong></td>
+              <td>Stale Issue Escalation</td>
+              <td>Measure business hours between Tier 1 escalation timestamp and next human status change or comment.</td>
+              <td><span class="evidence-tag">Illustrative target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Number of duplicate or failed sync attempts</strong></td>
+              <td>Cross-Project Dependency Sync</td>
+              <td>Audit log count of no-op writes suppressed, <code>Sync Error</code> flags raised, and drift items surfaced by nightly reconciliation.</td>
+              <td><span class="evidence-tag">Illustrative target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Manual follow-ups avoided</strong></td>
+              <td>All Three Rules</td>
+              <td>Compare pre-deployment baseline of manual release/triage reminder comments per sprint against post-deployment manual interventions.</td>
+              <td><span class="evidence-tag">Illustrative target</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. RELATED FORGE PROJECTS & CONTACT -->
+    <section id="related-links" class="section" aria-labelledby="links-heading">
+      <div class="surface-card" style="padding:1.85rem;">
+        <p class="section-eyebrow">06 // Related Builds &amp; Next Steps</p>
+        <h2 id="links-heading" class="section-title" style="font-size:1.35rem;">Related Forge Apps &amp; Consulting</h2>
+        <p class="section-subtitle" style="margin-bottom:1.25rem;">
+          When native Jira Automation hits a synchronous or security boundary, I complement it with purpose-built Atlassian Forge apps.
+        </p>
+
+        <div class="cards-grid-2" style="margin-bottom:1.35rem;">
+          <a href="app.html?slug=scriptrunner-lite" class="recessed-box" style="padding:1rem 1.15rem;display:block;">
+            <span class="project-tag tag-atlassian">FORGE · SYNCHRONOUS CONTROL</span>
+            <h3 style="margin:0.55rem 0 0.25rem;font-size:0.95rem;">ScriptRunner-Lite Showcase &rarr;</h3>
+            <p style="margin:0;font-size:0.8rem;color:var(--ink-secondary);">Workflow validators and deterministic rule execution where asynchronous Automation cannot hard-block transitions.</p>
+          </a>
+
+          <a href="app.html?slug=jira-guard" class="recessed-box" style="padding:1rem 1.15rem;display:block;">
+            <span class="project-tag tag-atlassian">FORGE · GOVERNANCE</span>
+            <h3 style="margin:0.55rem 0 0.25rem;font-size:0.95rem;">JiraGuard &rarr;</h3>
+            <p style="margin:0;font-size:0.8rem;color:var(--ink-secondary);">Governance and configuration guardrails for enterprise Jira Cloud instances.</p>
+          </a>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <a href="built.html" class="btn btn-secondary">&larr; Back to What I've Built</a>
+            <a href="app.html?slug=jira-checklist" class="btn btn-ghost">Zero-Egress Issue Checklist &rarr;</a>
+          </div>
+          <button type="button" data-open-contact class="btn btn-primary">Discuss Jira Automation &amp; Governance</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Federico Tassinari &middot; Vienna, Austria &middot; taxus91@gmail.com &middot; +43 6609498486
+    </div>
+  </footer>
+
+  <!-- COMMAND SEARCH PALETTE MODAL -->
+  <div id="search-modal" class="modal-backdrop align-top" role="dialog" aria-modal="true" aria-label="Command Search Palette">
+    <div class="modal-panel search-panel">
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.85rem 1rem;border-bottom:1px solid var(--border-hairline);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-muted);flex-shrink:0;" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="search-input" type="text" data-i18n-placeholder="search.placeholder" placeholder="Jump to role, app, project, or section..." style="width:100%;border:0;background:transparent;font-size:0.9rem;outline:none;" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div id="search-results" style="max-height:18rem;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CONTACT DRAWER -->
+  <div id="contact-drawer" class="drawer-root" aria-hidden="true">
+    <div id="contact-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;padding-bottom:1rem;border-bottom:1px solid var(--border-hairline);">
+          <div>
+            <p class="section-eyebrow" style="margin-bottom:0.2rem;" data-i18n="drawer.eyebrow">Contact &amp; Inquiry</p>
+            <h2 style="margin:0;font-size:1.15rem;">Federico Tassinari</h2>
+            <p style="margin:0.2rem 0 0;font-size:0.78rem;color:var(--ink-muted);" data-i18n="drawer.subtitle">Vienna, Austria &middot; Senior roles &amp; freelance</p>
+          </div>
+          <button type="button" id="close-contact-btn" class="btn-ghost" style="padding:0.35rem 0.7rem;border-radius:8px;font-size:0.76rem;" data-i18n="drawer.close">Close</button>
+        </div>
+
+        <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+          <button type="button" data-copy="taxus91@gmail.com" class="recessed-box" style="padding:0.75rem;text-align:left;">
+            <span class="mono" style="display:block;font-size:0.64rem;color:var(--ink-muted);" data-i18n="drawer.emailHint">EMAIL (click to copy)</span>
+            <span style="display:block;margin-top:0.2rem;font-size:0.76rem;font-weight:600;word-break:break-all;">taxus91@gmail.com</span>
+          </button>
+          <button type="button" data-copy="+43 6609498486" class="recessed-box" style="padding:0.75rem;text-align:left;">
+            <span class="mono" style="display:block;font-size:0.64rem;color:var(--ink-muted);" data-i18n="drawer.phoneHint">PHONE (click to copy)</span>
+            <span style="display:block;margin-top:0.2rem;font-size:0.76rem;font-weight:600;">+43 6609498486</span>
+          </button>
+        </div>
+
+        <form id="contact-form" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.8rem;">
+          <div>
+            <label class="meta-label" for="contact-topic" data-i18n="drawer.topicLabel">Topic</label>
+            <select id="contact-topic" class="control-input" style="margin-top:0.3rem;">
+              <option value="Atlassian Program / Application Manager Role" data-i18n="drawer.topic1">Atlassian Program / Application Manager Role</option>
+              <option value="Jira Cloud Migration & Architecture" data-i18n="drawer.topic2">Jira Cloud Migration &amp; Architecture</option>
+              <option value="ScriptRunner, Backbone Sync & REST APIs" data-i18n="drawer.topic3">ScriptRunner, Backbone Sync &amp; REST APIs</option>
+              <option value="Automation / Scraping Pipeline" data-i18n="drawer.topic4">Automation / Scraping Pipeline</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label" for="contact-name" data-i18n="drawer.nameLabel">Name / Organization</label>
+            <input id="contact-name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+          </div>
+          <div>
+            <label class="meta-label" for="contact-msg" data-i18n="drawer.msgLabel">Message</label>
+            <textarea id="contact-msg" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Compose Email &amp; Summary</button>
+        </form>
+
+        <div id="contact-confirmation" class="recessed-box" style="display:none;margin-top:1rem;padding:0.85rem;font-size:0.78rem;border-color:var(--status-live);"></div>
+      </div>
+
+      <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
+        Opens your mail client via mailto: or copies a formatted summary.
+      </p>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="projects-data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="shared-ui.js"></script>
+  <script src="jira-automation.js"></script>
+</body>
+
+</html>
