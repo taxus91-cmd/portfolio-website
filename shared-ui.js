@@ -355,6 +355,114 @@
     };
   }
 
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mdezlaqw";
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function bindContactForm(form) {
+    if (!form || form.dataset.formspreeBound === "1") return;
+    form.dataset.formspreeBound = "1";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusId = form.getAttribute("data-status-id") || "contact-confirmation";
+      const box = document.getElementById(statusId);
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      const topicEl = form.querySelector('[name="topic"]');
+      const nameEl = form.querySelector('[name="name"]');
+      const emailEl = form.querySelector('[name="email"]');
+      const msgEl = form.querySelector('[name="message"]');
+      const gotchaEl = form.querySelector('[name="_gotcha"]');
+
+      if (gotchaEl && gotchaEl.value) {
+        return;
+      }
+
+      const topic = topicEl
+        ? topicEl.options && topicEl.options[topicEl.selectedIndex]
+          ? topicEl.options[topicEl.selectedIndex].textContent
+          : topicEl.value
+        : "General Inquiry";
+      const name = nameEl ? nameEl.value.trim() : "";
+      const email = emailEl ? emailEl.value.trim() : "";
+      const msg = msgEl ? msgEl.value.trim() : "";
+
+      const payload = new FormData();
+      payload.append("topic", topic);
+      payload.append("name", name);
+      payload.append("email", email);
+      payload.append("message", msg);
+      payload.append("_subject", `[federicotassinari.dev] ${topic} — ${name}`);
+      payload.append("_source", window.location.pathname || "/");
+
+      const originalBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t("drawer.sending", "Sending...");
+      }
+      if (box) {
+        box.style.display = "none";
+        box.classList.remove("is-success", "is-error");
+      }
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: payload
+        });
+
+        if (res.ok) {
+          form.reset();
+          if (box) {
+            box.classList.add("is-success");
+            box.style.display = "block";
+            box.innerHTML = `<strong>${escapeHtml(t("drawer.sentTitle", "Message sent!"))}</strong><div style="margin-top:0.25rem;color:var(--ink-secondary);">${escapeHtml(
+              t("drawer.sentBody", "Thanks — your message was delivered directly to Federico. Expect a reply at")
+            )} <strong>${escapeHtml(email)}</strong>.</div>`;
+          }
+          showToast(t("toast.messageSent", "Message sent successfully"));
+        } else {
+          let errMsg = t("drawer.errorBody", "Something went wrong while sending. Please try again or email directly:");
+          try {
+            const data = await res.json();
+            if (data && Array.isArray(data.errors) && data.errors.length) {
+              errMsg = data.errors.map((er) => er.message).join(" ");
+            }
+          } catch (_) {}
+          throw new Error(errMsg);
+        }
+      } catch (err) {
+        const fallbackMailto = `mailto:taxus91@gmail.com?subject=${encodeURIComponent(
+          "[" + topic + "] Inquiry from " + name
+        )}&body=${encodeURIComponent(msg + (email ? "\n\nReply-to: " + email : ""))}`;
+        if (box) {
+          box.classList.add("is-error");
+          box.style.display = "block";
+          box.innerHTML = `<strong>${escapeHtml(t("drawer.errorTitle", "Could not send message"))}</strong><div style="margin-top:0.25rem;color:var(--ink-secondary);">${escapeHtml(
+            err && err.message ? err.message : t("drawer.errorBody", "Please try again or email directly:")
+          )}</div><a href="${fallbackMailto}" class="btn btn-secondary" style="margin-top:0.6rem;padding:0.38rem 0.85rem;font-size:0.74rem;">${escapeHtml(
+            t("drawer.fallbackBtn", "Email taxus91@gmail.com directly")
+          )}</a>`;
+        }
+        showToast(t("toast.messageError", "Could not send — please try again"));
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t("drawer.submit", originalBtnText || "Send Message");
+        }
+      }
+    });
+  }
+
   function initSharedUI() {
     updateThemeIcon();
 
@@ -373,26 +481,7 @@
       });
     }
 
-    const contactForm = document.getElementById("contact-form");
-    if (contactForm) {
-      contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sel = document.getElementById("contact-topic");
-        const topic = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : sel.value;
-        const name = document.getElementById("contact-name").value.trim();
-        const msg = document.getElementById("contact-msg").value.trim();
-        const mailtoUrl = `mailto:taxus91@gmail.com?subject=${encodeURIComponent(
-          "[" + topic + "] Inquiry from " + name
-        )}&body=${encodeURIComponent(msg)}`;
-
-        const box = document.getElementById("contact-confirmation");
-        if (box) {
-          box.style.display = "block";
-          box.innerHTML = `<strong>${t("drawer.confirmReady", "Ready to send to taxus91@gmail.com")}</strong><br/>${t("drawer.confirmTopic", "Topic")}: ${topic}<br/>${t("drawer.confirmFrom", "From")}: ${name}<br/><a href="${mailtoUrl}" class="btn btn-primary" style="margin-top:0.65rem;padding:0.4rem 0.9rem;font-size:0.75rem;">${t("drawer.confirmBtn", "Open in Mail App")}</a>`;
-        }
-        showToast(t("toast.inquiryReady", "Inquiry summary ready"));
-      });
-    }
+    document.querySelectorAll("form[data-contact-form], #contact-form").forEach(bindContactForm);
   }
 
   document.addEventListener("click", (e) => {
