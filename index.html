@@ -161,45 +161,77 @@
           </div>
         </div>
 
-        <aside class="surface-card telemetry-card" aria-label="Profile Telemetry">
+        <aside class="surface-card telemetry-card" id="telemetry-card" aria-label="Telemetry">
           <div class="telemetry-head">
-            <div>
-              <strong style="font-size:0.95rem;" data-i18n="telemetry.heading">Profile Telemetry</strong>
-              <div class="mono" style="font-size:0.7rem;color:var(--ink-muted);" data-i18n="telemetry.sub">CV-verified delivery &amp; platform metrics</div>
-            </div>
-            <span class="project-tag tag-live" data-i18n="telemetry.badge">VERIFIED</span>
+            <strong class="telemetry-title" data-i18n="telemetry.heading">Telemetry</strong>
+            <span class="telemetry-live-status">
+              <span class="status-dot"></span>
+              <span data-i18n="telemetry.status">Open to Work &middot; Remote &amp; Vienna</span>
+            </span>
           </div>
 
-          <div class="telemetry-grid">
-            <div class="recessed-box kpi-tile">
-              <div class="kpi-num" data-i18n="telemetry.yearsVal">10+ yrs</div>
-              <div class="kpi-label" data-i18n="telemetry.yearsLbl">Tech &amp; service delivery</div>
+          <div class="telemetry-kpi-matrix" role="list">
+            <div class="telemetry-cell" data-kpi="jira" tabindex="0" role="listitem">
+              <div class="telemetry-cell-label" data-i18n="telemetry.jiraLabel">Jira Platform</div>
+              <div class="telemetry-cell-val">
+                <span class="kpi-counter" data-target="8">8</span>
+                <span class="telemetry-unit accent-amber" data-i18n="telemetry.yrsUnit">yrs</span>
+              </div>
+              <div class="telemetry-cell-sub" data-i18n="telemetry.jiraSub">Jira Data Center &amp; Cloud</div>
             </div>
-            <div class="recessed-box kpi-tile">
-              <div class="kpi-num accent">&gt;97%</div>
-              <div class="kpi-label" data-i18n="telemetry.csatLbl">CSAT at Pivot88</div>
+
+            <div class="telemetry-cell" data-kpi="delivery" tabindex="0" role="listitem">
+              <div class="telemetry-cell-label" data-i18n="telemetry.deliveryLabel">Tech &amp; Service Delivery</div>
+              <div class="telemetry-cell-val">
+                <span class="kpi-counter" data-target="10" data-plus="true">10+</span>
+                <span class="telemetry-unit accent-blue" data-i18n="telemetry.yrsUnit">yrs</span>
+              </div>
+              <div class="telemetry-cell-sub" data-i18n="telemetry.deliverySub">Enterprise Ops &amp; Agile Delivery</div>
             </div>
-            <div class="recessed-box kpi-tile">
-              <div class="kpi-num">&gt;80%</div>
-              <div class="kpi-label" data-i18n="telemetry.billLbl">Division billability</div>
-            </div>
-            <div class="recessed-box kpi-tile">
-              <div class="kpi-num">&gt;95%</div>
-              <div class="kpi-label" data-i18n="telemetry.retLbl">Client retention</div>
-            </div>
-            <div class="recessed-box kpi-tile">
-              <div class="kpi-num">50% YoY</div>
-              <div class="kpi-label" data-i18n="telemetry.upsellLbl">Consulting upsell</div>
-            </div>
-            <div class="recessed-box kpi-tile">
-              <div class="kpi-num">$1M / 16</div>
-              <div class="kpi-label" data-i18n="telemetry.budgetLbl">Budget &amp; staff (Pivot88)</div>
+
+            <div class="telemetry-cell telemetry-cell-wide" data-kpi="automation" tabindex="0" role="listitem">
+              <div class="telemetry-cell-label" data-i18n="telemetry.autoLabel">Atlassian Automation &amp; Development</div>
+              <div class="telemetry-cell-val">
+                <span class="kpi-counter" data-target="2">2</span>
+                <span class="telemetry-unit accent-green" data-i18n="telemetry.yrsUnit">yrs</span>
+              </div>
+              <div class="telemetry-cell-sub" data-i18n="telemetry.autoSub">Forge Apps, ScriptRunner, Backbone Sync &amp; REST APIs</div>
             </div>
           </div>
 
-          <div class="recessed-box telemetry-footer-bar">
-            <span style="color:var(--ink-muted);" data-i18n="telemetry.tcsOrg">TCS Budapest delivery org</span>
-            <strong class="mono" data-i18n="telemetry.tcsTeam">50-person team</strong>
+          <div class="telemetry-breakdown">
+            <div class="telemetry-breakdown-title" data-i18n="telemetry.breakdownHeading">KPI Breakdown</div>
+            <div class="telemetry-legend">
+              <span class="legend-item" data-kpi="jira"><span class="legend-dot dot-amber"></span><span data-i18n="telemetry.legendJira">Jira Platform</span></span>
+              <span class="legend-item" data-kpi="delivery"><span class="legend-dot dot-blue"></span><span data-i18n="telemetry.legendDelivery">Tech &amp; Delivery</span></span>
+              <span class="legend-item" data-kpi="automation"><span class="legend-dot dot-green"></span><span data-i18n="telemetry.legendAuto">Automation &amp; Dev</span></span>
+            </div>
+
+            <div class="breakdown-rows">
+              <div class="breakdown-row" data-kpi="jira" tabindex="0">
+                <span class="breakdown-name" data-i18n="telemetry.legendJira">Jira Platform</span>
+                <div class="seg-bar seg-amber" aria-hidden="true">
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg"></span><span class="seg"></span>
+                </div>
+                <span class="breakdown-val mono" data-i18n="telemetry.jiraVal">8 yrs</span>
+              </div>
+
+              <div class="breakdown-row" data-kpi="delivery" tabindex="0">
+                <span class="breakdown-name" data-i18n="telemetry.legendDelivery">Tech &amp; Delivery</span>
+                <div class="seg-bar seg-blue" aria-hidden="true">
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+                </div>
+                <span class="breakdown-val mono" data-i18n="telemetry.deliveryVal">10+ yrs</span>
+              </div>
+
+              <div class="breakdown-row" data-kpi="automation" tabindex="0">
+                <span class="breakdown-name" data-i18n="telemetry.legendAuto">Automation &amp; Dev</span>
+                <div class="seg-bar seg-green" aria-hidden="true">
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+                </div>
+                <span class="breakdown-val mono" data-i18n="telemetry.autoVal">2 yrs</span>
+              </div>
+            </div>
           </div>
         </aside>
       </div>
@@ -364,8 +396,8 @@
       <div class="section-header-row">
         <div>
           <p class="section-eyebrow" data-i18n="trajectory.eyebrow">03 // Trajectory</p>
-          <h2 class="section-title" id="trajectory-heading" data-i18n="trajectory.heading">Roles by Year</h2>
-          <p class="section-subtitle" data-i18n="trajectory.subtitle">Interactive timeline across Vienna and Budapest (2016–Current). Click any role to expand CV details.</p>
+          <h2 class="section-title" id="trajectory-heading" data-i18n="trajectory.heading">Career</h2>
+          <p class="section-subtitle" data-i18n="trajectory.subtitle">Interactive timeline. Click any role to expand.</p>
         </div>
 
         <div class="segmented" role="group" aria-label="Timeline range filter">

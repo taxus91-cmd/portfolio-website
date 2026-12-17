@@ -470,7 +470,7 @@ const CAT_KEY_MAP = {
 
 const state = {
   range: "all",
-  expandedRoleId: "sg",
+  expandedRoleId: "",
   ecoCat: "All",
   selectedNodeId: "jira-dc",
   nodes: DEFAULT_NODES.map((n) => ({ ...n })),
@@ -859,31 +859,49 @@ function renderFullCvModal() {
    ========================================================================= */
 function animateTelemetryCounters() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const yrSuffix = window.SharedUI ? window.SharedUI.t("telemetry.yearsSuffix", "+ yrs") : "+ yrs";
-  const targets = [
-    { selector: ".kpi-tile:nth-child(1) .kpi-num", end: 10, prefix: "", suffix: yrSuffix },
-    { selector: ".kpi-tile:nth-child(2) .kpi-num", end: 97, prefix: ">", suffix: "%" },
-    { selector: ".kpi-tile:nth-child(3) .kpi-num", end: 80, prefix: ">", suffix: "%" },
-    { selector: ".kpi-tile:nth-child(4) .kpi-num", end: 95, prefix: ">", suffix: "%" },
-    { selector: ".kpi-tile:nth-child(5) .kpi-num", end: 50, prefix: "", suffix: "% YoY" }
-  ];
-
-  targets.forEach(({ selector, end, prefix, suffix }) => {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    const duration = 850;
+  const counters = document.querySelectorAll("#telemetry-card .kpi-counter");
+  counters.forEach((el) => {
+    const end = Number(el.dataset.target || 0);
+    const suffix = el.dataset.plus === "true" ? "+" : "";
+    const duration = 750;
     const start = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
       const val = Math.round(eased * end);
-      el.textContent = `${prefix}${val}${suffix}`;
+      el.textContent = `${val}${suffix}`;
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   });
 }
 window.animateTelemetryCounters = animateTelemetryCounters;
+
+function setupTelemetryInteractions() {
+  const card = document.getElementById("telemetry-card");
+  if (!card) return;
+  const kpiTargets = card.querySelectorAll("[data-kpi]");
+
+  const setActiveKpi = (kpi) => {
+    if (!kpi) {
+      card.classList.remove("has-active-kpi");
+      kpiTargets.forEach((el) => el.classList.remove("is-highlighted"));
+      return;
+    }
+    card.classList.add("has-active-kpi");
+    kpiTargets.forEach((el) => {
+      el.classList.toggle("is-highlighted", el.dataset.kpi === kpi);
+    });
+  };
+
+  kpiTargets.forEach((el) => {
+    el.addEventListener("mouseenter", () => setActiveKpi(el.dataset.kpi));
+    el.addEventListener("focus", () => setActiveKpi(el.dataset.kpi));
+    el.addEventListener("blur", () => setActiveKpi(null));
+  });
+
+  card.addEventListener("mouseleave", () => setActiveKpi(null));
+}
 
 document.addEventListener("click", (e) => {
   const rangeBtn = e.target.closest("[data-range]");
@@ -1029,3 +1047,4 @@ window.addEventListener("ft:langchange", refreshHomeDynamicSections);
 /* Initial boot */
 window.SharedUI.initSharedUI();
 setupHeaderScrollSpy();
+setupTelemetryInteractions();
