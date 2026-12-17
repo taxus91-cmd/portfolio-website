@@ -17,8 +17,8 @@ window.I18N_DICT = {
 
     "hero.status": "Open to Senior Atlassian Roles & Freelance Consulting",
     "hero.title": "Atlassian Program & Application Manager building reliable platforms and integrations.",
-    "hero.subtitle": "Jira Data Center & Confluence Cloud architecture, Cloud migrations, ScriptRunner, Backbone Sync, REST APIs, and local automation workflows.",
-    "hero.summary": "Currently managing enterprise Atlassian platforms at Scientific Games in Vienna and co-leading the Jira Cloud migration. Previously scaled a $1M consulting division at Pivot88 (>97% CSAT) and led a 50-person multicultural delivery org at TCS Budapest.",
+    "hero.subtitle": "Jira Cloud, Jira Data Center & Confluence Cloud architecture, Cloud migrations, ScriptRunner, Backbone Sync, REST APIs, and local automation workflows.",
+    "hero.summary": "Currently managing enterprise Jira Cloud and Confluence Cloud platforms at Scientific Games in Vienna after co-leading the Jira Data Center → Cloud migration. Previously scaled a $1M consulting division at Pivot88 (>97% CSAT) and led a 50-person multicultural delivery org at TCS Budapest.",
     "hero.ctaCv": "Open Full CV",
     "hero.ctaBuilt": "See What I've Built",
     "hero.ctaContact": "Get in Touch",
@@ -261,8 +261,8 @@ window.I18N_DICT = {
 
     "hero.status": "Offen für Senior-Atlassian-Rollen & Freelance-Beratung",
     "hero.title": "Atlassian Program & Application Manager für verlässliche Plattformen und Integrationen.",
-    "hero.subtitle": "Jira Data Center & Confluence Cloud Architektur, Cloud-Migrationen, ScriptRunner, Backbone Sync, REST-APIs und lokale Automatisierungs-Workflows.",
-    "hero.summary": "Derzeit verantwortlich für Enterprise-Atlassian-Plattformen bei Scientific Games in Wien und Co-Lead der Jira-Cloud-Migration. Zuvor Leitung einer $1M-Consulting-Division bei Pivot88 (>97% CSAT) und eines 50-köpfigen Delivery-Teams bei TCS Budapest.",
+    "hero.subtitle": "Jira Cloud, Jira Data Center & Confluence Cloud Architektur, Cloud-Migrationen, ScriptRunner, Backbone Sync, REST-APIs und lokale Automatisierungs-Workflows.",
+    "hero.summary": "Derzeit verantwortlich für Enterprise-Jira-Cloud- und Confluence-Cloud-Plattformen bei Scientific Games in Wien nach der Co-Leitung der Jira Data Center → Cloud Migration. Zuvor Leitung einer $1M-Consulting-Division bei Pivot88 (>97% CSAT) und eines 50-köpfigen Delivery-Teams bei TCS Budapest.",
     "hero.ctaCv": "Vollständigen CV öffnen",
     "hero.ctaBuilt": "Projekte ansehen",
     "hero.ctaContact": "Kontakt aufnehmen",
@@ -505,8 +505,8 @@ window.I18N_DICT = {
 
     "hero.status": "Disponibile per ruoli senior Atlassian e consulenza freelance",
     "hero.title": "Atlassian Program & Application Manager per piattaforme e integrazioni affidabili.",
-    "hero.subtitle": "Architettura Jira Data Center & Confluence Cloud, migrazioni Cloud, ScriptRunner, Backbone Sync, REST API e flussi di automazione locali.",
-    "hero.summary": "Attualmente Application Manager per le piattaforme Atlassian in Scientific Games a Vienna e co-lead della migrazione Jira Cloud. In precedenza ho guidato una divisione Consulting da $1M in Pivot88 (>97% CSAT) e un team multiculturale di 50 persone in TCS Budapest.",
+    "hero.subtitle": "Architettura Jira Cloud, Jira Data Center & Confluence Cloud, migrazioni Cloud, ScriptRunner, Backbone Sync, REST API e flussi di automazione locali.",
+    "hero.summary": "Attualmente Application Manager per le piattaforme enterprise Jira Cloud e Confluence Cloud in Scientific Games a Vienna, dopo aver co-guidato la migrazione da Jira Data Center a Cloud. In precedenza ho guidato una divisione Consulting da $1M in Pivot88 (>97% CSAT) e un team multiculturale di 50 persone in TCS Budapest.",
     "hero.ctaCv": "Apri CV completo",
     "hero.ctaBuilt": "Vedi i progetti",
     "hero.ctaContact": "Contattami",

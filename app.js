@@ -176,11 +176,23 @@ const ROLES = [
 
 const DEFAULT_NODES = [
   {
+    id: "jira-cloud",
+    label: "Jira Cloud",
+    cat: "Atlassian",
+    x: 245,
+    y: 44,
+    detail: {
+      en: "Enterprise Jira Cloud administration, governance, security, Atlassian Forge extensions, and post-migration platform operations at Scientific Games (Vienna).",
+      de: "Enterprise-Administration, Governance, Sicherheit, Atlassian-Forge-Erweiterungen und Post-Migration-Betrieb in Jira Cloud bei Scientific Games (Wien).",
+      it: "Amministrazione enterprise di Jira Cloud, governance, sicurezza, estensioni Atlassian Forge e operatività post-migrazione in Scientific Games (Vienna)."
+    }
+  },
+  {
     id: "jira-dc",
     label: "Jira Data Center",
     cat: "Atlassian",
-    x: 145,
-    y: 78,
+    x: 112,
+    y: 96,
     detail: {
       en: "Enterprise administration, core system interfaces, security, availability, and defect resolution at Scientific Games (Vienna).",
       de: "Enterprise-Administration, Kernschnittstellen, Sicherheit, Verfügbarkeit und Störungsbehebung bei Scientific Games (Wien).",
@@ -191,12 +203,12 @@ const DEFAULT_NODES = [
     id: "conf-cloud",
     label: "Confluence Cloud",
     cat: "Atlassian",
-    x: 325,
-    y: 62,
+    x: 382,
+    y: 74,
     detail: {
-      en: "Enterprise knowledge platform administration, governance, and dedicated sandbox testing alongside Jira DC.",
-      de: "Administration der Wissensplattform, Governance und dediziertes Sandbox-Testing parallel zu Jira DC.",
-      it: "Amministrazione della piattaforma documentale, governance e ambienti sandbox dedicati insieme a Jira DC."
+      en: "Enterprise knowledge platform administration, governance, and dedicated sandbox testing alongside Jira Cloud & Data Center.",
+      de: "Administration der Wissensplattform, Governance und dediziertes Sandbox-Testing parallel zu Jira Cloud & Data Center.",
+      it: "Amministrazione della piattaforma documentale, governance e ambienti sandbox dedicati insieme a Jira Cloud & Data Center."
     }
   },
   {
@@ -370,6 +382,9 @@ const DEFAULT_NODES = [
 ];
 
 const GRAPH_EDGES = [
+  ["jira-cloud", "cloud-mig"],
+  ["jira-cloud", "conf-cloud"],
+  ["jira-cloud", "addons"],
   ["jira-dc", "cloud-mig"],
   ["conf-cloud", "cloud-mig"],
   ["jira-dc", "sandbox"],
@@ -472,7 +487,7 @@ const state = {
   range: "all",
   expandedRoleId: "",
   ecoCat: "All",
-  selectedNodeId: "jira-dc",
+  selectedNodeId: "jira-cloud",
   nodes: DEFAULT_NODES.map((n) => ({ ...n })),
   assistantEntries: [{ key: "migration", customQ: null }]
 };
@@ -755,9 +770,9 @@ function renderPropertyPreview() {
    ========================================================================= */
 const CV_ANSWERS = {
   migration: {
-    en: "At Scientific Games in Vienna (August 2025 – Current), Federico serves as Application Manager administering Confluence Cloud and Jira Data Center, building ScriptRunner and mail interface integrations, maintaining dedicated sandbox/testing environments, and co-leading the enterprise Jira Cloud migration (technical due diligence, architectural reviews, and legal/regulatory compliance). He has also built 8 Atlassian Forge apps & toolkits (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira Announcer, and Confluence Announcer).",
-    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico als Application Manager Confluence Cloud und Jira Data Center, entwickelt ScriptRunner- sowie Mail-Integrationen, pflegt dedizierte Sandbox-Umgebungen und ist Co-Lead der Enterprise-Jira-Cloud-Migration (technische Due Diligence, Architektur-Reviews und Compliance). Zudem hat er 8 Atlassian-Forge-Apps & Toolkits entwickelt (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira Announcer und Confluence Announcer).",
-    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico opera come Application Manager amministrando Confluence Cloud e Jira Data Center, sviluppando integrazioni ScriptRunner e interfacce email, gestendo ambienti sandbox dedicati e co-guidando la migrazione enterprise a Jira Cloud (due diligence tecnica, review architetturali e conformità normativa). Ha inoltre realizzato 8 app e toolkit Atlassian Forge."
+    en: "At Scientific Games in Vienna (August 2025 – Current), Federico serves as Application Manager administering Jira Cloud, Confluence Cloud, and legacy Jira Data Center interfaces after co-leading the enterprise Jira Data Center → Cloud migration (technical due diligence, architectural reviews, and legal/regulatory compliance). He has also built 8 Atlassian Forge apps & toolkits (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira Announcer, and Confluence Announcer).",
+    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico als Application Manager Jira Cloud, Confluence Cloud sowie Legacy-Jira-Data-Center-Schnittstellen nach der Co-Leitung der Enterprise-Migration von Jira Data Center zu Cloud (technische Due Diligence, Architektur-Reviews und Compliance). Zudem hat er 8 Atlassian-Forge-Apps & Toolkits entwickelt.",
+    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico opera come Application Manager amministrando Jira Cloud, Confluence Cloud e le interfacce Jira Data Center dopo aver co-guidato la migrazione enterprise da Jira Data Center a Cloud (due diligence tecnica, review architetturali e conformità normativa). Ha inoltre realizzato 8 app e toolkit Atlassian Forge."
   },
   pivot: {
     en: "As Director - Consulting Services (Contractor) at Pivot88 in Vienna (March 2023 – August 2025), Federico led the Agile transformation for the Consulting Division and managed a $1M annual budget across 16 staff with >97% CSAT, >80% billability, >95% retention, and 50% YoY upsell.",
