@@ -187,6 +187,7 @@ window.I18N_DICT = {
     "contact.copyEmail": "Copy Email",
     "contact.copyPhone": "Copy Phone",
     "contact.sendInquiry": "Send Inquiry",
+    "contact.availability": "Vienna, Austria · Hybrid / Remote",
 
     "drawer.eyebrow": "Contact & Inquiry",
     "drawer.subtitle": "Vienna, Austria · Senior roles & freelance",
@@ -200,14 +201,18 @@ window.I18N_DICT = {
     "drawer.topic4": "Automation / Scraping Pipeline",
     "drawer.nameLabel": "Name / Organization",
     "drawer.namePlaceholder": "Recruiter or client name",
+    "drawer.emailLabel": "Your Email",
+    "drawer.emailPlaceholder": "name@company.com",
     "drawer.msgLabel": "Message",
     "drawer.msgPlaceholder": "Role details, timeline, or integration scope...",
-    "drawer.submit": "Compose Email & Summary",
-    "drawer.footerHint": "Opens your mail client via mailto: or copies a formatted summary.",
-    "drawer.confirmReady": "Ready to send to taxus91@gmail.com",
-    "drawer.confirmTopic": "Topic",
-    "drawer.confirmFrom": "From",
-    "drawer.confirmBtn": "Open in Mail App",
+    "drawer.submit": "Send Message",
+    "drawer.sending": "Sending...",
+    "drawer.footerHint": "Sends directly to Federico — no email client required.",
+    "drawer.sentTitle": "Message sent!",
+    "drawer.sentBody": "Thanks — your message was delivered directly to Federico. Expect a reply at",
+    "drawer.errorTitle": "Could not send message",
+    "drawer.errorBody": "Something went wrong while sending. Please try again or email directly:",
+    "drawer.fallbackBtn": "Email taxus91@gmail.com directly",
 
     "search.placeholder": "Jump to role, app, project, or section...",
     "search.empty": "No matching items found.",
@@ -275,7 +280,9 @@ window.I18N_DICT = {
 
     "toast.copied": "Copied",
     "toast.graphReset": "Graph layout reset",
-    "toast.inquiryReady": "Inquiry summary ready"
+    "toast.inquiryReady": "Inquiry summary ready",
+    "toast.messageSent": "Message sent successfully",
+    "toast.messageError": "Could not send — please try again"
   },
 
   de: {
@@ -462,6 +469,7 @@ window.I18N_DICT = {
     "contact.copyEmail": "E-Mail kopieren",
     "contact.copyPhone": "Telefon kopieren",
     "contact.sendInquiry": "Anfrage senden",
+    "contact.availability": "Wien, Österreich · Hybrid / Remote",
 
     "drawer.eyebrow": "Kontakt & Anfrage",
     "drawer.subtitle": "Wien, Österreich · Senior-Rollen & Freelance",
@@ -475,14 +483,18 @@ window.I18N_DICT = {
     "drawer.topic4": "Automatisierung / Scraper-Pipeline",
     "drawer.nameLabel": "Name / Organisation",
     "drawer.namePlaceholder": "Name von Recruiter oder Kunde",
+    "drawer.emailLabel": "Ihre E-Mail",
+    "drawer.emailPlaceholder": "name@firma.de",
     "drawer.msgLabel": "Nachricht",
     "drawer.msgPlaceholder": "Rollendetails, Zeitplan oder Integrationsumfang...",
-    "drawer.submit": "E-Mail & Zusammenfassung erstellen",
-    "drawer.footerHint": "Öffnet Ihren E-Mail-Client via mailto: oder erstellt eine Zusammenfassung.",
-    "drawer.confirmReady": "Bereit zum Senden an taxus91@gmail.com",
-    "drawer.confirmTopic": "Thema",
-    "drawer.confirmFrom": "Von",
-    "drawer.confirmBtn": "Im E-Mail-Programm öffnen",
+    "drawer.submit": "Nachricht senden",
+    "drawer.sending": "Wird gesendet...",
+    "drawer.footerHint": "Sendet direkt an Federico — kein E-Mail-Programm erforderlich.",
+    "drawer.sentTitle": "Nachricht gesendet!",
+    "drawer.sentBody": "Vielen Dank — Ihre Nachricht wurde direkt an Federico zugestellt. Antwort folgt an",
+    "drawer.errorTitle": "Nachricht konnte nicht gesendet werden",
+    "drawer.errorBody": "Beim Senden ist ein Fehler aufgetreten. Bitte erneut versuchen oder direkt mailen:",
+    "drawer.fallbackBtn": "Direkt an taxus91@gmail.com mailen",
 
     "search.placeholder": "Zu Rolle, App, Projekt oder Abschnitt springen...",
     "search.empty": "Keine passenden Einträge gefunden.",
@@ -550,7 +562,9 @@ window.I18N_DICT = {
 
     "toast.copied": "Kopiert",
     "toast.graphReset": "Graph-Layout zurückgesetzt",
-    "toast.inquiryReady": "Anfrage-Zusammenfassung bereit"
+    "toast.inquiryReady": "Anfrage-Zusammenfassung bereit",
+    "toast.messageSent": "Nachricht erfolgreich gesendet",
+    "toast.messageError": "Senden fehlgeschlagen — bitte erneut versuchen"
   },
 
   it: {
@@ -737,6 +751,7 @@ window.I18N_DICT = {
     "contact.copyEmail": "Copia Email",
     "contact.copyPhone": "Copia Telefono",
     "contact.sendInquiry": "Invia Richiesta",
+    "contact.availability": "Vienna, Austria · Ibrido / Remoto",
 
     "drawer.eyebrow": "Contatti & Richieste",
     "drawer.subtitle": "Vienna, Austria · Ruoli senior e freelance",
@@ -750,14 +765,18 @@ window.I18N_DICT = {
     "drawer.topic4": "Pipeline Automazione / Scraping",
     "drawer.nameLabel": "Nome / Azienda",
     "drawer.namePlaceholder": "Nome del recruiter o cliente",
+    "drawer.emailLabel": "La tua Email",
+    "drawer.emailPlaceholder": "nome@azienda.it",
     "drawer.msgLabel": "Messaggio",
     "drawer.msgPlaceholder": "Dettagli del ruolo, tempistiche o ambito integrazione...",
-    "drawer.submit": "Prepara Email e Riepilogo",
-    "drawer.footerHint": "Apre il client email via mailto: o prepara un riepilogo formattato.",
-    "drawer.confirmReady": "Pronto per l'invio a taxus91@gmail.com",
-    "drawer.confirmTopic": "Argomento",
-    "drawer.confirmFrom": "Da",
-    "drawer.confirmBtn": "Apri nell'app Email",
+    "drawer.submit": "Invia Messaggio",
+    "drawer.sending": "Invio in corso...",
+    "drawer.footerHint": "Invia direttamente a Federico — nessun client email richiesto.",
+    "drawer.sentTitle": "Messaggio inviato!",
+    "drawer.sentBody": "Grazie — il messaggio è stato consegnato direttamente a Federico. Risposta in arrivo su",
+    "drawer.errorTitle": "Impossibile inviare il messaggio",
+    "drawer.errorBody": "Si è verificato un problema durante l'invio. Riprova o scrivi direttamente:",
+    "drawer.fallbackBtn": "Scrivi direttamente a taxus91@gmail.com",
 
     "search.placeholder": "Vai a ruolo, app, progetto o sezione...",
     "search.empty": "Nessun risultato trovato.",
@@ -825,6 +844,8 @@ window.I18N_DICT = {
 
     "toast.copied": "Copiato",
     "toast.graphReset": "Layout del grafo ripristinato",
-    "toast.inquiryReady": "Riepilogo richiesta pronto"
+    "toast.inquiryReady": "Riepilogo richiesta pronto",
+    "toast.messageSent": "Messaggio inviato con successo",
+    "toast.messageError": "Invio non riuscito — riprova"
   }
 };

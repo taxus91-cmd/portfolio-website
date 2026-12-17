@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217d" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
 </head>
 
 <body>
@@ -756,10 +756,11 @@ HARD ENFORCEMENT (SEPARATE SYNCHRONOUS CONTROL):
           </button>
         </div>
 
-        <form id="contact-form" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.8rem;">
+        <form id="contact-form" data-contact-form data-status-id="contact-confirmation" action="https://formspree.io/f/mdezlaqw" method="POST" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.8rem;">
+          <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div>
             <label class="meta-label" for="contact-topic" data-i18n="drawer.topicLabel">Topic</label>
-            <select id="contact-topic" class="control-input" style="margin-top:0.3rem;">
+            <select id="contact-topic" name="topic" class="control-input" style="margin-top:0.3rem;">
               <option value="Atlassian Program / Application Manager Role" data-i18n="drawer.topic1">Atlassian Program / Application Manager Role</option>
               <option value="Jira Cloud Migration & Architecture" data-i18n="drawer.topic2">Jira Cloud Migration &amp; Architecture</option>
               <option value="ScriptRunner, Backbone Sync & REST APIs" data-i18n="drawer.topic3">ScriptRunner, Backbone Sync &amp; REST APIs</option>
@@ -768,30 +769,35 @@ HARD ENFORCEMENT (SEPARATE SYNCHRONOUS CONTROL):
           </div>
           <div>
             <label class="meta-label" for="contact-name" data-i18n="drawer.nameLabel">Name / Organization</label>
-            <input id="contact-name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+            <input id="contact-name" name="name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+          </div>
+          <div>
+            <label class="meta-label" for="contact-email" data-i18n="drawer.emailLabel">Your Email</label>
+            <input id="contact-email" name="email" type="email" required data-i18n-placeholder="drawer.emailPlaceholder" placeholder="name@company.com" class="control-input" style="margin-top:0.3rem;" />
           </div>
           <div>
             <label class="meta-label" for="contact-msg" data-i18n="drawer.msgLabel">Message</label>
-            <textarea id="contact-msg" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
+            <textarea id="contact-msg" name="message" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Compose Email &amp; Summary</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Send Message</button>
         </form>
 
-        <div id="contact-confirmation" class="recessed-box" style="display:none;margin-top:1rem;padding:0.85rem;font-size:0.78rem;border-color:var(--status-live);"></div>
+        <div id="contact-confirmation" class="recessed-box contact-status" role="status" aria-live="polite" style="display:none;margin-top:1rem;"></div>
       </div>
 
       <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
-        Opens your mail client via mailto: or copies a formatted summary.
+        Sends directly to Federico — no email client required.
       </p>
     </aside>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js"></script>
-  <script src="i18n.js"></script>
-  <script src="shared-ui.js"></script>
-  <script src="jira-automation.js"></script>
+  <script src="projects-data.js?v=20261218a"></script>
+  <script src="case-studies-data.js?v=20261218a"></script>
+  <script src="i18n.js?v=20261218a"></script>
+  <script src="shared-ui.js?v=20261218a"></script>
+  <script src="jira-automation.js?v=20261218a"></script>
 </body>
 
 </html>

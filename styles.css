@@ -2281,6 +2281,114 @@ button {
   color: var(--ink-primary);
 }
 
+/* ==========================================================================
+   INLINE CONTACT SECTION & FORMSPREE STATUS STATES
+   ========================================================================== */
+.contact-section-card {
+  padding: 1.85rem;
+}
+
+@media (max-width: 640px) {
+  .contact-section-card {
+    padding: 1.35rem;
+  }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 2.25rem;
+  }
+}
+
+.contact-intro-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.contact-direct-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 480px) {
+  .contact-direct-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact-copy-tile {
+  padding: 0.85rem 0.95rem;
+  text-align: left;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.contact-copy-tile:hover {
+  border-color: var(--accent-primary);
+}
+
+.contact-tile-label {
+  display: block;
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+}
+
+.contact-tile-val {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  word-break: break-all;
+}
+
+.contact-meta-note {
+  padding: 0.95rem 1.05rem;
+}
+
+.contact-form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.contact-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 540px) {
+  .contact-field-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact-status {
+  padding: 0.85rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.contact-status.is-success {
+  border-color: var(--status-live);
+  background: var(--status-live-soft);
+}
+
+.contact-status.is-error {
+  border-color: var(--status-fail);
+  background: var(--status-fail-soft);
+}
+
 /* Print Styles for Full CV */
 @media print {
   .site-header,

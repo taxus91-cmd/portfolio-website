@@ -74,7 +74,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217d" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
 </head>
 
 <body>
@@ -558,18 +558,70 @@
 
     <!-- 7. CONTACT SECTION -->
     <section id="contact" class="section" aria-labelledby="contact-heading">
-      <div class="surface-card" style="padding:1.85rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
-        <div>
-          <p class="section-eyebrow" data-i18n="contact.eyebrow">07 // Contact</p>
-          <h2 class="section-title" id="contact-heading" data-i18n="contact.heading">Let's Connect</h2>
-          <p class="section-subtitle" data-i18n="contact.subtitle">
-            Hiring for a senior Atlassian / Application Management role, or looking for freelance help with Jira Cloud migrations, ScriptRunner, or automation pipelines?
-          </p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-          <button type="button" data-copy="taxus91@gmail.com" class="btn btn-secondary" data-i18n="contact.copyEmail">Copy Email</button>
-          <button type="button" data-copy="+43 6609498486" class="btn btn-secondary" data-i18n="contact.copyPhone">Copy Phone</button>
-          <button type="button" data-open-contact class="btn btn-primary" data-i18n="contact.sendInquiry">Send Inquiry</button>
+      <div class="surface-card contact-section-card">
+        <div class="contact-grid">
+          <div class="contact-intro-col">
+            <div>
+              <p class="section-eyebrow" data-i18n="contact.eyebrow">07 // Contact</p>
+              <h2 class="section-title" id="contact-heading" data-i18n="contact.heading">Let's Connect</h2>
+              <p class="section-subtitle" style="margin-top:0.5rem;" data-i18n="contact.subtitle">
+                Hiring for a senior Atlassian / Application Management role, or looking for freelance help with Jira Cloud migrations, ScriptRunner, or automation pipelines?
+              </p>
+            </div>
+
+            <div class="contact-direct-grid">
+              <button type="button" data-copy="taxus91@gmail.com" class="recessed-box contact-copy-tile">
+                <span class="mono contact-tile-label" data-i18n="drawer.emailHint">EMAIL (click to copy)</span>
+                <span class="contact-tile-val">taxus91@gmail.com</span>
+              </button>
+              <button type="button" data-copy="+43 6609498486" class="recessed-box contact-copy-tile">
+                <span class="mono contact-tile-label" data-i18n="drawer.phoneHint">PHONE (click to copy)</span>
+                <span class="contact-tile-val">+43 6609498486</span>
+              </button>
+            </div>
+
+            <div class="recessed-box contact-meta-note">
+              <div class="status-pill" style="margin-bottom:0.55rem;">
+                <span class="status-dot"></span>
+                <span data-i18n="contact.availability">Vienna, Austria &middot; Hybrid / Remote</span>
+              </div>
+              <p class="mono" style="margin:0;font-size:0.72rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
+                Sends directly to Federico — no email client required.
+              </p>
+            </div>
+          </div>
+
+          <form id="inline-contact-form" class="contact-form-col" data-contact-form data-status-id="inline-contact-confirmation" action="https://formspree.io/f/mdezlaqw" method="POST">
+            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div>
+              <label class="meta-label" for="inline-contact-topic" data-i18n="drawer.topicLabel">Topic</label>
+              <select id="inline-contact-topic" name="topic" class="control-input" style="margin-top:0.3rem;">
+                <option value="Atlassian Program / Application Manager Role" data-i18n="drawer.topic1">Atlassian Program / Application Manager Role</option>
+                <option value="Jira Cloud Migration & Architecture" data-i18n="drawer.topic2">Jira Cloud Migration &amp; Architecture</option>
+                <option value="ScriptRunner, Backbone Sync & REST APIs" data-i18n="drawer.topic3">ScriptRunner, Backbone Sync &amp; REST APIs</option>
+                <option value="Automation / Scraping Pipeline" data-i18n="drawer.topic4">Automation / Scraping Pipeline</option>
+              </select>
+            </div>
+
+            <div class="contact-field-row">
+              <div>
+                <label class="meta-label" for="inline-contact-name" data-i18n="drawer.nameLabel">Name / Organization</label>
+                <input id="inline-contact-name" name="name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+              </div>
+              <div>
+                <label class="meta-label" for="inline-contact-email" data-i18n="drawer.emailLabel">Your Email</label>
+                <input id="inline-contact-email" name="email" type="email" required data-i18n-placeholder="drawer.emailPlaceholder" placeholder="name@company.com" class="control-input" style="margin-top:0.3rem;" />
+              </div>
+            </div>
+
+            <div>
+              <label class="meta-label" for="inline-contact-msg" data-i18n="drawer.msgLabel">Message</label>
+              <textarea id="inline-contact-msg" name="message" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Send Message</button>
+            <div id="inline-contact-confirmation" class="recessed-box contact-status" role="status" aria-live="polite" style="display:none;"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -640,10 +692,11 @@
           </button>
         </div>
 
-        <form id="contact-form" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.8rem;">
+        <form id="contact-form" data-contact-form data-status-id="contact-confirmation" action="https://formspree.io/f/mdezlaqw" method="POST" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.8rem;">
+          <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div>
             <label class="meta-label" for="contact-topic" data-i18n="drawer.topicLabel">Topic</label>
-            <select id="contact-topic" class="control-input" style="margin-top:0.3rem;">
+            <select id="contact-topic" name="topic" class="control-input" style="margin-top:0.3rem;">
               <option value="Atlassian Program / Application Manager Role" data-i18n="drawer.topic1">Atlassian Program / Application Manager Role</option>
               <option value="Jira Cloud Migration & Architecture" data-i18n="drawer.topic2">Jira Cloud Migration &amp; Architecture</option>
               <option value="ScriptRunner, Backbone Sync & REST APIs" data-i18n="drawer.topic3">ScriptRunner, Backbone Sync &amp; REST APIs</option>
@@ -652,20 +705,24 @@
           </div>
           <div>
             <label class="meta-label" for="contact-name" data-i18n="drawer.nameLabel">Name / Organization</label>
-            <input id="contact-name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+            <input id="contact-name" name="name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+          </div>
+          <div>
+            <label class="meta-label" for="contact-email" data-i18n="drawer.emailLabel">Your Email</label>
+            <input id="contact-email" name="email" type="email" required data-i18n-placeholder="drawer.emailPlaceholder" placeholder="name@company.com" class="control-input" style="margin-top:0.3rem;" />
           </div>
           <div>
             <label class="meta-label" for="contact-msg" data-i18n="drawer.msgLabel">Message</label>
-            <textarea id="contact-msg" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
+            <textarea id="contact-msg" name="message" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Compose Email &amp; Summary</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Send Message</button>
         </form>
 
-        <div id="contact-confirmation" class="recessed-box" style="display:none;margin-top:1rem;padding:0.85rem;font-size:0.78rem;border-color:var(--status-live);"></div>
+        <div id="contact-confirmation" class="recessed-box contact-status" role="status" aria-live="polite" style="display:none;margin-top:1rem;"></div>
       </div>
 
       <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
-        Opens your mail client via mailto: or copies a formatted summary.
+        Sends directly to Federico — no email client required.
       </p>
     </aside>
   </div>
@@ -673,11 +730,11 @@
   <!-- Toast Banner -->
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261217d"></script>
-  <script src="case-studies-data.js?v=20261217d"></script>
-  <script src="i18n.js?v=20261217d"></script>
-  <script src="shared-ui.js?v=20261217d"></script>
-  <script src="app.js?v=20261217d"></script>
+  <script src="projects-data.js?v=20261218a"></script>
+  <script src="case-studies-data.js?v=20261218a"></script>
+  <script src="i18n.js?v=20261218a"></script>
+  <script src="shared-ui.js?v=20261218a"></script>
+  <script src="app.js?v=20261218a"></script>
 </body>
 
 </html>
