@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Studies — Federico Tassinari | Product &amp; Atlassian Deep Dives</title>
+  <meta name="description"
+    content="End-to-end product management, UX, and Atlassian Forge engineering case studies by Federico Tassinari." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ft_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261217d" />
+</head>
+
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html#overview" class="brand">
+        <span class="brand-mark">FT</span>
+        <span>Federico Tassinari</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Section navigation">
+        <a href="index.html#overview" class="nav-link" data-i18n="nav.overview">Overview</a>
+        <a href="built.html" class="nav-link" data-i18n="nav.built">What I've Built</a>
+        <a href="index.html#focus" class="nav-link" data-i18n="nav.focus">How I Work</a>
+        <a href="index.html#trajectory" class="nav-link" data-i18n="nav.trajectory">Trajectory</a>
+        <a href="case-studies.html" class="nav-link is-current" data-i18n="nav.caseStudies">Case Studies</a>
+        <a href="index.html#assistant" class="nav-link" data-i18n="nav.assistant">CV Assistant</a>
+        <button type="button" class="nav-link" data-open-contact data-i18n="nav.contact">Contact</button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+        </div>
+
+        <button type="button" id="open-search-btn" class="search-trigger" aria-label="Open command search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span class="kbd">/</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <span id="theme-icon" class="mono">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- CASE STUDIES HERO -->
+    <section id="case-studies-hero" class="section" aria-label="Case Studies Overview">
+      <div class="surface-card explainer-card">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="catalog.home">Home</a>
+          <span>/</span>
+          <span data-i18n="nav.caseStudies">Case Studies</span>
+        </nav>
+
+        <div class="section-header-row" style="margin-bottom:0.75rem;">
+          <div>
+            <p class="section-eyebrow" data-i18n="csPage.eyebrow">01 // Product &amp; Architecture Deep Dives</p>
+            <h1 class="hero-title" style="margin-top:0.25rem;" data-i18n="csPage.title">
+              Case Studies
+            </h1>
+            <p class="section-subtitle" data-i18n="csPage.subtitle">
+              End-to-end breakdowns covering problem discovery, product vision, user personas, requirements, MVP prioritisation, UX decisions, technical constraints, validation, roadmap, and success metrics.
+            </p>
+          </div>
+          <a href="index.html#case-studies" class="btn btn-secondary" data-i18n="catalog.backHome">&larr; Back to Home</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC CASE STUDIES LIST -->
+    <section id="case-studies-list" class="section" aria-label="Case Study Catalog">
+      <div id="case-studies-grid" class="cards-grid-2"></div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section id="catalog-cta" class="section" aria-label="Consultation CTA">
+      <div class="surface-card" style="padding:1.85rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+        <div>
+          <p class="section-eyebrow" data-i18n="csPage.ctaEyebrow">02 // Collaborations</p>
+          <h2 class="section-title" style="font-size:1.35rem;" data-i18n="csPage.ctaTitle">Want to walk through a product or platform challenge?</h2>
+          <p class="section-subtitle" data-i18n="csPage.ctaSubtitle">Available for senior Atlassian Program / Application Management roles and targeted freelance engagements.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href="built.html" class="btn btn-secondary" data-i18n="csPage.ctaBuilt">Explore All Apps</a>
+          <button type="button" data-open-contact class="btn btn-primary" data-i18n="catalog.ctaContact">Get in Touch</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Federico Tassinari &middot; Vienna, Austria &middot; taxus91@gmail.com &middot; +43 6609498486
+    </div>
+  </footer>
+
+  <!-- COMMAND SEARCH PALETTE MODAL -->
+  <div id="search-modal" class="modal-backdrop align-top" role="dialog" aria-modal="true" aria-label="Command Search Palette">
+    <div class="modal-panel search-panel">
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.85rem 1rem;border-bottom:1px solid var(--border-hairline);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-muted);flex-shrink:0;">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="search-input" type="text" data-i18n-placeholder="search.placeholder" placeholder="Jump to role, app, project, or section..." style="width:100%;border:0;background:transparent;font-size:0.9rem;outline:none;" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div id="search-results" style="max-height:18rem;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CONTACT DRAWER -->
+  <div id="contact-drawer" class="drawer-root" aria-hidden="true">
+    <div id="contact-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;padding-bottom:1rem;border-bottom:1px solid var(--border-hairline);">
+          <div>
+            <p class="section-eyebrow" style="margin-bottom:0.2rem;" data-i18n="drawer.eyebrow">Contact &amp; Inquiry</p>
+            <h2 style="margin:0;font-size:1.15rem;">Federico Tassinari</h2>
+            <p style="margin:0.2rem 0 0;font-size:0.78rem;color:var(--ink-muted);" data-i18n="drawer.subtitle">Vienna, Austria &middot; Senior roles &amp; freelance</p>
+          </div>
+          <button type="button" id="close-contact-btn" class="btn-ghost" style="padding:0.35rem 0.7rem;border-radius:8px;font-size:0.76rem;" data-i18n="drawer.close">Close</button>
+        </div>
+
+        <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+          <button type="button" data-copy="taxus91@gmail.com" class="recessed-box" style="padding:0.75rem;text-align:left;">
+            <span class="mono" style="display:block;font-size:0.64rem;color:var(--ink-muted);" data-i18n="drawer.emailHint">EMAIL (click to copy)</span>
+            <span style="display:block;margin-top:0.2rem;font-size:0.76rem;font-weight:600;word-break:break-all;">taxus91@gmail.com</span>
+          </button>
+          <button type="button" data-copy="+43 6609498486" class="recessed-box" style="padding:0.75rem;text-align:left;">
+            <span class="mono" style="display:block;font-size:0.64rem;color:var(--ink-muted);" data-i18n="drawer.phoneHint">PHONE (click to copy)</span>
+            <span style="display:block;margin-top:0.2rem;font-size:0.76rem;font-weight:600;">+43 6609498486</span>
+          </button>
+        </div>
+
+        <form id="contact-form" style="margin-top:1.15rem;display:flex;flex-direction:column;gap:0.8rem;">
+          <div>
+            <label class="meta-label" for="contact-topic" data-i18n="drawer.topicLabel">Topic</label>
+            <select id="contact-topic" class="control-input" style="margin-top:0.3rem;">
+              <option value="Atlassian Program / Application Manager Role" data-i18n="drawer.topic1">Atlassian Program / Application Manager Role</option>
+              <option value="Jira Cloud Migration & Architecture" data-i18n="drawer.topic2">Jira Cloud Migration &amp; Architecture</option>
+              <option value="ScriptRunner, Backbone Sync & REST APIs" data-i18n="drawer.topic3">ScriptRunner, Backbone Sync &amp; REST APIs</option>
+              <option value="Automation / Scraping Pipeline" data-i18n="drawer.topic4">Automation / Scraping Pipeline</option>
+            </select>
+          </div>
+          <div>
+            <label class="meta-label" for="contact-name" data-i18n="drawer.nameLabel">Name / Organization</label>
+            <input id="contact-name" type="text" required data-i18n-placeholder="drawer.namePlaceholder" placeholder="Recruiter or client name" class="control-input" style="margin-top:0.3rem;" />
+          </div>
+          <div>
+            <label class="meta-label" for="contact-msg" data-i18n="drawer.msgLabel">Message</label>
+            <textarea id="contact-msg" rows="4" required data-i18n-placeholder="drawer.msgPlaceholder" placeholder="Role details, timeline, or integration scope..." class="control-input" style="margin-top:0.3rem;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="drawer.submit">Compose Email &amp; Summary</button>
+        </form>
+
+        <div id="contact-confirmation" class="recessed-box" style="display:none;margin-top:1rem;padding:0.85rem;font-size:0.78rem;border-color:var(--status-live);"></div>
+      </div>
+
+      <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
+        Opens your mail client via mailto: or copies a formatted summary.
+      </p>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="projects-data.js?v=20261217d"></script>
+  <script src="case-studies-data.js?v=20261217d"></script>
+  <script src="i18n.js?v=20261217d"></script>
+  <script src="shared-ui.js?v=20261217d"></script>
+  <script>
+    function renderCaseStudiesCatalog() {
+      const t = window.SharedUI.t;
+      document.title = t("title.caseStudies", "Case Studies — Federico Tassinari | Product & Atlassian Deep Dives");
+      const grid = document.getElementById("case-studies-grid");
+      const list = (window.CASE_STUDIES_DATA || []).map((raw) => window.SharedUI.localizeCaseStudy(raw));
+
+      grid.innerHTML = list
+        .map(
+          (cs) => `
+          <a href="case-study.html?slug=${encodeURIComponent(cs.slug)}" class="surface-card project-card project-card-link cs-card">
+            <div>
+              <div class="card-thumb">
+                <img src="${cs.screenshot}" alt="${cs.title}" loading="lazy" />
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+                <span class="project-tag ${cs.badgeClass}">${cs.badge}</span>
+                <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.readingTime} &middot; 10 ${t("cs.chapters", "Chapters")}</span>
+              </div>
+              <h2 class="project-title" style="font-size:1.12rem;">${cs.title}</h2>
+              <p class="project-desc">${cs.shortDesc}</p>
+            </div>
+            <div>
+              <div class="chip-row">
+                ${cs.chips.map((c) => `<span class="chip">${c}</span>`).join("")}
+              </div>
+              <div class="card-footer-cta">
+                <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.platform}</span>
+                <span class="card-cta-arrow">${t("cs.readCaseStudy", "Read Case Study →")}</span>
+              </div>
+            </div>
+          </a>`
+        )
+        .join("");
+
+      window.SharedUI.setupScrollAnimations();
+    }
+
+    window.addEventListener("ft:langchange", renderCaseStudiesCatalog);
+    window.SharedUI.initSharedUI();
+  </script>
+</body>
+
+</html>

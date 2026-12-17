@@ -1043,9 +1043,48 @@ function setupHeaderScrollSpy() {
   update();
 }
 
+function renderFeaturedCaseStudies() {
+  const grid = document.getElementById("featured-case-studies-grid");
+  if (!grid || !window.CASE_STUDIES_DATA) return;
+  const t = window.SharedUI.t;
+  const featured = window.CASE_STUDIES_DATA
+    .filter((c) => c.featuredOnHome)
+    .slice(0, 2)
+    .map((raw) => window.SharedUI.localizeCaseStudy(raw));
+
+  grid.innerHTML = featured
+    .map(
+      (cs) => `
+      <a href="case-study.html?slug=${encodeURIComponent(cs.slug)}" class="surface-card project-card project-card-link cs-card">
+        <div>
+          <div class="card-thumb">
+            <img src="${cs.screenshot}" alt="${cs.title}" loading="lazy" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <span class="project-tag ${cs.badgeClass}">${cs.badge}</span>
+            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.readingTime} &middot; 10 ${t("cs.chapters", "Chapters")}</span>
+          </div>
+          <h3 class="project-title">${cs.title}</h3>
+          <p class="project-desc">${cs.shortDesc}</p>
+        </div>
+        <div>
+          <div class="chip-row">
+            ${cs.chips.map((c) => `<span class="chip">${c}</span>`).join("")}
+          </div>
+          <div class="card-footer-cta">
+            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.platform}</span>
+            <span class="card-cta-arrow">${t("cs.readCaseStudy", "Read Case Study →")}</span>
+          </div>
+        </div>
+      </a>`
+    )
+    .join("");
+}
+
 function refreshHomeDynamicSections() {
   document.title = window.SharedUI.t("title.home");
   renderFeaturedAtlassianApps();
+  renderFeaturedCaseStudies();
   renderTrajectory();
   renderEcosystem();
   renderJobPreview();

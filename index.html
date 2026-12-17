@@ -74,7 +74,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217c" />
+  <link rel="stylesheet" href="styles.css?v=20261217d" />
 </head>
 
 <body>
@@ -91,6 +91,7 @@
         <a href="built.html" class="nav-link" data-section="built" data-i18n="nav.built">What I've Built</a>
         <a href="#focus" class="nav-link" data-section="focus" data-i18n="nav.focus">How I Work</a>
         <a href="#trajectory" class="nav-link" data-section="trajectory" data-i18n="nav.trajectory">Trajectory</a>
+        <a href="case-studies.html" class="nav-link" data-section="case-studies" data-i18n="nav.caseStudies">Case Studies</a>
         <a href="#assistant" class="nav-link" data-section="assistant" data-i18n="nav.assistant">CV Assistant</a>
         <button type="button" class="nav-link" data-open-contact data-section="contact" data-i18n="nav.contact">Contact</button>
       </nav>
@@ -461,12 +462,32 @@
       </div>
     </section>
 
-    <!-- 5. CREDENTIALS & GROUNDED CV ASSISTANT -->
+    <!-- 5. CASE STUDIES (INTRO + MAX 2 FEATURED) -->
+    <section id="case-studies" class="section" aria-labelledby="case-studies-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow" data-i18n="caseStudies.eyebrow">04 // Case Studies</p>
+          <h2 class="section-title" id="case-studies-heading" data-i18n="caseStudies.heading">Case Studies</h2>
+          <p class="section-subtitle" data-i18n="caseStudies.subtitle">
+            End-to-end product discovery, UX decisions, technical constraints, validation, and metrics behind selected builds.
+          </p>
+        </div>
+        <a href="case-studies.html" class="btn btn-secondary" data-i18n="caseStudies.seeAll">See all Case Studies &rarr;</a>
+      </div>
+
+      <div id="featured-case-studies-grid" class="cards-grid-2"></div>
+
+      <div class="section-footer-cta">
+        <a href="case-studies.html" class="btn btn-ghost" data-i18n="caseStudies.seeAllBtn">Open Case Studies Library &rarr;</a>
+      </div>
+    </section>
+
+    <!-- 6. CREDENTIALS & GROUNDED CV ASSISTANT -->
     <section id="assistant" class="section" aria-labelledby="assistant-heading">
       <div class="cred-assist-grid">
         <div class="surface-card" style="padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem;">
           <div>
-            <p class="section-eyebrow" data-i18n="creds.eyebrow">04 // Credentials</p>
+            <p class="section-eyebrow" data-i18n="creds.eyebrow">05 // Credentials</p>
             <h2 style="margin:0;font-size:1.25rem;" id="assistant-heading" data-i18n="creds.heading">Certifications &amp; Education</h2>
           </div>
 
@@ -508,7 +529,7 @@
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;padding-bottom:0.9rem;border-bottom:1px solid var(--border-hairline);">
               <div>
-                <p class="section-eyebrow" data-i18n="assistant.eyebrow">05 // Ask My CV</p>
+                <p class="section-eyebrow" data-i18n="assistant.eyebrow">06 // Ask My CV</p>
                 <h3 style="margin:0;font-size:1.2rem;" data-i18n="assistant.heading">Grounded Career Query Panel</h3>
               </div>
               <div style="display:flex;align-items:center;gap:0.5rem;">
@@ -535,11 +556,11 @@
       </div>
     </section>
 
-    <!-- 6. CONTACT SECTION -->
+    <!-- 7. CONTACT SECTION -->
     <section id="contact" class="section" aria-labelledby="contact-heading">
       <div class="surface-card" style="padding:1.85rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
         <div>
-          <p class="section-eyebrow" data-i18n="contact.eyebrow">06 // Contact</p>
+          <p class="section-eyebrow" data-i18n="contact.eyebrow">07 // Contact</p>
           <h2 class="section-title" id="contact-heading" data-i18n="contact.heading">Let's Connect</h2>
           <p class="section-subtitle" data-i18n="contact.subtitle">
             Hiring for a senior Atlassian / Application Management role, or looking for freelance help with Jira Cloud migrations, ScriptRunner, or automation pipelines?
@@ -652,10 +673,11 @@
   <!-- Toast Banner -->
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261217c"></script>
-  <script src="i18n.js?v=20261217c"></script>
-  <script src="shared-ui.js?v=20261217c"></script>
-  <script src="app.js?v=20261217c"></script>
+  <script src="projects-data.js?v=20261217d"></script>
+  <script src="case-studies-data.js?v=20261217d"></script>
+  <script src="i18n.js?v=20261217d"></script>
+  <script src="shared-ui.js?v=20261217d"></script>
+  <script src="app.js?v=20261217d"></script>
 </body>
 
 </html>

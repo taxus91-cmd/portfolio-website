@@ -37,6 +37,19 @@
     };
   }
 
+  function localizeCaseStudy(cs, lang) {
+    if (!cs) return cs;
+    const targetLang = lang || currentLang;
+    const loc = cs.i18n && cs.i18n[targetLang];
+    if (!loc) return cs;
+    return {
+      ...cs,
+      ...loc,
+      telemetry: loc.telemetry || cs.telemetry,
+      sections: loc.sections || cs.sections
+    };
+  }
+
   function showToast(msg) {
     const el = document.getElementById("toast");
     if (!el) return;
@@ -113,6 +126,7 @@
     const typeHome = t("search.typeHome", "Home");
     const typeCatalog = t("search.typeCatalog", "Catalog");
     const typePager = t("search.typePager", "1-Pager");
+    const typeCaseStudy = t("search.typeCaseStudy", "Case Study");
     const typeRole = t("search.typeRole", "Role");
 
     const base = [
@@ -121,9 +135,19 @@
       { label: "Advanced Jira Automation Showcase — Release Readiness Gate Simulator", type: typeCatalog, href: "jira-automation.html" },
       { label: t("focus.heading"), type: typeHome, href: "index.html#focus" },
       { label: t("trajectory.heading"), type: typeHome, href: "index.html#trajectory" },
+      { label: `${t("nav.caseStudies")} — ${t("csPage.title")}`, type: typeCatalog, href: "case-studies.html" },
       { label: t("ecosystem.heading"), type: typeHome, href: "index.html#ecosystem-svg" },
       { label: t("assistant.heading"), type: typeHome, href: "index.html#assistant" }
     ];
+
+    const caseStudies = (window.CASE_STUDIES_DATA || []).map((raw) => {
+      const c = localizeCaseStudy(raw);
+      return {
+        label: `${c.title} — ${c.platform}`,
+        type: typeCaseStudy,
+        href: `case-study.html?slug=${encodeURIComponent(c.slug)}`
+      };
+    });
 
     const projects = (window.PROJECTS_DATA || []).map((raw) => {
       const p = localizeProject(raw);
@@ -142,7 +166,7 @@
       { label: "Service Delivery Manager — TCS, Budapest", type: typeRole, href: "index.html#trajectory" }
     ];
 
-    return [...projects, ...base, ...roles];
+    return [...caseStudies, ...projects, ...base, ...roles];
   }
 
   function getFilteredSearch(query) {
@@ -213,7 +237,7 @@
 
     const headerSelector = "main > section > .section-header-row, main > section .subsection-label";
     const cardSelector =
-      ".hero-card, .telemetry-card, .project-card, .principle-item, .gantt-card, .graph-box, .inspector-card, .cred-assist-grid > .surface-card, #contact > .surface-card, #catalog-cta > .surface-card, .explainer-card, .step-card, .biz-card, .screenshot-stage, .pager-nav";
+      ".hero-card, .telemetry-card, .project-card, .principle-item, .gantt-card, .graph-box, .inspector-card, .cred-assist-grid > .surface-card, #contact > .surface-card, #catalog-cta > .surface-card, .explainer-card, .step-card, .biz-card, .screenshot-stage, .pager-nav, .cs-section-card, .cs-card";
 
     const headers = Array.from(document.querySelectorAll(headerSelector));
     const cards = Array.from(document.querySelectorAll(cardSelector));
@@ -486,6 +510,7 @@
     getLang,
     t,
     localizeProject,
+    localizeCaseStudy,
     showToast,
     copyText,
     applyLanguage,
