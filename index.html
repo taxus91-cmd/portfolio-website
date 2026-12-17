@@ -73,7 +73,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261217" />
+  <link rel="stylesheet" href="styles.css?v=20261217b" />
 </head>
 
 <body>
@@ -189,13 +189,22 @@
               <div class="telemetry-cell-sub" data-i18n="telemetry.deliverySub">Enterprise Ops &amp; Agile Delivery</div>
             </div>
 
-            <div class="telemetry-cell telemetry-cell-wide" data-kpi="automation" tabindex="0" role="listitem">
-              <div class="telemetry-cell-label" data-i18n="telemetry.autoLabel">Atlassian Automation &amp; Development</div>
+            <div class="telemetry-cell" data-kpi="automation" tabindex="0" role="listitem">
+              <div class="telemetry-cell-label" data-i18n="telemetry.autoLabel">Atlassian Automation &amp; Dev</div>
               <div class="telemetry-cell-val">
-                <span class="kpi-counter" data-target="2">2</span>
+                <span class="kpi-counter" data-target="4">4</span>
                 <span class="telemetry-unit accent-green" data-i18n="telemetry.yrsUnit">yrs</span>
               </div>
-              <div class="telemetry-cell-sub" data-i18n="telemetry.autoSub">Forge Apps, ScriptRunner, Backbone Sync &amp; REST APIs</div>
+              <div class="telemetry-cell-sub" data-i18n="telemetry.autoSub">Forge, ScriptRunner &amp; REST APIs</div>
+            </div>
+
+            <div class="telemetry-cell" data-kpi="builds" tabindex="0" role="listitem">
+              <div class="telemetry-cell-label" data-i18n="telemetry.buildsLabel">Tools &amp; Websites</div>
+              <div class="telemetry-cell-val">
+                <span class="kpi-counter" data-target="12" data-plus="true">12+</span>
+                <span class="telemetry-unit accent-coral" data-i18n="telemetry.buildsUnit">built</span>
+              </div>
+              <div class="telemetry-cell-sub" data-i18n="telemetry.buildsSub">Forge Apps, Scrapers &amp; Web</div>
             </div>
           </div>
 
@@ -205,6 +214,7 @@
               <span class="legend-item" data-kpi="jira"><span class="legend-dot dot-amber"></span><span data-i18n="telemetry.legendJira">Jira Platform</span></span>
               <span class="legend-item" data-kpi="delivery"><span class="legend-dot dot-blue"></span><span data-i18n="telemetry.legendDelivery">Tech &amp; Delivery</span></span>
               <span class="legend-item" data-kpi="automation"><span class="legend-dot dot-green"></span><span data-i18n="telemetry.legendAuto">Automation &amp; Dev</span></span>
+              <span class="legend-item" data-kpi="builds"><span class="legend-dot dot-coral"></span><span data-i18n="telemetry.legendBuilds">Tools &amp; Web</span></span>
             </div>
 
             <div class="breakdown-rows">
@@ -227,9 +237,17 @@
               <div class="breakdown-row" data-kpi="automation" tabindex="0">
                 <span class="breakdown-name" data-i18n="telemetry.legendAuto">Automation &amp; Dev</span>
                 <div class="seg-bar seg-green" aria-hidden="true">
-                  <span class="seg on"></span><span class="seg on"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
                 </div>
-                <span class="breakdown-val mono" data-i18n="telemetry.autoVal">2 yrs</span>
+                <span class="breakdown-val mono" data-i18n="telemetry.autoVal">4 yrs</span>
+              </div>
+
+              <div class="breakdown-row" data-kpi="builds" tabindex="0">
+                <span class="breakdown-name" data-i18n="telemetry.legendBuilds">Tools &amp; Web</span>
+                <div class="seg-bar seg-coral" aria-hidden="true">
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+                </div>
+                <span class="breakdown-val mono" data-i18n="telemetry.buildsVal">12+ built</span>
               </div>
             </div>
           </div>
@@ -633,10 +651,10 @@
   <!-- Toast Banner -->
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261217"></script>
-  <script src="i18n.js?v=20261217"></script>
-  <script src="shared-ui.js?v=20261217"></script>
-  <script src="app.js?v=20261217"></script>
+  <script src="projects-data.js?v=20261217b"></script>
+  <script src="i18n.js?v=20261217b"></script>
+  <script src="shared-ui.js?v=20261217b"></script>
+  <script src="app.js?v=20261217b"></script>
 </body>
 
 </html>

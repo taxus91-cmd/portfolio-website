@@ -545,12 +545,12 @@ button {
   outline: none;
 }
 
-.telemetry-cell:nth-child(1) {
+.telemetry-cell:nth-child(odd) {
   border-right: 1px solid var(--border-hairline);
 }
 
-.telemetry-cell-wide {
-  grid-column: 1 / -1;
+.telemetry-cell:nth-child(3),
+.telemetry-cell:nth-child(4) {
   border-bottom: 0;
 }
 
@@ -587,6 +587,10 @@ button {
 
 .accent-green {
   color: var(--status-live);
+}
+
+.accent-coral {
+  color: #e07a5f;
 }
 
 .telemetry-cell-sub {
@@ -639,6 +643,10 @@ button {
 
 .dot-green {
   background: var(--status-live);
+}
+
+.dot-coral {
+  background: #e07a5f;
 }
 
 .breakdown-rows {
@@ -707,6 +715,10 @@ button {
   background: var(--status-live);
 }
 
+.seg-coral .seg.on {
+  background: #e07a5f;
+}
+
 /* Interactive Correlated Highlighting */
 .telemetry-card.has-active-kpi .telemetry-cell,
 .telemetry-card.has-active-kpi .breakdown-row,
@@ -736,6 +748,12 @@ button {
 .breakdown-row.is-highlighted[data-kpi="automation"] {
   background: var(--status-live-soft);
   box-shadow: inset 0 0 0 1px rgba(95, 211, 141, 0.45);
+}
+
+.telemetry-cell.is-highlighted[data-kpi="builds"],
+.breakdown-row.is-highlighted[data-kpi="builds"] {
+  background: rgba(224, 122, 95, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(224, 122, 95, 0.45);
 }
 
 .breakdown-row.is-highlighted .seg.on {
