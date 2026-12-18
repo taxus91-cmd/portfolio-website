@@ -892,5 +892,891 @@ window.CASE_STUDIES_DATA = [
         ]
       }
     }
+  },
+  {
+    slug: "scriptrunner-lite",
+    featuredOnHome: true,
+    category: "jira",
+    platform: "Jira Cloud · Forge",
+    badge: "CASE STUDY 02 · JIRA CLOUD · ZERO-EGRESS FORGE",
+    badgeClass: "tag-atlassian",
+    title: "ScriptRunner-Lite for Jira Cloud",
+    shortDesc:
+      "Reproducing 8 core ScriptRunner capabilities — Listeners, Behaviours (UIM), Workflow Validators, Post-Functions, Scheduled Jobs, Enhanced JQL, Script Console, and an encrypted KVS Secrets Vault — 100% natively on Atlassian Forge.",
+    tagline:
+      "Keeping mission-critical Jira automation, dynamic field behaviours, and workflow guardrails inside Atlassian's security boundary with zero external egress.",
+    readingTime: "9 min read",
+    role: "Product Manager, Solution Architect & Forge Developer",
+    timeline: "Migration Discovery → Production Showcase (forgeshowcase.atlassian.net)",
+    relatedAppSlug: "scriptrunner-lite",
+    screenshot: "assets/screenshots/scriptrunner-lite.png",
+    screenshotCaption:
+      "ScriptRunner-Lite Admin Control & Status dashboard displaying live UIM registration scope, 8-module Forge capability inventory, and manual stale-check controls.",
+    chips: ["DC → Cloud Migration", "Atlassian Forge", "Jira Expressions & UIM", "Encrypted KVS Vault"],
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud (Admin, Global, Issue Panel & UIM)" },
+      { label: "Role", value: "Product, Architecture & Full-Stack Forge Build" },
+      { label: "Architecture", value: "Node.js 22 · UI Kit Native + Custom UIM" },
+      { label: "Security", value: "Zero External Backend · @forge/kvs Secrets" }
+    ],
+    sections: [
+      {
+        num: "01",
+        id: "problem-discovery",
+        title: "Problem Discovery",
+        subtitle: "What operational problem motivated the application?",
+        lead:
+          "Enterprises migrating from Jira Data Center to Jira Cloud frequently discover that years of Groovy-based ScriptRunner scripts — dynamic field rules, workflow gates, event listeners, and custom JQL — become their single biggest licensing, rewrite, and security-review bottleneck.",
+        blocks: [
+          {
+            label: "DC-to-Cloud Rewrite Friction",
+            body: "Server/DC Groovy scripts that call internal Java APIs do not port 1:1 to Jira Cloud. Teams struggle to separate truly essential automation patterns from legacy script sprawl."
+          },
+          {
+            label: "Data-Egress & Security Reviews",
+            body: "In regulated enterprises, third-party scripting apps that process issue payloads on external vendor servers trigger lengthy InfoSec, GDPR, and legal due diligence cycles."
+          },
+          {
+            label: "Fragmented Automation State",
+            body: "When listeners, scheduled jobs, validators, and issue panels operate without a shared metadata contract, teams suffer duplicate escalation comments, race conditions, and opaque failures."
+          },
+          {
+            label: "Unsafe Ad-Hoc Console Scripts",
+            body: "Admins still need a way to inspect Jira Expressions, run bulk hygiene playbooks, and reference API secrets — without exposing raw credentials to the browser or executing arbitrary unguarded mutations."
+          }
+        ]
+      },
+      {
+        num: "02",
+        id: "product-vision",
+        title: "Product Vision",
+        subtitle: "What experience did we want to create?",
+        lead:
+          "Prove that the 8 most valuable ScriptRunner patterns can be delivered cleanly, deterministically, and transparently on 100% native Atlassian Forge — with zero external servers and one unified issue-metadata backbone.",
+        highlights: [
+          "Unified Metadata Backbone: Connect every module through a single Jira issue entity property (`properties/showcase.meta`) storing `escalatedAt`, `closedAt`, `lastStalePingAt`, and `rootCauseSummary`.",
+          "Zero External Egress: Execute all triggers, JQL functions, playbooks, and secret interpolation strictly inside Atlassian Forge (`nodejs22.x`) and `@forge/kvs`.",
+          "Zero-Cold-Start Workflow Guardrails: Use declarative Jira Expressions for workflow validators and conditions so transitions evaluate instantly without waiting on serverless cold starts.",
+          "Transparent Observability: Give both Jira admins and issue users live visibility into rule readiness, UIM registration state, dry-run outcomes, and per-issue audit trails."
+        ]
+      },
+      {
+        num: "03",
+        id: "target-users",
+        title: "Target Users",
+        subtitle: "Who uses the product and what does each persona need?",
+        lead:
+          "The app addresses four personas across Jira Cloud administration, migration governance, and day-to-day delivery.",
+        personas: [
+          {
+            role: "Jira Administrators & Application Managers",
+            access: "Admin & Global Page",
+            need: "Register `jira:uiModifications` contexts per project/issue type, manage KVS automation rules, test Jira Expressions live, run dry-run playbooks, and store write-only secrets."
+          },
+          {
+            role: "Cloud Migration Leads & Solution Architects",
+            access: "Architecture & Audit Review",
+            need: "Map legacy Data Center ScriptRunner Groovy scripts onto native Forge primitives (`trigger`, `uiModifications`, `workflowValidator`, `jqlFunction`) with clear platform caveats."
+          },
+          {
+            role: "InfoSec & Compliance Reviewers",
+            access: "Manifest & Audit Inspection",
+            need: "Verify zero external egress, minimal OAuth scopes, write-only encrypted secret storage (`kvs.setSecret`), and auditable execution logs."
+          },
+          {
+            role: "Software Engineers & Delivery Leads",
+            access: "Issue View & JQL Search",
+            need: "See guided required-field prompts on Bug screens, understand why a transition is blocked via the ScriptForge Inspector panel, and query stale/linked issues in JQL."
+          }
+        ]
+      },
+      {
+        num: "04",
+        id: "requirements",
+        title: "Requirements",
+        subtitle: "Functional and non-functional requirements",
+        lead:
+          "Requirements focused on matching real-world ScriptRunner admin workflows while respecting Jira Cloud's asynchronous, event-driven security model.",
+        functional: [
+          "Idempotent Script Listeners (`avi:jira:updated:issue`, `created`, `commented`) that escalate `High`/`Highest` priority issues once by checking `showcase.meta.escalatedAt`.",
+          "Dynamic Field Behaviours (`jira:uiModifications`) requiring Root Cause / Description with helper guidance when `issueType == Bug`, plus configurable KVS field rules (`required`, `hidden`, `readOnly`, `defaultValue`, `helperText`).",
+          "Declarative Workflow Validators & Conditions (`require-resolution-note`, `require-showcase-meta-root-cause`, `require-assignee-condition`) plus async Post-Function (`stamp-closed-date`).",
+          "Daily Scheduled Job (`daily-stale-check`) + manual 'Run stale check now' trigger that skips issues pinged within 24 hours (`lastStalePingAt`).",
+          "4 Enhanced Search JQL functions: `showcaseStaleIssues(days)`, `issuesWithShowcaseMeta(field)`, `linkedIssuesOfQuery(subquery)`, and `subtasksOfQuery(subquery)`.",
+          "Interactive Script Console (`/rest/api/3/expression/eval` + sandbox-safe Admin Playbook DSL with dry-run) and write-only encrypted `@forge/kvs` Secrets Vault (`{{vault.SECRET_NAME}}`).",
+          "ScriptForge Inspector (`jira:issuePanel`) displaying live `showcase.meta`, validator readiness badges, inline `rootCauseSummary` editor, and per-issue audit history."
+        ],
+        nonFunctional: [
+          "Zero External Backend: No remote servers or external webhooks; 100% Atlassian Forge (`nodejs22.x`) + `@forge/kvs`.",
+          "Write-Only Secret Hygiene: Secret plaintext is never returned to browser resolvers; `{{vault.SECRET_NAME}}` interpolation runs strictly server-side.",
+          "Idempotency Under At-Least-Once Delivery: Listeners and scheduled jobs guard every mutation against entity property timestamps to prevent duplicate comments or loops.",
+          "Immutable Workflow Keys: Workflow validator, condition, and post-function module keys remain stable so live Jira workflows never break on upgrades.",
+          "Bounded JQL & Resilient Error Handling: JQL functions clamp day ranges (`1..90`) and cap returned IDs at 200; async post-functions catch and log all failures."
+        ]
+      },
+      {
+        num: "05",
+        id: "prioritisation",
+        title: "Prioritisation",
+        subtitle: "How MVP features were selected",
+        lead:
+          "Instead of chasing 100% Groovy parity, we prioritized the 8 enterprise ScriptRunner patterns that account for the vast majority of real Data Center migrations.",
+        tiers: [
+          {
+            tier: "P0 · Core Governance & Parity (Shipped)",
+            items: [
+              "Shared `properties/showcase.meta` data contract connecting all modules.",
+              "Idempotent High-Priority Listener (`trigger`) + Daily Stale Check (`scheduledTrigger`).",
+              "0ms Jira Expression Validators & Conditions + Async `stamp-closed-date` Post-Function.",
+              "Behaviours (`jira:uiModifications`) with admin UIM context registration."
+            ]
+          },
+          {
+            tier: "P1 · Admin Productivity & Trust (Shipped)",
+            items: [
+              "4 Enhanced Search JQL functions (`showcaseStaleIssues`, `issuesWithShowcaseMeta`, `linkedIssuesOfQuery`, `subtasksOfQuery`).",
+              "Interactive Jira Expression Evaluator + dry-run Admin Playbook Runner.",
+              "Write-only `@forge/kvs` Secrets Vault + ScriptForge Issue Inspector panel."
+            ]
+          },
+          {
+            tier: "P2 · Deliberately Deferred (Post-MVP)",
+            items: [
+              "Arbitrary user-submitted JavaScript execution (replaced intentionally by declarative Jira Expressions + a safe Playbook DSL for security).",
+              "Multi-project bulk UIM migration wizard and automated JQL performance telemetry dashboard."
+            ]
+          }
+        ]
+      },
+      {
+        num: "06",
+        id: "ux-decisions",
+        title: "UX Decisions",
+        subtitle: "Navigation, dashboards, and user workflows",
+        lead:
+          "Because ScriptRunner-style tools can quickly feel intimidating, we split the UX into native Jira surfaces that match how admins and end-users already work.",
+        blocks: [
+          {
+            label: "Dual Admin Entry Points (Global & Admin Page)",
+            body: "Exposed the Control & Status workbench on both `jira:globalPage` (left-sidebar Apps menu) and `jira:adminPage` (Jira Admin settings) using UI Kit `render: native` for fast, native Atlassian Design System rendering."
+          },
+          {
+            label: "8-Module Status & UIM Registration Hub",
+            body: "The overview table lists all 8 capabilities with live status badges, lets admins bind `jira:uiModifications` contexts to specific projects/issue types in two clicks, and provides a one-click 'Run stale check now' control."
+          },
+          {
+            label: "Contextual End-User Guidance (UIM + Inspector)",
+            body: "On Bug Create/Edit screens, `bug-field-behaviour` highlights required fields inline with helper text. Inside the issue view, the ScriptForge Inspector shows exact validator pass/fail readiness and lets users enter `rootCauseSummary` before clicking Transition."
+          },
+          {
+            label: "Safe-by-Default Console & Vault UX",
+            body: "The Script Console defaults to Dry-Run mode for bulk playbooks (`bulk_add_label`, `bulk_comment`, `stamp_meta`) so admins inspect affected issues first, while the Secrets Vault masks stored keys with write-only inputs."
+          }
+        ]
+      },
+      {
+        num: "07",
+        id: "technical-constraints",
+        title: "Technical Constraints",
+        subtitle: "Forge capabilities and Atlassian APIs",
+        lead:
+          "Replicating Data Center Groovy patterns on Jira Cloud Forge required designing explicitly around five real platform boundaries.",
+        constraints: [
+          {
+            constraint: "UIM Concurrency & Context Registration",
+            impact: "Jira Cloud allows up to 5 `jira:uiModifications` apps per `(project, issueType, viewType)` executing in non-deterministic async order, and contexts must be registered via `/rest/api/3/uiModifications`.",
+            mitigation: "Built an esbuild-bundled `@forge/jira-bridge` UIM client with targeted, idempotent field mutations and an in-app Admin UIM registration panel (`manage:jira-configuration`)."
+          },
+          {
+            constraint: "At-Least-Once Async Product Triggers",
+            impact: "Forge event triggers (`avi:jira:updated:issue`) run asynchronously and may fire more than once for the same change.",
+            mitigation: "Enforced strict idempotency checks against `properties/showcase.meta.escalatedAt` before posting escalation comments or mutating issue state."
+          },
+          {
+            constraint: "Non-Blocking Async Post-Functions",
+            impact: "Unlike Data Center synchronous post-functions, `jira:workflowPostFunction` runs after the transition commits and cannot roll back a transition on error.",
+            mitigation: "Moved all transition-blocking rules into 0ms declarative Jira Expression validators/conditions, and wrapped async post-functions in structured audit logging."
+          },
+          {
+            constraint: "JQL Timeouts, ID Caps & Immutable Keys",
+            impact: "Forge `jira:jqlFunction` handlers face a 55s timeout and Jira JQL ID list caps; renaming workflow module keys breaks existing workflows; Forge caps apps at 5 `scheduledTrigger` modules.",
+            mitigation: "Clamped `days` (`1..90`), bounded JQL resolution to 200 issue IDs in `src/jql.js`, locked all workflow module keys as immutable, and multiplexed custom cron jobs through a single `daily-stale-check` trigger."
+          }
+        ]
+      },
+      {
+        num: "08",
+        id: "validation",
+        title: "Validation",
+        subtitle: "Testing, feedback, and iterations",
+        lead:
+          "Because multi-module Forge apps touch live Jira workflows, we validated every handler with mocked unit tests, manifest linting, a standalone Atlassian Design System preview harness, and live Jira Cloud deployment.",
+        blocks: [
+          {
+            label: "Automated Unit Tests & Manifest Linting",
+            body: "Implemented 13 unit tests (`tests/handlers.test.js`) using Node's built-in test runner mocking `@forge/api` and `@forge/kvs`, paired with `npm run lint` (`forge lint`) to catch manifest and scope issues pre-deploy."
+          },
+          {
+            label: "Standalone ADS Preview Harness",
+            body: "Built `preview/index.html` simulating all 5 core surfaces (Admin Overview, Bug Create UIM Modal, Workflow Validator + Inspector Panel, JQL Stale Issues Navigator, and Script Console + Secrets Vault) at `1440×900` with zero console errors."
+          },
+          {
+            label: "Key Iteration 1 — Playbook DSL Over Raw Eval",
+            body: "Security review of a free-form Script Console highlighted the risk of arbitrary server-side code execution. We iterated to a live Jira Expression evaluator (`/rest/api/3/expression/eval`) plus a constrained, dry-run-first Playbook DSL."
+          },
+          {
+            label: "Key Iteration 2 — Issue Inspector Readiness Badges",
+            body: "Early testing showed end-users were surprised when a workflow validator blocked closure. Adding the ScriptForge Inspector panel with live readiness badges and inline `rootCauseSummary` editing eliminated transition friction."
+          }
+        ]
+      },
+      {
+        num: "09",
+        id: "roadmap",
+        title: "Roadmap",
+        subtitle: "Future improvements",
+        lead:
+          "With all 8 core ScriptRunner capability patterns verified on `forgeshowcase.atlassian.net`, the roadmap focuses on enterprise-scale rule governance and migration tooling.",
+        phases: [
+          {
+            horizon: "Now / Near-Term",
+            items: [
+              "Export/Import KVS automation rules and UIM behaviour definitions as version-controlled JSON snapshots for Sandbox → Production promotion.",
+              "Granular admin audit log filtering by module, issue key, and execution outcome."
+            ]
+          },
+          {
+            horizon: "Next / Mid-Term",
+            items: [
+              "Bulk UIM context manager to apply or audit field behaviours across dozens of company-managed projects simultaneously.",
+              "Expanded Playbook DSL actions (e.g., conditional field sync, linked-issue transition, and scheduled JQL digest summaries)."
+            ]
+          },
+          {
+            horizon: "Later / Long-Term",
+            items: [
+              "Data Center Groovy-to-Forge migration helper mapping common ScriptRunner snippets directly to ready-to-use Forge expressions and rule templates.",
+              "Forge SQL / entity indexing optimizations for >10k-issue JQL subqueries."
+            ]
+          }
+        ]
+      },
+      {
+        num: "10",
+        id: "success-metrics",
+        title: "Success Metrics",
+        subtitle: "How product success is measured",
+        lead:
+          "Success is evaluated on security approval speed, migration cost avoidance, workflow reliability, and admin self-sufficiency.",
+        metrics: [
+          {
+            category: "Security & Compliance",
+            metric: "0 External Egress Calls",
+            target: "100% Runs-on-Atlassian Forge execution with zero plaintext secret exposure and minimal scoped permissions."
+          },
+          {
+            category: "Migration Parity",
+            metric: "8 Core Patterns Covered",
+            target: "Replace 70–85% of typical enterprise DC ScriptRunner use cases (listeners, behaviours, validators, JQL, cron) natively on Forge."
+          },
+          {
+            category: "Workflow Reliability",
+            metric: "0ms Validator Cold Start",
+            target: "100% deterministic Jira Expression guardrails and zero duplicate escalation comments under at-least-once trigger delivery."
+          },
+          {
+            category: "Admin Velocity",
+            metric: "100% Dry-Run Before Bulk Write",
+            target: "Admins validate Jira Expressions and preview affected issues in Dry-Run mode before executing any bulk playbook."
+          }
+        ]
+      }
+    ],
+    i18n: {
+      de: {
+        badge: "FALLSTUDIE 02 · JIRA CLOUD · ZERO-EGRESS FORGE",
+        title: "ScriptRunner-Lite für Jira Cloud",
+        shortDesc:
+          "Umsetzung von 8 zentralen ScriptRunner-Funktionen — Listener, Behaviours (UIM), Workflow-Validatoren, Post-Functions, Scheduled Jobs, Enhanced JQL, Script Console und verschlüsseltem KVS-Vault — 100 % nativ auf Atlassian Forge.",
+        tagline:
+          "Geschäftskritische Jira-Automatisierung, dynamische Feldregeln und Workflow-Guardrails innerhalb von Atlassians Sicherheitsgrenze ohne externen Datenabfluss.",
+        readingTime: "9 Min. Lesezeit",
+        role: "Product Manager, Solution Architect & Forge-Entwickler",
+        timeline: "Migrations-Discovery → Production Showcase (forgeshowcase.atlassian.net)",
+        screenshotCaption:
+          "ScriptRunner-Lite Admin Control & Status Dashboard mit Live-UIM-Registrierungsbereich, 8-Modul-Forge-Inventar und manuellem Stale-Check.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud (Admin, Global, Issue Panel & UIM)" },
+          { label: "Rolle", value: "Produkt, Architektur & Full-Stack Forge-Build" },
+          { label: "Architektur", value: "Node.js 22 · UI Kit Native + Custom UIM" },
+          { label: "Sicherheit", value: "Kein externes Backend · @forge/kvs Secrets" }
+        ],
+        sections: [
+          {
+            num: "01",
+            id: "problem-discovery",
+            title: "Problem Discovery",
+            subtitle: "Welches operative Problem hat die Anwendung motiviert?",
+            lead:
+              "Unternehmen, die von Jira Data Center zu Jira Cloud migrieren, stoßen bei jahrelang gewachsenen Groovy-ScriptRunner-Skripten — dynamischen Feldregeln, Workflow-Gates, Listenern und Custom-JQL — schnell auf Lizenz-, Rewrite- und Sicherheits-Engpässe.",
+            blocks: [
+              {
+                label: "DC-zu-Cloud-Migrationshürde",
+                body: "Server-/DC-Groovy-Skripte mit internen Java-APIs lassen sich nicht 1:1 nach Jira Cloud übernehmen. Teams müssen geschäftskritische Muster sauber von historischem Skript-Wildwuchs trennen."
+              },
+              {
+                label: "Datenabfluss- & Sicherheitsprüfungen",
+                body: "In regulierten Unternehmen lösen Drittanbieter-Scripting-Apps, die Issue-Daten auf externen Servern verarbeiten, langwierige InfoSec-, DSGVO- und Legal-Reviews aus."
+              },
+              {
+                label: "Fragmentierter Automatisierungsstatus",
+                body: "Ohne gemeinsamen Metadaten-Vertrag zwischen Listenern, Cron-Jobs, Validatoren und Issue-Panels entstehen doppelte Eskalationskommentare, Race Conditions und schwer nachvollziehbare Fehler."
+              },
+              {
+                label: "Riskante Ad-hoc-Konsolenskripte",
+                body: "Admins brauchen Werkzeuge für Jira-Expression-Tests, Bulk-Playbooks und API-Secrets – ohne Klartext-Zugangsdaten im Browser oder ungeschützte Massenänderungen."
+              }
+            ]
+          },
+          {
+            num: "02",
+            id: "product-vision",
+            title: "Produktvision",
+            subtitle: "Welches Nutzungserlebnis sollte entstehen?",
+            lead:
+              "Beweisen, dass die 8 wichtigsten ScriptRunner-Muster sauber, deterministisch und transparent zu 100 % nativ auf Atlassian Forge laufen – ohne externe Server und über ein einheitliches Issue-Metadatenmodell.",
+            highlights: [
+              "Einheitliches Metadaten-Backbone: Alle Module greifen auf eine gemeinsame Jira Entity Property (`properties/showcase.meta`) mit `escalatedAt`, `closedAt`, `lastStalePingAt` und `rootCauseSummary` zu.",
+              "Zero External Egress: Alle Trigger, JQL-Funktionen, Playbooks und Secret-Auflösungen laufen strikt in Atlassian Forge (`nodejs22.x`) und `@forge/kvs`.",
+              "0-ms-Workflow-Guardrails: Deklarative Jira Expressions für Validatoren und Bedingungen werten Statusübergänge sofort ohne Serverless-Kaltstart aus.",
+              "Volle Transparenz: Admins und Nutzer sehen Live-Regelstatus, UIM-Registrierung, Dry-Run-Ergebnisse und Issue-bezogene Audit-Trails."
+            ]
+          },
+          {
+            num: "03",
+            id: "target-users",
+            title: "Zielgruppen",
+            subtitle: "Wer nutzt das Produkt und welche Anforderungen hat jede Rolle?",
+            lead:
+              "Die Anwendung bedient vier zentrale Rollen zwischen Jira-Cloud-Administration, Migrations-Governance und täglicher Delivery.",
+            personas: [
+              {
+                role: "Jira-Administratoren & Application Manager",
+                access: "Admin & Global Page",
+                need: "`jira:uiModifications`-Kontexte pro Projekt/Vorgangstyp registrieren, KVS-Regeln pflegen, Jira Expressions live testen, Dry-Run-Playbooks starten und Write-Only-Secrets verwalten."
+              },
+              {
+                role: "Cloud Migration Leads & Solution Architects",
+                access: "Architektur- & Audit-Review",
+                need: "Bestehende Data-Center-Groovy-Skripte auf native Forge-Bausteine (`trigger`, `uiModifications`, `workflowValidator`, `jqlFunction`) mit klaren Plattformgrenzen abbilden."
+              },
+              {
+                role: "InfoSec & Compliance Reviewer",
+                access: "Manifest- & Audit-Prüfung",
+                need: "Kein externer Datenabfluss, minimale OAuth-Scopes, verschlüsselte Write-Only-Secrets (`kvs.setSecret`) und lückenlose Ausführungsprotokolle verifizieren."
+              },
+              {
+                role: "Entwickler & Delivery Leads",
+                access: "Issue View & JQL-Suche",
+                need: "Geführte Pflichtfeld-Hinweise bei Bugs erhalten, blockierte Übergänge im ScriptForge Inspector direkt verstehen und Stale-/Linked-Issues per JQL abfragen."
+              }
+            ]
+          },
+          {
+            num: "04",
+            id: "requirements",
+            title: "Anforderungen",
+            subtitle: "Funktionale und nicht-funktionale Anforderungen",
+            lead:
+              "Die Anforderungen spiegeln reale Enterprise-ScriptRunner-Workflows wider und respektieren gleichzeitig das asynchrone Sicherheitsmodell von Jira Cloud.",
+            functional: [
+              "Idempotente Script Listener (`avi:jira:updated:issue`, `created`, `commented`), die `High`/`Highest`-Tickets genau einmal eskalieren (`showcase.meta.escalatedAt`).",
+              "Dynamische Feld-Behaviours (`jira:uiModifications`), die bei `issueType == Bug` Root Cause / Beschreibung erzwingen, plus KVS-Feldregeln (`required`, `hidden`, `readOnly`, `defaultValue`, `helperText`).",
+              "Deklarative Workflow-Validatoren & -Bedingungen (`require-resolution-note`, `require-showcase-meta-root-cause`, `require-assignee-condition`) sowie asynchrone Post-Function (`stamp-closed-date`).",
+              "Täglicher Scheduled Job (`daily-stale-check`) samt manuellem 'Run stale check now'-Button mit 24-Stunden-Cooldown (`lastStalePingAt`).",
+              "4 Enhanced-Search-JQL-Funktionen: `showcaseStaleIssues(days)`, `issuesWithShowcaseMeta(field)`, `linkedIssuesOfQuery(subquery)` und `subtasksOfQuery(subquery)`.",
+              "Interaktive Script Console (`/rest/api/3/expression/eval` + sichere Admin-Playbook-DSL mit Dry-Run) und verschlüsselter Write-Only-Secrets-Vault (`{{vault.SECRET_NAME}}`).",
+              "ScriptForge Inspector (`jira:issuePanel`) mit Live-`showcase.meta`, Validator-Status-Badges, Inline-`rootCauseSummary`-Editor und Issue-Audit-Log."
+            ],
+            nonFunctional: [
+              "Kein externes Backend: Keine Drittserver oder externen Webhooks; 100 % Atlassian Forge (`nodejs22.x`) + `@forge/kvs`.",
+              "Write-Only-Secret-Hygiene: Klartext-Secrets verlassen niemals den Server; `{{vault.SECRET_NAME}}` wird ausschließlich serverseitig aufgelöst.",
+              "Idempotenz bei At-Least-Once-Zustellung: Listener und Cron-Jobs prüfen Zeitstempel in Entity Properties gegen doppelte Kommentare oder Endlosschleifen.",
+              "Unveränderliche Modul-Keys: Workflow-Keys bleiben stabil, damit aktive Jira-Workflows bei Upgrades nie brechen.",
+              "Begrenzte JQL & fehlertolerante Post-Functions: JQL begrenzt Zeiträume (`1..90`) und max. 200 Issue-IDs; Post-Function-Fehler werden abgefangen und protokolliert."
+            ]
+          },
+          {
+            num: "05",
+            id: "prioritisation",
+            title: "Priorisierung",
+            subtitle: "Wie die MVP-Funktionen ausgewählt wurden",
+            lead:
+              "Statt 100 % Groovy-Parität anzustreben, priorisierten wir die 8 Enterprise-Muster, die den Großteil realer Data-Center-Migrationen abdecken.",
+            tiers: [
+              {
+                tier: "P0 · Kern-Governance & Parität (Umgesetzt)",
+                items: [
+                  "Gemeinsamer `properties/showcase.meta`-Vertrag über alle Module.",
+                  "Idempotenter High-Priority-Listener (`trigger`) + täglicher Stale-Check (`scheduledTrigger`).",
+                  "0-ms-Jira-Expression-Validatoren/-Bedingungen + asynchrone `stamp-closed-date`-Post-Function.",
+                  "Behaviours (`jira:uiModifications`) samt Admin-UIM-Registrierung."
+                ]
+              },
+              {
+                tier: "P1 · Admin-Produktivität & Vertrauen (Umgesetzt)",
+                items: [
+                  "4 Enhanced-Search-JQL-Funktionen (`showcaseStaleIssues`, `issuesWithShowcaseMeta`, `linkedIssuesOfQuery`, `subtasksOfQuery`).",
+                  "Interaktiver Jira-Expression-Evaluator + Dry-Run Admin Playbook Runner.",
+                  "Verschlüsselter Write-Only-Secrets-Vault + ScriptForge Issue Inspector."
+                ]
+              },
+              {
+                tier: "P2 · Bewusst verschoben (Post-MVP)",
+                items: [
+                  "Freie JavaScript-Ausführung (bewusst aus Sicherheitsgründen durch Jira Expressions + sichere Playbook-DSL ersetzt).",
+                  "Projektübergreifender Bulk-UIM-Assistent und JQL-Performance-Telemetrie."
+                ]
+              }
+            ]
+          },
+          {
+            num: "06",
+            id: "ux-decisions",
+            title: "UX-Entscheidungen",
+            subtitle: "Navigation, Dashboards und Workflows",
+            lead:
+              "Um komplexe Automatisierung zugänglich zu halten, wurden alle Oberflächen nativ in bestehende Jira-Arbeitsabläufe integriert.",
+            blocks: [
+              {
+                label: "Zwei Admin-Einstiege (Global & Admin Page)",
+                body: "Die Steuerzentrale ist sowohl über `jira:globalPage` (Apps-Menü) als auch `jira:adminPage` (Jira-Admin) mit UI Kit `render: native` im nativen Atlassian Design System erreichbar."
+              },
+              {
+                label: "8-Modul-Status & UIM-Registrierung",
+                body: "Die Übersicht zeigt alle 8 Module mit Live-Status, erlaubt die 2-Klick-Registrierung von UIM-Kontexten pro Projekt/Vorgangstyp und bietet einen direkten 'Run stale check now'-Auslöser."
+              },
+              {
+                label: "Kontextuelle Nutzerführung (UIM + Inspector)",
+                body: "Auf Bug-Masken hebt `bug-field-behaviour` Pflichtfelder mit Hilfetexten hervor; im Vorgang zeigt der ScriptForge Inspector live die Validator-Bereitschaft samt Inline-Editor für `rootCauseSummary`."
+              },
+              {
+                label: "Safe-by-Default Konsole & Vault",
+                body: "Bulk-Playbooks starten standardmäßig im Dry-Run-Modus zur Vorschau betroffener Vorgänge, während der Secrets Vault gespeicherte Schlüssel strikt schreibgeschützt maskiert."
+              }
+            ]
+          },
+          {
+            num: "07",
+            id: "technical-constraints",
+            title: "Technische Rahmenbedingungen",
+            subtitle: "Forge-Fähigkeiten und Atlassian-APIs",
+            lead:
+              "Die Umsetzung klassischer Data-Center-Muster auf Jira Cloud Forge erforderte klare Architekturentscheidungen rund um fünf Plattformgrenzen.",
+            constraints: [
+              {
+                constraint: "UIM-Parallelität & Kontext-Registrierung",
+                impact: "Jira Cloud erlaubt bis zu 5 `jira:uiModifications`-Apps pro `(project, issueType, viewType)` in nicht-deterministischer Reihenfolge, und Kontexte müssen per `/rest/api/3/uiModifications` registriert werden.",
+                mitigation: "Gezielter, idempotenter UIM-Client (`@forge/jira-bridge`, esbuild-Bundle) plus integriertes Admin-Registrierungs-Panel (`manage:jira-configuration`)."
+              },
+              {
+                constraint: "Asynchrone At-Least-Once-Trigger",
+                impact: "Forge-Event-Trigger (`avi:jira:updated:issue`) laufen asynchron und können mehrfach für dasselbe Ereignis feuern.",
+                mitigation: "Strikte Idempotenz-Prüfung über `properties/showcase.meta.escalatedAt` vor jedem Eskalationskommentar oder Schreibvorgang."
+              },
+              {
+                constraint: "Nicht-blockierende Post-Functions",
+                impact: "`jira:workflowPostFunction` läuft erst nach Commit des Statusübergangs und kann Übergänge bei Fehlern nicht zurückrollen.",
+                mitigation: "Alle blockierenden Prüfungen in 0-ms-Jira-Expression-Validatoren verlagert und Post-Function-Fehler sauber im Audit-Stream protokolliert."
+              },
+              {
+                constraint: "JQL-Timeouts, ID-Limits & feste Keys",
+                impact: "55-Sekunden-Limit und ID-Obergrenzen bei `jira:jqlFunction`, max. 5 `scheduledTrigger` pro App und unveränderliche Workflow-Modul-Keys.",
+                mitigation: "Begrenzung auf `1..90` Tage und max. 200 Issue-IDs in `src/jql.js`, feste Workflow-Keys und Bündelung geplanter Jobs im zentralen `daily-stale-check`-Trigger."
+              }
+            ]
+          },
+          {
+            num: "08",
+            id: "validation",
+            title: "Validierung",
+            subtitle: "Testing, Feedback und Iterationen",
+            lead:
+              "Die Validierung kombinierte gemockte Unit-Tests, Manifest-Linting, eine lokale Atlassian-Design-System-Vorschau und den Live-Betrieb auf Jira Cloud.",
+            blocks: [
+              {
+                label: "Unit-Tests & Manifest-Linting",
+                body: "13 Unit-Tests (`tests/handlers.test.js`) mit Nodes Test-Runner und Mocks für `@forge/api` und `@forge/kvs`, ergänzt durch `npm run lint` (`forge lint`)."
+              },
+              {
+                label: "Eigenständiger ADS-Preview-Harness",
+                body: "`preview/index.html` simuliert alle 5 Hauptansichten (Admin-Übersicht, Bug-Create-UIM, Validator + Inspector, JQL-Navigator, Console + Vault) bei `1440×900` ohne Konsolenfehler."
+              },
+              {
+                label: "Iteration 1 — Playbook-DSL statt freiem Eval",
+                body: "Aus Sicherheitsgründen wurde freie Code-Ausführung durch einen Live-Jira-Expression-Evaluator (`/rest/api/3/expression/eval`) plus eine kontrollierte Dry-Run-Playbook-DSL ersetzt."
+              },
+              {
+                label: "Iteration 2 — Inspector-Readiness-Badges",
+                body: "Frühe Tests zeigten Überraschung bei blockierten Übergängen. Live-Status-Badges und Inline-`rootCauseSummary`-Bearbeitung im Issue-Panel lösten diese Reibung sofort."
+              }
+            ]
+          },
+          {
+            num: "09",
+            id: "roadmap",
+            title: "Roadmap",
+            subtitle: "Zukünftige Erweiterungen",
+            lead:
+              "Nach erfolgreicher Validierung aller 8 Kernmodule auf `forgeshowcase.atlassian.net` liegt der Fokus auf Enterprise-Governance und Migrationshilfen.",
+            phases: [
+              {
+                horizon: "Kurzfristig (Now)",
+                items: [
+                  "JSON-Export/-Import von KVS-Regeln und UIM-Definitionen für saubere Sandbox-zu-Produktion-Deployments.",
+                  "Granulare Filterung des Admin-Audit-Logs nach Modul, Issue-Key und Ergebnis."
+                ]
+              },
+              {
+                horizon: "Mittelfristig (Next)",
+                items: [
+                  "Bulk-UIM-Kontextmanager für die gleichzeitige Pflege dutzender Projekte.",
+                  "Erweiterte Playbook-Aktionen (bedingter Feldsync, Linked-Issue-Übergänge, geplante JQL-Digests)."
+                ]
+              },
+              {
+                horizon: "Langfristig (Later)",
+                items: [
+                  "Groovy-zu-Forge-Migrationsassistent zur Zuordnung klassischer ScriptRunner-Snippets zu nativen Forge-Templates.",
+                  "Forge-SQL-/Index-Optimierungen für JQL-Subqueries über >10.000 Vorgänge."
+                ]
+              }
+            ]
+          },
+          {
+            num: "10",
+            id: "success-metrics",
+            title: "Erfolgsmetriken",
+            subtitle: "Wie Produkterfolg gemessen wird",
+            lead:
+              "Der Erfolg misst sich an schneller Sicherheitsfreigabe, Migrations-Kosteneinsparung, Workflow-Stabilität und Admin-Souveränität.",
+            metrics: [
+              {
+                category: "Sicherheit & Compliance",
+                metric: "0 externe Egress-Aufrufe",
+                target: "100 % Runs-on-Atlassian Forge-Ausführung ohne Klartext-Secrets und mit minimalen Scopes."
+              },
+              {
+                category: "Migrations-Abdeckung",
+                metric: "8 Kernmuster abgedeckt",
+                target: "Ersetzt 70–85 % typischer Enterprise-DC-ScriptRunner-Anwendungsfälle nativ auf Forge."
+              },
+              {
+                category: "Workflow-Zuverlässigkeit",
+                metric: "0 ms Validator-Kaltstart",
+                target: "100 % deterministische Jira-Expression-Gates und 0 doppelte Eskalationskommentare."
+              },
+              {
+                category: "Admin-Sicherheit",
+                metric: "100 % Dry-Run vor Bulk-Write",
+                target: "Admins prüfen Expressions und betroffene Issues im Dry-Run vor jeder Massenaktion."
+              }
+            ]
+          }
+        ]
+      },
+      it: {
+        badge: "CASE STUDY 02 · JIRA CLOUD · ZERO-EGRESS FORGE",
+        title: "ScriptRunner-Lite per Jira Cloud",
+        shortDesc:
+          "Riproduzione di 8 capacità chiave di ScriptRunner — Listener, Behaviour (UIM), Workflow Validator, Post-Function, Scheduled Job, Enhanced JQL, Script Console e Vault cifrato KVS — 100% nativamente su Atlassian Forge.",
+        tagline:
+          "Mantenere automazioni Jira critiche, regole dinamiche sui campi e guardrail di workflow dentro il perimetro di sicurezza Atlassian con zero egress esterno.",
+        readingTime: "9 min di lettura",
+        role: "Product Manager, Solution Architect & Sviluppatore Forge",
+        timeline: "Migration Discovery → Production Showcase (forgeshowcase.atlassian.net)",
+        screenshotCaption:
+          "Dashboard Admin Control & Status di ScriptRunner-Lite con stato registrazione UIM, inventario degli 8 moduli Forge e controllo manuale stale-check.",
+        telemetry: [
+          { label: "Piattaforma", value: "Jira Cloud (Admin, Global, Issue Panel & UIM)" },
+          { label: "Ruolo", value: "Prodotto, Architettura & Sviluppo Full-Stack Forge" },
+          { label: "Architettura", value: "Node.js 22 · UI Kit Native + Custom UIM" },
+          { label: "Sicurezza", value: "Zero Backend Esterni · @forge/kvs Secrets" }
+        ],
+        sections: [
+          {
+            num: "01",
+            id: "problem-discovery",
+            title: "Problem Discovery",
+            subtitle: "Quale problema operativo ha motivato l'applicazione?",
+            lead:
+              "Le aziende che migrano da Jira Data Center a Jira Cloud scoprono spesso che anni di script Groovy su ScriptRunner — regole dinamiche sui campi, validatori di workflow, listener e funzioni JQL — diventano il principale collo di bottiglia per licenze, riscritture e sicurezza.",
+            blocks: [
+              {
+                label: "Attrito nella Migrazione DC → Cloud",
+                body: "Gli script Groovy su Data Center che invocano API Java interne non migrano 1:1 su Jira Cloud. I team faticano a distinguere le automazioni essenziali dagli script storici ridondanti."
+              },
+              {
+                label: "Egress Dati e Verifiche InfoSec",
+                body: "In contesti regolamentati, le app di scripting di terze parti che elaborano payload Jira su server esterni attivano lunghe revisioni InfoSec, GDPR e legali."
+              },
+              {
+                label: "Stato di Automazione Frammentato",
+                body: "Senza un contratto metadati condiviso tra listener, job schedulati, validatori e pannelli issue, emergono commenti di escalation duplicati, race condition ed errori opachi."
+              },
+              {
+                label: "Console Ad-Hoc Poco Sicure",
+                body: "Gli admin hanno bisogno di valutare Jira Expressions, lanciare playbook di manutenzione e usare segreti API senza esporre credenziali al browser o eseguire scritture non controllate."
+              }
+            ]
+          },
+          {
+            num: "02",
+            id: "product-vision",
+            title: "Product Vision",
+            subtitle: "Che esperienza volevamo creare?",
+            lead:
+              "Dimostrare che gli 8 pattern ScriptRunner più preziosi possono essere realizzati in modo pulito, deterministico e trasparente al 100% su Atlassian Forge nativo — con zero server esterni e un unico livello metadati condiviso.",
+            highlights: [
+              "Backbone Metadati Unificato: Collega ogni modulo tramite una sola Issue Entity Property (`properties/showcase.meta`) con `escalatedAt`, `closedAt`, `lastStalePingAt` e `rootCauseSummary`.",
+              "Zero Egress Esterno: Trigger, funzioni JQL, playbook e interpolazione segreti girano interamente in Atlassian Forge (`nodejs22.x`) e `@forge/kvs`.",
+              "Guardrail Workflow a 0 ms: Jira Expressions dichiarative per validatori e condizioni valutano le transizioni istantaneamente senza cold start.",
+              "Osservabilità Trasparente: Offre ad admin e utenti finali stato live dei moduli, registrazione UIM, anteprime Dry-Run e audit trail per singola issue."
+            ]
+          },
+          {
+            num: "03",
+            id: "target-users",
+            title: "Utenti Target",
+            subtitle: "Chi utilizza il prodotto e di cosa ha bisogno ogni ruolo?",
+            lead:
+              "L'applicazione risponde alle esigenze di quattro personas tra amministrazione Jira Cloud, governance di migrazione e delivery quotidiano.",
+            personas: [
+              {
+                role: "Amministratori Jira & Application Manager",
+                access: "Admin & Global Page",
+                need: "Registrare contesti `jira:uiModifications` per progetto/tipo issue, gestire regole KVS, testare Jira Expressions live, lanciare playbook Dry-Run e gestire segreti write-only."
+              },
+              {
+                role: "Cloud Migration Lead & Solution Architect",
+                access: "Review Architetturale & Audit",
+                need: "Mappare gli script Groovy Data Center su primitive native Forge (`trigger`, `uiModifications`, `workflowValidator`, `jqlFunction`) con vincoli chiari."
+              },
+              {
+                role: "Reviewer InfoSec & Compliance",
+                access: "Verifica Manifest & Audit",
+                need: "Verificare zero egress esterno, scope OAuth minimi, archiviazione cifrata write-only (`kvs.setSecret`) e log di esecuzione verificabili."
+              },
+              {
+                role: "Ingegneri Software & Delivery Lead",
+                access: "Vista Issue & Ricerca JQL",
+                need: "Ricevere indicazioni chiare sui campi obbligatori nei Bug, capire subito eventuali blocchi di transizione dallo ScriptForge Inspector ed eseguire query JQL avanzate."
+              }
+            ]
+          },
+          {
+            num: "04",
+            id: "requirements",
+            title: "Requisiti",
+            subtitle: "Requisiti funzionali e non funzionali",
+            lead:
+              "I requisiti coprono i reali flussi di lavoro ScriptRunner nel pieno rispetto del modello asincrono e di sicurezza di Jira Cloud.",
+            functional: [
+              "Script Listener idempotenti (`avi:jira:updated:issue`, `created`, `commented`) che gestiscono escalation `High`/`Highest` una sola volta verificando `showcase.meta.escalatedAt`.",
+              "Behaviour dinamici sui campi (`jira:uiModifications`) che richiedono Root Cause / Descrizione per i Bug, più regole KVS configurabili (`required`, `hidden`, `readOnly`, `defaultValue`, `helperText`).",
+              "Validatori e Condizioni dichiarative (`require-resolution-note`, `require-showcase-meta-root-cause`, `require-assignee-condition`) + Post-Function asincrona (`stamp-closed-date`).",
+              "Scheduled Job giornaliero (`daily-stale-check`) + pulsante manuale 'Run stale check now' con cooldown di 24 ore (`lastStalePingAt`).",
+              "4 funzioni Enhanced Search JQL: `showcaseStaleIssues(days)`, `issuesWithShowcaseMeta(field)`, `linkedIssuesOfQuery(subquery)` e `subtasksOfQuery(subquery)`.",
+              "Script Console interattiva (`/rest/api/3/expression/eval` + Playbook DSL sicura con Dry-Run) e Vault cifrato write-only su `@forge/kvs` (`{{vault.SECRET_NAME}}`).",
+              "ScriptForge Inspector (`jira:issuePanel`) con `showcase.meta` live, badge di prontezza validatori, editor inline `rootCauseSummary` e audit log issue."
+            ],
+            nonFunctional: [
+              "Zero Backend Esterni: Nessun server remoto o webhook esterno; 100% Atlassian Forge (`nodejs22.x`) + `@forge/kvs`.",
+              "Igiene Segreti Write-Only: Il testo in chiaro non viene mai restituito al browser; `{{vault.SECRET_NAME}}` è risolto solo lato server.",
+              "Idempotenza su Consegna At-Least-Once: Listener e job verificano i timestamp sulle entity properties evitando commenti duplicati o loop.",
+              "Chiavi Workflow Immutabili: Le chiavi di validatori, condizioni e post-function restano stabili per non rompere i workflow Jira negli upgrade.",
+              "JQL Delimitata & Gestione Errori: Le funzioni JQL limitano i giorni (`1..90`) e max 200 ID issue; gli errori delle post-function sono catturati e registrati."
+            ]
+          },
+          {
+            num: "05",
+            id: "prioritisation",
+            title: "Prioritizzazione",
+            subtitle: "Come sono state selezionate le funzionalità MVP",
+            lead:
+              "Invece di inseguire il 100% di parità Groovy, abbiamo prioritizzato gli 8 pattern enterprise che coprono la grande maggioranza delle migrazioni Data Center.",
+            tiers: [
+              {
+                tier: "P0 · Governance Core & Parità (Rilasciato)",
+                items: [
+                  "Contratto dati condiviso `properties/showcase.meta` tra tutti i moduli.",
+                  "Listener idempotente alta priorità (`trigger`) + Stale Check giornaliero (`scheduledTrigger`).",
+                  "Validatori e Condizioni Jira Expression a 0 ms + Post-Function asincrona `stamp-closed-date`.",
+                  "Behaviours (`jira:uiModifications`) con registrazione contesti da Admin UI."
+                ]
+              },
+              {
+                tier: "P1 · Produttività Admin & Fiducia (Rilasciato)",
+                items: [
+                  "4 funzioni JQL Enhanced Search (`showcaseStaleIssues`, `issuesWithShowcaseMeta`, `linkedIssuesOfQuery`, `subtasksOfQuery`).",
+                  "Valutatore Jira Expressions interattivo + Admin Playbook Runner con Dry-Run.",
+                  "Vault Segreti write-only `@forge/kvs` + pannello ScriptForge Inspector."
+                ]
+              },
+              {
+                tier: "P2 · Rimandato Consapevolmente (Post-MVP)",
+                items: [
+                  "Esecuzione arbitraria di JavaScript lato server (sostituita intenzionalmente da Jira Expressions + Playbook DSL sicura).",
+                  "Wizard UIM multi-progetto e dashboard telemetria performance JQL."
+                ]
+              }
+            ]
+          },
+          {
+            num: "06",
+            id: "ux-decisions",
+            title: "Decisioni UX",
+            subtitle: "Navigazione, dashboard e flussi utente",
+            lead:
+              "Per rendere intuitiva l'automazione avanzata, ogni flusso è integrato nelle superfici native Jira usate quotidianamente da admin e team.",
+            blocks: [
+              {
+                label: "Doppio Accesso Admin (Global & Admin Page)",
+                body: "La console di controllo è accessibile sia da `jira:globalPage` (menu Apps laterale) sia da `jira:adminPage` (impostazioni Jira Admin) con UI Kit `render: native`."
+              },
+              {
+                label: "Hub Stato 8 Moduli & Registrazione UIM",
+                body: "La vista principale elenca tutti gli 8 moduli con badge live, consente di registrare contesti UIM in due clic e offre l'azione immediata 'Run stale check now'."
+              },
+              {
+                label: "Guida Contestuale per Utenti (UIM + Inspector)",
+                body: "Nei modali Bug, `bug-field-behaviour` evidenzia i campi obbligatori con testo guida; nella vista issue lo ScriptForge Inspector mostra i requisiti dei validatori e l'editor inline `rootCauseSummary`."
+              },
+              {
+                label: "Console & Vault Safe-by-Default",
+                body: "I playbook bulk partono in modalità Dry-Run per ispezionare prima le issue impattate, mentre il Secrets Vault maschera i segreti in modalità esclusivamente write-only."
+              }
+            ]
+          },
+          {
+            num: "07",
+            id: "technical-constraints",
+            title: "Vincoli Tecnici",
+            subtitle: "Capacità Forge e API Atlassian",
+            lead:
+              "Replicare i pattern Groovy di Data Center su Jira Cloud Forge ha richiesto scelte architetturali esplicite attorno a cinque limiti della piattaforma.",
+            constraints: [
+              {
+                constraint: "Concorrenza UIM & Registrazione Contesti",
+                impact: "Jira Cloud consente fino a 5 app `jira:uiModifications` per `(project, issueType, viewType)` in ordine asincrono non deterministico e richiede registrazione via `/rest/api/3/uiModifications`.",
+                mitigation: "Client UIM `@forge/jira-bridge` compilato con esbuild, mutazioni mirate e idempotenti e pannello Admin integrato (`manage:jira-configuration`)."
+              },
+              {
+                constraint: "Trigger Asincroni At-Least-Once",
+                impact: "I trigger Forge (`avi:jira:updated:issue`) vengono eseguiti in modo asincrono e possono attivarsi più di una volta sullo stesso evento.",
+                mitigation: "Controlli rigorosi di idempotenza su `properties/showcase.meta.escalatedAt` prima di aggiungere commenti o modificare lo stato."
+              },
+              {
+                constraint: "Post-Function Asincrone Non Bloccanti",
+                impact: "Diversamente da Data Center, `jira:workflowPostFunction` gira dopo il commit della transizione e non può effettuare rollback.",
+                mitigation: "Spostati tutti i controlli bloccanti in validatori/condizioni Jira Expression a 0 ms e incapsulate le post-function con logging strutturato."
+              },
+              {
+                constraint: "Timeout JQL, Limiti ID & Chiavi Fisse",
+                impact: "Timeout di 55 s e cap lista ID su `jira:jqlFunction`, massimo 5 `scheduledTrigger` per app e chiavi modulo workflow immutabili.",
+                mitigation: "Intervallo giorni limitato (`1..90`), risoluzione JQL limitata a 200 ID in `src/jql.js`, chiavi workflow bloccate e job schedulati gestiti dal singolo trigger `daily-stale-check`."
+              }
+            ]
+          },
+          {
+            num: "08",
+            id: "validation",
+            title: "Validazione",
+            subtitle: "Test, feedback e iterazioni",
+            lead:
+              "La validazione ha unito test unitari con mock, linting del manifest, un harness locale Atlassian Design System e installazione live su Jira Cloud.",
+            blocks: [
+              {
+                label: "Unit Test & Manifest Linting",
+                body: "13 unit test (`tests/handlers.test.js`) con test runner nativo Node e mock di `@forge/api` e `@forge/kvs`, affiancati da `npm run lint` (`forge lint`)."
+              },
+              {
+                label: "Harness Preview ADS Standalone",
+                body: "`preview/index.html` simula tutte le 5 viste principali (Admin Overview, Bug Create UIM, Validator + Inspector, JQL Navigator, Console + Vault) a `1440×900` con zero errori console."
+              },
+              {
+                label: "Iterazione 1 — Playbook DSL al Posto di Eval Libero",
+                body: "La review di sicurezza ha evidenziato i rischi dell'esecuzione arbitraria lato server: sostituita con un valutatore Jira Expressions live (`/rest/api/3/expression/eval`) e una Playbook DSL con Dry-Run."
+              },
+              {
+                label: "Iterazione 2 — Badge Prontezza nell'Inspector",
+                body: "I primi test mostravano sorpresa quando un validatore bloccava la chiusura. L'aggiunta dei badge di stato e dell'editor `rootCauseSummary` nello ScriptForge Inspector ha eliminato l'attrito."
+              }
+            ]
+          },
+          {
+            num: "09",
+            id: "roadmap",
+            title: "Roadmap",
+            subtitle: "Miglioramenti futuri",
+            lead:
+              "Con tutti gli 8 moduli validati su `forgeshowcase.atlassian.net`, la roadmap punta su governance multi-ambiente e strumenti di migrazione.",
+            phases: [
+              {
+                horizon: "Breve Termine (Now)",
+                items: [
+                  "Export/Import JSON delle regole KVS e definizioni UIM per promozione controllata Sandbox → Produzione.",
+                  "Filtri granulari nel log di audit admin per modulo, chiave issue ed esito."
+                ]
+              },
+              {
+                horizon: "Medio Termine (Next)",
+                items: [
+                  "Gestore contesti UIM bulk per applicare e verificare regole su decine di progetti contemporaneamente.",
+                  "Nuove azioni nella Playbook DSL (sync campi condizionale, transizione issue collegate, digest JQL schedulati)."
+                ]
+              },
+              {
+                horizon: "Lungo Termine (Later)",
+                items: [
+                  "Assistente di migrazione Groovy → Forge per mappare snippet ScriptRunner ricorrenti in espressioni e template pronti.",
+                  "Ottimizzazioni Forge SQL / indicizzazione per subquery JQL su >10.000 issue."
+                ]
+              }
+            ]
+          },
+          {
+            num: "10",
+            id: "success-metrics",
+            title: "Metriche di Successo",
+            subtitle: "Come misurare il successo del prodotto",
+            lead:
+              "Il successo viene misurato su velocità di approvazione sicurezza, risparmio sui costi di migrazione, affidabilità dei workflow e autonomia degli admin.",
+            metrics: [
+              {
+                category: "Sicurezza & Conformità",
+                metric: "0 Chiamate Egress Esterne",
+                target: "Esecuzione 100% Runs-on-Atlassian Forge senza esposizione di segreti in chiaro e con scope minimi."
+              },
+              {
+                category: "Parità di Migrazione",
+                metric: "8 Pattern Core Coperti",
+                target: "Sostituire il 70–85% dei tipici casi d'uso ScriptRunner Data Center nativamente su Forge."
+              },
+              {
+                category: "Affidabilità Workflow",
+                metric: "0 ms Cold Start Validatori",
+                target: "Guardrail Jira Expression 100% deterministici e 0 commenti di escalation duplicati."
+              },
+              {
+                category: "Velocità & Sicurezza Admin",
+                metric: "100% Dry-Run Prima di Bulk Write",
+                target: "Gli admin verificano espressioni e issue coinvolte in modalità Dry-Run prima di qualsiasi modifica massiva."
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 ];
