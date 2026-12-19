@@ -1778,5 +1778,882 @@ window.CASE_STUDIES_DATA = [
         ]
       }
     }
+  },
+  {
+    slug: "jira-email-attachments",
+    featuredOnHome: false,
+    category: "jira",
+    platform: "Jira Cloud · Forge & SMTP Relay",
+    badge: "CASE STUDY 03 · JIRA CLOUD · CLIENT EMAIL INTEGRATION",
+    badgeClass: "tag-atlassian",
+    title: "Jira Direct Email with Real Attachments",
+    shortDesc:
+      "Solving a client-side automated ticketing integration where Jira's attachment links failed—by building a Forge app and hardened SMTP relay that sends real MIME file attachments.",
+    tagline:
+      "Bridging Jira Cloud with an automated client ticketing system by delivering real MIME email attachments instead of authenticated Jira links.",
+    readingTime: "8 min read",
+    role: "Product Manager, Integration Architect & Forge Developer",
+    timeline: "Client Integration Discovery → Production Showcase",
+    relatedAppSlug: "jira-email-attachments",
+    screenshot: "assets/screenshots/jira-email-attachments.png",
+    screenshotCaption:
+      "Send Email with Attachments Custom UI modal on INC-4821 showing recipient fields, ADF audit comment toggle, 10 MB attachment budget meter, and existing Jira attachments selector.",
+    chips: ["Client Ticketing Sync", "Atlassian Forge", "MIME Attachments", "SMTP Relay"],
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud (Issue Action, Webtrigger & Post-Function)" },
+      { label: "Role", value: "Integration Architecture, UX & Full-Stack Build" },
+      { label: "Architecture", value: "Forge Node.js 22 + Express/Nodemailer STARTTLS Relay" },
+      { label: "Security", value: "SHA-256 Constant-Time Bearer Auth · 10 MB Cap" }
+    ],
+    sections: [
+      {
+        num: "01",
+        id: "problem-discovery",
+        title: "Problem Discovery",
+        subtitle: "What operational problem motivated the application?",
+        lead:
+          "Integrating Jira Cloud with an external client's automated email-to-ticket system exposed a critical gap: Jira's native email notifications only include authenticated URLs to attachments, never the actual files.",
+        blocks: [
+          {
+            label: "Headless Client Ticketing Parsers",
+            body: "The client's automated ticketing tool ingested support updates via email and automatically attached MIME files to the client's ticket. Because it had no Jira Cloud login, authenticated Jira attachment links were completely unusable."
+          },
+          {
+            label: "Manual Workarounds Breaking SLAs",
+            body: "Support engineers had to download diagnostic logs, SLA reports, and screenshots from Jira, switch to a desktop mail client, attach them manually, and email the client's intake address."
+          },
+          {
+            label: "Broken Audit Trail in Jira",
+            body: "Every email sent outside Jira disappeared from the issue timeline unless engineers remembered to paste the message back as a comment—creating blind spots during incident reviews and client escalations."
+          },
+          {
+            label: "No Native Forge SMTP Socket",
+            body: "Atlassian Forge's sandboxed runtime allows outbound HTTPS requests only and blocks raw TCP/SMTP sockets, ruling out a naive in-Forge Nodemailer call."
+          }
+        ]
+      },
+      {
+        num: "02",
+        id: "product-vision",
+        title: "Product Vision",
+        subtitle: "What experience did we want to create?",
+        lead:
+          "Enable support engineers and Jira Automation rules to send real MIME file attachments directly from a Jira Cloud issue to any external ticketing inbox—while keeping Jira as the single auditable source of truth.",
+        highlights: [
+          "Real MIME Attachments, Zero Link Friction: Deliver actual binary files straight to the client's automated ticketing parser so logs, PDFs, and screenshots attach automatically on the client side.",
+          "Both Interactive & Automated Dispatch: Support one-click sends from a Jira Issue Action modal as well as automated sends via Jira Automation rules and workflow self-transitions.",
+          "Automatic ADF Audit Trail: Record every outbound email (recipients, subject, body, and attached filenames) as a structured Atlassian Document Format (ADF) comment on the Jira issue.",
+          "Resilient Partial-Failure Recovery: Report step-by-step progress so a transient relay hiccup never causes duplicate file uploads or duplicate Jira comments on retry."
+        ]
+      },
+      {
+        num: "03",
+        id: "target-users",
+        title: "Target Users",
+        subtitle: "Who uses the product and what does each persona need?",
+        lead:
+          "The solution bridges internal Jira delivery teams with external automated client ticketing systems.",
+        personas: [
+          {
+            role: "Support & Incident Engineers",
+            access: "Jira Issue Action Modal",
+            need: "Select existing Jira attachments or upload new files, verify payload size against the 10 MB limit, and email the client's ticketing intake without leaving the issue."
+          },
+          {
+            role: "Jira Administrators & Integration Leads",
+            access: "Webtrigger & Workflow Config",
+            need: "Wire automated outbound attachment emails into Jira Automation rules or workflow self-transitions while controlling relay secrets and egress domains."
+          },
+          {
+            role: "Client Automated Ticketing Tool",
+            access: "Email Intake (MIME Parser)",
+            need: "Receive clean `[ISSUE-KEY]` subjects, plain-text/formatted updates, and real MIME attachments with sanitized filenames—requiring zero Jira credentials."
+          },
+          {
+            role: "Delivery Managers & Auditors",
+            access: "Jira Issue Timeline (ADF)",
+            need: "Verify exactly what was sent to the client, to whom, and which file versions were attached, directly in the Jira issue comment history."
+          }
+        ]
+      },
+      {
+        num: "04",
+        id: "requirements",
+        title: "Requirements",
+        subtitle: "Functional and non-functional requirements",
+        lead:
+          "Requirements combined client-side email ingestion compatibility with strict Forge and HTTP-to-SMTP security hardening.",
+        functional: [
+          "Interactive Custom UI modal (`jira:issueAction`) pre-filling `[ISSUE-KEY] Summary` and client intake address, supporting both new file uploads and existing Jira attachments.",
+          "Live 10 MB decoded attachment budget meter preventing oversized payloads before submission.",
+          "Automatic upload of new files to Jira (`POST /rest/api/3/issue/{key}/attachments`) and structured ADF audit comment creation.",
+          "Forge Webtrigger (`email-attachments-webtrigger`) and Workflow Post-Function (`email-attachments-post-function`) for Jira Automation and workflow self-transitions.",
+          "Targeted attachment selection in automation (`attachmentIds`, `changelog.items`, or `latestAttachmentOnly: true`) so clients never receive redundant historical files.",
+          "Step-by-step delivery status (`1. Upload to Jira`, `2. Jira Comment`, `3. Prepare Files`, `4. SMTP Relay`) with idempotent retry state."
+        ],
+        nonFunctional: [
+          "Decoupled HTTPS-to-STARTTLS Relay: Express + Nodemailer microservice delivering over `smtp.mail.me.com:587` (STARTTLS) using a dedicated revocable sender alias and App-Specific Password.",
+          "Constant-Time Authentication: SHA-256 digest comparison via `crypto.timingSafeEqual` on `Authorization: Bearer <RELAY_SECRET>` to prevent timing side-channel leaks.",
+          "Encrypted Secret Storage: Relay URL and `RELAY_SECRET` stored in Forge encrypted environment variables (`forge variables set --encrypt`).",
+          "Hardened HTTP Surface: `helmet` headers, `express-rate-limit` throttling on `/send`, 15 MB JSON body cap, path-traversal filename sanitization, and executable extension blocking (`.exe`, `.bat`, `.ps1`, `.sh`)."
+        ]
+      },
+      {
+        num: "05",
+        id: "prioritisation",
+        title: "Prioritisation",
+        subtitle: "How MVP features were selected",
+        lead:
+          "We focused the MVP on unblocking the client ticketing integration reliably and safely before adding multi-provider enterprise adapters.",
+        tiers: [
+          {
+            tier: "P0 · Core Client Integration (Shipped)",
+            items: [
+              "Decoupled Express/Nodemailer HTTPS-to-SMTP relay with constant-time Bearer auth and STARTTLS.",
+              "Interactive `jira:issueAction` React/Vite Custom UI modal with existing + new file selection and 10 MB budget meter.",
+              "Jira REST API v3 binary download (following 303 CDN redirects) and automatic ADF audit comment logging.",
+              "Filename sanitization, executable blocking, rate limiting, and defensive 4-step partial-retry UX."
+            ]
+          },
+          {
+            tier: "P1 · Workflow & Automation Dispatch (Shipped)",
+            items: [
+              "Forge Webtrigger for Jira Automation (`Send web request`) and native Workflow Webhooks.",
+              "Workflow Post-Function (`jira:workflowPostFunction`) and `changelog.items` / `latestAttachmentOnly` targeting for self-transitions."
+            ]
+          },
+          {
+            tier: "P2 · Deliberately Deferred (Post-MVP)",
+            items: [
+              "Enterprise Microsoft Graph / Amazon SES / SendGrid transport adapters (swappable in `mailer.js`).",
+              "Inbound client reply parsing back into Jira comments and dead-letter retry queues."
+            ]
+          }
+        ]
+      },
+      {
+        num: "06",
+        id: "ux-decisions",
+        title: "UX Decisions",
+        subtitle: "Navigation, dashboards, and user workflows",
+        lead:
+          "Every UX choice aimed to make sending an audited client email faster than opening Outlook—while preventing accidental duplicates or oversized sends.",
+        blocks: [
+          {
+            label: "Pre-Filled Context in One Click",
+            body: "Opening 'Send Email with Attachments' from the Jira issue action menu pre-populates `[ISSUE-KEY] Summary` and the default recipient, cutting repetitive copy-paste to zero."
+          },
+          {
+            label: "Unified Attachment Picker & 10 MB Meter",
+            body: "Users can check existing Jira attachments (with 'Select all') or click '+ Add Files' for new ones while a live `0 B / 10.00 MB` progress bar enforces the client mail-server size cap upfront."
+          },
+          {
+            label: "Transparent 4-Step Delivery Feedback",
+            body: "Submission displays explicit badges (`Done`, `Failed`, `Skipped`) across Upload, Comment, Prepare Files, and SMTP Relay so engineers immediately know the exact state of every step."
+          },
+          {
+            label: "Zero-Duplicate Partial Retry",
+            body: "If Jira upload and comment succeed but the SMTP relay fails transiently, the UI automatically moves newly uploaded files into the existing attachments list and unchecks comment posting so clicking retry never double-uploads or double-comments."
+          }
+        ]
+      },
+      {
+        num: "07",
+        id: "technical-constraints",
+        title: "Technical Constraints",
+        subtitle: "Forge capabilities and Atlassian APIs",
+        lead:
+          "Designing around Forge's sandbox and Jira Cloud's workflow UI boundaries directly dictated the two-component architecture.",
+        constraints: [
+          {
+            constraint: "No Raw TCP / SMTP Sockets in Forge",
+            impact: "Atlassian Forge only permits outbound HTTP/HTTPS fetch calls and blocks raw SMTP connections on ports 25/465/587.",
+            mitigation: "Split the architecture into a Forge app and a lightweight, Dockerized Express/Nodemailer HTTPS-to-SMTP relay authenticated with constant-time SHA-256 Bearer tokens."
+          },
+          {
+            constraint: "No Custom UI Inside Native Workflow Transition Screens",
+            impact: "Jira Cloud does not allow embedding a Forge Custom UI modal directly inside a Workflow Transition dialog.",
+            mitigation: "Provided a global self-transition (*Any status → Itself*) with a native Transition Screen (Attachment + Comment) wired via Workflow Webhook to the Forge Webtrigger, sending only the attachment(s) added in that transition."
+          },
+          {
+            constraint: "Jira Attachment Content 303 CDN Redirects",
+            impact: "`GET /rest/api/3/attachment/content/{id}` redirects to Atlassian's media CDN, requiring clean binary handling in Forge.",
+            mitigation: "Implemented dedicated binary download helpers in `jiraService.js` that follow redirects, validate byte budgets, and Base64-encode payloads safely."
+          },
+          {
+            constraint: "Strict External Egress Allowlisting",
+            impact: "Forge requires every external backend host to be explicitly declared in `permissions.external.fetch.backend` inside `manifest.yml`.",
+            mitigation: "Pinned external egress exclusively to the relay HTTPS host (`https://*.trycloudflare.com` during dev, fixed Render/Fly.io URL in production)."
+          }
+        ]
+      },
+      {
+        num: "08",
+        id: "validation",
+        title: "Validation",
+        subtitle: "Testing, feedback, and iterations",
+        lead:
+          "Both decoupled components were validated independently with automated unit tests and end-to-end against live Jira Cloud and SMTP.",
+        blocks: [
+          {
+            label: "Automated Unit Test Suites",
+            body: "Built unit tests for Forge validators (`test/validators.test.js` — email parsing, 10 MB cap, filename sanitization) and relay security (`test/relay.test.js` — constant-time Bearer auth, payload limits, executable blocking)."
+          },
+          {
+            label: "Offline Dry-Run SMTP Verification",
+            body: "Added `SMTP_DRY_RUN=true` in the relay so `/health` and authenticated `POST /send` requests with Base64 attachments can be verified locally via `curl` before touching live SMTP."
+          },
+          {
+            label: "Key Iteration 1 — Transition-Only Attachment Targeting",
+            body: "Early automation tests sent all historical attachments on a ticket, cluttering the client's ticketing system. We refined `webtriggerHandler` to inspect `changelog.items` (with `latestAttachmentOnly` fallback) so only newly added files are dispatched."
+          },
+          {
+            label: "Key Iteration 2 — Smart Partial-Failure Recovery",
+            body: "Simulated relay timeouts during live testing revealed the risk of double-commenting on retry. Moving uploaded files to the existing list and unchecking comment creation automatically resolved it."
+          }
+        ]
+      },
+      {
+        num: "09",
+        id: "roadmap",
+        title: "Roadmap",
+        subtitle: "Future improvements",
+        lead:
+          "Because the SMTP transport is cleanly isolated behind `mailer.js`, the architecture is ready to scale from an iCloud showcase relay to enterprise mail infrastructure.",
+        phases: [
+          {
+            horizon: "Now / Near-Term",
+            items: [
+              "Swap iCloud SMTP transport for enterprise Microsoft Graph API, Amazon SES, or SendGrid adapters with custom domain DKIM/SPF.",
+              "Add per-project default recipient and client-intake routing profiles stored in Forge KVS."
+            ]
+          },
+          {
+            horizon: "Next / Mid-Term",
+            items: [
+              "Reusable email templates with smart-value placeholders (`{{issue.key}}`, `{{issue.summary}}`, client ticket reference ID).",
+              "Delivery status webhook callback updating the Jira ADF audit comment with bounce or delivered confirmation."
+            ]
+          },
+          {
+            horizon: "Later / Long-Term",
+            items: [
+              "Inbound reply-to-comment threading matching client ticket IDs back to the originating Jira issue.",
+              "Dead-letter retry queue with exponential backoff for temporary client mail-server outages."
+            ]
+          }
+        ]
+      },
+      {
+        num: "10",
+        id: "success-metrics",
+        title: "Success Metrics",
+        subtitle: "How product success is measured",
+        lead:
+          "Success is measured on client ticketing ingestion reliability, engineer time saved, and audit completeness.",
+        metrics: [
+          {
+            category: "Integration Reliability",
+            metric: "100% MIME Attachment Ingestion",
+            target: "Every outbound diagnostic log, PDF, and screenshot attaches automatically inside the client's automated ticketing tool."
+          },
+          {
+            category: "Engineer Efficiency",
+            metric: "< 30 sec Time-to-Send",
+            target: "Eliminate manual Jira-to-Outlook file download/upload round-trips during active support incidents."
+          },
+          {
+            category: "Audit Completeness",
+            metric: "100% ADF Comment Coverage",
+            target: "Every client-facing email and attachment list is logged automatically on the Jira issue timeline."
+          },
+          {
+            category: "Retry Safety",
+            metric: "0 Duplicate Uploads / Comments",
+            target: "Partial-failure recovery guarantees zero duplicate attachments or audit comments on relay retries."
+          }
+        ]
+      }
+    ],
+    i18n: {
+      de: {
+        badge: "FALLSTUDIE 03 · JIRA CLOUD · CLIENT-E-MAIL-INTEGRATION",
+        title: "Jira Direct Email mit echten Anhängen",
+        shortDesc:
+          "Lösung einer automatisierten Client-Ticketing-Integration, bei der Jira-Anhangslinks scheiterten – durch eine Forge-App mit gehärtetem SMTP-Relay für echte MIME-Anhänge.",
+        tagline:
+          "Jira Cloud nahtlos mit einem automatisierten Kunden-Ticketing-System verbinden – über echte MIME-Dateianhänge statt geschützter Jira-Links.",
+        readingTime: "8 Min. Lesezeit",
+        role: "Product Manager, Integrationsarchitekt & Forge-Entwickler",
+        timeline: "Client-Integrations-Discovery → Production Showcase",
+        screenshotCaption:
+          "Custom-UI-Modal 'Send Email with Attachments' auf INC-4821 mit Empfängerfeldern, ADF-Kommentar-Option, 10-MB-Budgetanzeige und Auswahl bestehender Jira-Anhänge.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud (Issue Action, Webtrigger & Post-Function)" },
+          { label: "Rolle", value: "Integrationsarchitektur, UX & Full-Stack Build" },
+          { label: "Architektur", value: "Forge Node.js 22 + Express/Nodemailer STARTTLS Relay" },
+          { label: "Sicherheit", value: "SHA-256 Constant-Time Bearer Auth · 10-MB-Limit" }
+        ],
+        sections: [
+          {
+            num: "01",
+            id: "problem-discovery",
+            title: "Problem Discovery",
+            subtitle: "Welches operative Problem hat die Anwendung motiviert?",
+            lead:
+              "Bei der Anbindung von Jira Cloud an das automatisierte E-Mail-Ticketing-System eines Kunden zeigte sich eine zentrale Lücke: Native Jira-Benachrichtigungen senden nur geschützte Links zu Anhängen – niemals die echten Dateien.",
+            blocks: [
+              {
+                label: "Automatisierte Client-Mail-Parser",
+                body: "Das Kunden-Ticketing-Tool verarbeitet eingehende E-Mails automatisch und hängt echte MIME-Dateien an das Kundenticket. Ohne Jira-Login waren authentifizierte Jira-Links komplett unbrauchbar."
+              },
+              {
+                label: "Manuelle Workarounds gefährden SLAs",
+                body: "Support-Ingenieure mussten Logs, SLA-Berichte und Screenshots aus Jira herunterladen, ein lokales Mailprogramm öffnen, Dateien manuell anhängen und an die Kunden-Adresse senden."
+              },
+              {
+                label: "Unterbrochener Audit-Trail in Jira",
+                body: "Außerhalb von Jira versendete E-Mails fehlten in der Ticket-Historie, sofern sie nicht manuell als Kommentar nachgetragen wurden."
+              },
+              {
+                label: "Kein direktes SMTP in Forge",
+                body: "Die Forge-Sandbox erlaubt ausschließlich ausgehende HTTPS-Aufrufe und blockiert rohe TCP/SMTP-Sockets – ein direkter Nodemailer-Versand aus Forge war ausgeschlossen."
+              }
+            ]
+          },
+          {
+            num: "02",
+            id: "product-vision",
+            title: "Produktvision",
+            subtitle: "Welches Nutzungserlebnis sollte entstehen?",
+            lead:
+              "Support-Teams und Jira-Automation-Regeln in die Lage versetzen, echte MIME-Dateianhänge mit einem Klick direkt aus Jira Cloud an externe Ticketing-Postfächer zu senden – mit lückenlosem ADF-Audit-Trail.",
+            highlights: [
+              "Echte MIME-Anhänge ohne Link-Hürde: Binärdateien landen direkt im automatischen Kunden-Parser ohne Jira-Zugangsdaten.",
+              "Interaktiv & automatisiert: Ein-Klick-Versand über ein Issue-Action-Modal sowie vollautomatisch über Jira Automation und Workflow-Self-Transitions.",
+              "Automatischer ADF-Audit-Kommentar: Empfänger, Betreff, Text und Dateinamen werden strukturiert direkt im Jira-Vorgang protokolliert.",
+              "Sichere Teilfehler-Wiederherstellung: 4-Stufen-Statusfeedback verhindert doppelte Uploads oder Kommentare bei erneuten Sendeversuchen."
+            ]
+          },
+          {
+            num: "03",
+            id: "target-users",
+            title: "Zielgruppen",
+            subtitle: "Wer nutzt das Produkt und welche Anforderungen hat jede Rolle?",
+            lead:
+              "Die Lösung verbindet interne Jira-Delivery-Teams nahtlos mit automatisierten externen Kunden-Ticketing-Systemen.",
+            personas: [
+              {
+                role: "Support- & Incident-Ingenieure",
+                access: "Jira Issue Action Modal",
+                need: "Bestehende Jira-Anhänge auswählen oder neue Dateien hochladen, das 10-MB-Limit prüfen und direkt an das Kunden-Ticketing senden."
+              },
+              {
+                role: "Jira-Administratoren & Integrations-Leads",
+                access: "Webtrigger & Workflow-Konfiguration",
+                need: "Automatisierten Anhangsversand in Jira Automation oder Self-Transitions einbinden und Relay-Secrets sowie Egress-Domains kontrollieren."
+              },
+              {
+                role: "Automatisiertes Kunden-Ticketing-Tool",
+                access: "E-Mail-Eingang (MIME-Parser)",
+                need: "Saubere `[ISSUE-KEY]`-Betreffs, strukturierte Updates und echte MIME-Anhänge mit bereinigten Dateinamen ohne Jira-Login."
+              },
+              {
+                role: "Delivery Manager & Auditoren",
+                access: "Jira-Vorgangshistorie (ADF)",
+                need: "Nachvollziehen, was wann an wen und mit welchen Dateiversionen versendet wurde – direkt im Jira-Ticket."
+              }
+            ]
+          },
+          {
+            num: "04",
+            id: "requirements",
+            title: "Anforderungen",
+            subtitle: "Funktionale und nicht-funktionale Anforderungen",
+            lead:
+              "Die Anforderungen verbinden volle Kompatibilität mit externen Mail-Parsern mit strenger Forge- und Relay-Sicherheit.",
+            functional: [
+              "Interaktives Custom-UI-Modal (`jira:issueAction`) mit vorausgefülltem `[ISSUE-KEY] Summary` sowie Auswahl neuer und bestehender Anhänge.",
+              "Live-10-MB-Budgetanzeige zur Vermeidung zu großer E-Mail-Payloads vor dem Versand.",
+              "Automatischer Upload neuer Dateien nach Jira (`POST /rest/api/3/issue/{key}/attachments`) und strukturierter ADF-Audit-Kommentar.",
+              "Forge-Webtrigger (`email-attachments-webtrigger`) und Workflow-Post-Function (`email-attachments-post-function`) für Automation und Self-Transitions.",
+              "Gezielte Anhangsauswahl (`attachmentIds`, `changelog.items` oder `latestAttachmentOnly: true`), um doppelte historische Anhänge zu vermeiden.",
+              "4-Stufen-Statusanzeige (`1. Upload to Jira`, `2. Jira Comment`, `3. Prepare Files`, `4. SMTP Relay`) mit idempotenter Retry-Logik."
+            ],
+            nonFunctional: [
+              "Entkoppeltes HTTPS-zu-STARTTLS-Relay: Express + Nodemailer über `smtp.mail.me.com:587` mit dediziertem, widerrufbarem Alias und App-spezifischem Passwort.",
+              "Constant-Time-Authentifizierung: SHA-256-Vergleich per `crypto.timingSafeEqual` für `Authorization: Bearer <RELAY_SECRET>`.",
+              "Verschlüsselte Secrets: Relay-URL und `RELAY_SECRET` in verschlüsselten Forge-Umgebungsvariablen (`forge variables set --encrypt`).",
+              "Gehärtete HTTP-Schicht: `helmet`-Header, `express-rate-limit` auf `/send`, 15-MB-JSON-Limit, Path-Traversal-Sanitizing und Blockierung ausführbarer Dateien (`.exe`, `.bat`, `.ps1`, `.sh`)."
+            ]
+          },
+          {
+            num: "05",
+            id: "prioritisation",
+            title: "Priorisierung",
+            subtitle: "Wie die MVP-Funktionen ausgewählt wurden",
+            lead:
+              "Das MVP fokussierte sich auf die zuverlässige, sichere Lösung der Client-Ticketing-Integration vor weiteren Enterprise-Mail-Adaptern.",
+            tiers: [
+              {
+                tier: "P0 · Kern-Integration (Umgesetzt)",
+                items: [
+                  "Gehärtetes Express/Nodemailer HTTPS-zu-SMTP-Relay mit Constant-Time Bearer Auth und STARTTLS.",
+                  "Interaktives `jira:issueAction` React/Vite-Modal mit 10-MB-Budgetanzeige.",
+                  "Jira REST API v3 Binär-Download (inkl. 303-CDN-Redirect) und automatischer ADF-Kommentar.",
+                  "Dateinamen-Sanitizing, Blockierung ausführbarer Dateien, Rate-Limiting und 4-Stufen-Retry-UX."
+                ]
+              },
+              {
+                tier: "P1 · Workflow & Automation (Umgesetzt)",
+                items: [
+                  "Forge-Webtrigger für Jira Automation (`Send web request`) und Workflow-Webhooks.",
+                  "Workflow-Post-Function und `changelog.items` / `latestAttachmentOnly`-Filterung für Self-Transitions."
+                ]
+              },
+              {
+                tier: "P2 · Bewusst verschoben (Post-MVP)",
+                items: [
+                  "Enterprise-Adapter für Microsoft Graph / Amazon SES / SendGrid (austauschbar in `mailer.js`).",
+                  "Eingehendes Reply-to-Comment-Threading und Dead-Letter-Retry-Queue."
+                ]
+              }
+            ]
+          },
+          {
+            num: "06",
+            id: "ux-decisions",
+            title: "UX-Entscheidungen",
+            subtitle: "Navigation, Dashboards und Workflows",
+            lead:
+              "Der Versand einer protokollierten Kunden-E-Mail sollte schneller sein als Outlook zu öffnen – ohne Risiko von Duplikaten oder Größenfehlern.",
+            blocks: [
+              {
+                label: "Vorausgefüllter Kontext mit einem Klick",
+                body: "Das Modal übernimmt `[ISSUE-KEY] Summary` und den Standard-Empfänger automatisch und eliminiert Copy-Paste."
+              },
+              {
+                label: "Einheitlicher Anhangs-Picker & 10-MB-Anzeige",
+                body: "Nutzer wählen bestehende Jira-Anhänge (inkl. 'Select all') oder laden neue Dateien hinzu, während die `0 B / 10.00 MB`-Leiste das Limit live prüft."
+              },
+              {
+                label: "Transparentes 4-Stufen-Feedback",
+                body: "Jeder Schritt (Upload, Kommentar, Dateivorbereitung, SMTP-Relay) meldet klar `Done`, `Failed` oder `Skipped`."
+              },
+              {
+                label: "Duplikatfreies Teil-Retry",
+                body: "Schlägt nur das SMTP-Relay fehl, verschiebt die UI hochgeladene Dateien automatisch in die bestehende Liste und deaktiviert doppelte Kommentare beim erneuten Versuch."
+              }
+            ]
+          },
+          {
+            num: "07",
+            id: "technical-constraints",
+            title: "Technische Rahmenbedingungen",
+            subtitle: "Forge-Fähigkeiten und Atlassian-APIs",
+            lead:
+              "Die Grenzen der Forge-Sandbox und der Jira-Workflow-UI bestimmten direkt die entkoppelte Zwei-Komponenten-Architektur.",
+            constraints: [
+              {
+                constraint: "Keine TCP-/SMTP-Sockets in Forge",
+                impact: "Atlassian Forge erlaubt nur ausgehendes HTTP/HTTPS und blockiert SMTP-Ports 25/465/587.",
+                mitigation: "Aufteilung in Forge-App und dockerisiertes Express/Nodemailer HTTPS-zu-SMTP-Relay mit SHA-256 Constant-Time Bearer Auth."
+              },
+              {
+                constraint: "Keine Custom UI in nativen Transition-Screens",
+                impact: "Jira Cloud erlaubt kein Einbetten von Custom-UI-Modals in Workflow-Transition-Dialoge.",
+                mitigation: "Globale Self-Transition (*Any status → Itself*) mit nativem Transition-Screen und Workflow-Webhook an den Forge-Webtrigger, der nur neu hinzugefügte Anhänge sendet."
+              },
+              {
+                constraint: "Jira Attachment Content 303-CDN-Redirects",
+                impact: "`GET /rest/api/3/attachment/content/{id}` leitet auf das Atlassian-CDN um und erfordert sauberes Binär-Handling.",
+                mitigation: "Dedizierte Download-Helfer in `jiraService.js` folgen Redirects, prüfen Byte-Budgets und kodieren sicher nach Base64."
+              },
+              {
+                constraint: "Strikte Egress-Allowlist in manifest.yml",
+                impact: "Jeder externe Host muss explizit in `permissions.external.fetch.backend` freigegeben werden.",
+                mitigation: "Egress strikt auf den Relay-HTTPS-Host begrenzt (`https://*.trycloudflare.com` im Dev, feste Produktions-URL im Betrieb)."
+              }
+            ]
+          },
+          {
+            num: "08",
+            id: "validation",
+            title: "Validierung",
+            subtitle: "Testing, Feedback und Iterationen",
+            lead:
+              "Beide Komponenten wurden unabhängig per Unit-Tests, lokalem Dry-Run und End-to-End gegen Jira Cloud und SMTP validiert.",
+            blocks: [
+              {
+                label: "Automatisierte Unit-Tests",
+                body: "Unit-Tests für Forge-Validatoren (`test/validators.test.js`) und Relay-Sicherheit (`test/relay.test.js` – Timing-Safe-Auth, Payload-Limits, Executable-Block)."
+              },
+              {
+                label: "Offline-Dry-Run-Verifikation",
+                body: "`SMTP_DRY_RUN=true` erlaubt die lokale Prüfung von `/health` und authentifiziertem `POST /send` per `curl` vor dem Live-SMTP-Versand."
+              },
+              {
+                label: "Iteration 1 — Gezielter Anhangsversand",
+                body: "Frühe Tests versendeten alle historischen Ticket-Anhänge. `webtriggerHandler` wertet nun `changelog.items` (Fallback: `latestAttachmentOnly`) aus."
+              },
+              {
+                label: "Iteration 2 — Sichere Teilfehler-Wiederholung",
+                body: "Simulierte Relay-Timeouts führten zur automatischen Übernahme hochgeladener Dateien in die Bestandsliste und zum Schutz vor doppelten Kommentaren."
+              }
+            ]
+          },
+          {
+            num: "09",
+            id: "roadmap",
+            title: "Roadmap",
+            subtitle: "Zukünftige Erweiterungen",
+            lead:
+              "Durch die saubere Kapselung des SMTP-Transports in `mailer.js` lässt sich das Relay direkt auf Enterprise-Mail-Infrastruktur erweitern.",
+            phases: [
+              {
+                horizon: "Kurzfristig (Now)",
+                items: [
+                  "Austausch des iCloud-Transports gegen Microsoft Graph API, Amazon SES oder SendGrid mit eigenem Domain-DKIM/SPF.",
+                  "Projektbezogene Standard-Empfänger und Client-Routing-Profile in Forge KVS."
+                ]
+              },
+              {
+                horizon: "Mittelfristig (Next)",
+                items: [
+                  "Wiederverwendbare E-Mail-Vorlagen mit Smart-Value-Platzhaltern und Kunden-Ticket-ID.",
+                  "Zustellstatus-Webhook zur Aktualisierung des ADF-Audit-Kommentars bei Bounce oder Zustellung."
+                ]
+              },
+              {
+                horizon: "Langfristig (Later)",
+                items: [
+                  "Eingehendes Reply-to-Comment-Threading anhand der Kunden-Ticket-Referenz.",
+                  "Dead-Letter-Retry-Queue mit Exponential Backoff bei Ausfällen externer Mailserver."
+                ]
+              }
+            ]
+          },
+          {
+            num: "10",
+            id: "success-metrics",
+            title: "Erfolgsmetriken",
+            subtitle: "Wie Produkterfolg gemessen wird",
+            lead:
+              "Der Erfolg misst sich an der zuverlässigen Anhangsverarbeitung im Kundensystem, Zeitersparnis im Support und lückenloser Nachvollziehbarkeit.",
+            metrics: [
+              {
+                category: "Integrationszuverlässigkeit",
+                metric: "100 % MIME-Anhangsübernahme",
+                target: "Jedes Log, PDF und jeder Screenshot landet automatisch als echter Anhang im Kunden-Ticketing."
+              },
+              {
+                category: "Support-Effizienz",
+                metric: "< 30 Sek. Versandzeit",
+                target: "Keine manuellen Jira-zu-Outlook-Download-/Upload-Schritte mehr bei laufenden Incidents."
+              },
+              {
+                category: "Audit-Vollständigkeit",
+                metric: "100 % ADF-Kommentar-Abdeckung",
+                target: "Jede ausgehende Kunden-E-Mail samt Anhangsliste wird automatisch im Jira-Ticket dokumentiert."
+              },
+              {
+                category: "Retry-Sicherheit",
+                metric: "0 doppelte Uploads / Kommentare",
+                target: "Teilfehler-Wiederherstellung verhindert zuverlässig Duplikate bei Relay-Wiederholungen."
+              }
+            ]
+          }
+        ]
+      },
+      it: {
+        badge: "CASE STUDY 03 · JIRA CLOUD · INTEGRAZIONE EMAIL CLIENTE",
+        title: "Jira Direct Email con Allegati Reali",
+        shortDesc:
+          "Risoluzione di un'integrazione con un tool di ticketing automatico lato cliente in cui i link Jira fallivano — tramite un'app Forge e relay SMTP protetto per veri allegati MIME.",
+        tagline:
+          "Collegare Jira Cloud a un sistema di ticketing automatico lato cliente inviando veri allegati MIME via email anziché link autenticati Jira.",
+        readingTime: "8 min di lettura",
+        role: "Product Manager, Integration Architect & Sviluppatore Forge",
+        timeline: "Discovery Integrazione Cliente → Production Showcase",
+        screenshotCaption:
+          "Modale Custom UI 'Send Email with Attachments' su INC-4821 con destinatari, opzione commento ADF, indicatore limite 10 MB e selezione allegati esistenti.",
+        telemetry: [
+          { label: "Piattaforma", value: "Jira Cloud (Issue Action, Webtrigger & Post-Function)" },
+          { label: "Ruolo", value: "Architettura Integrazione, UX & Sviluppo Full-Stack" },
+          { label: "Architettura", value: "Forge Node.js 22 + Relay Express/Nodemailer STARTTLS" },
+          { label: "Sicurezza", value: "Auth Bearer Constant-Time SHA-256 · Limite 10 MB" }
+        ],
+        sections: [
+          {
+            num: "01",
+            id: "problem-discovery",
+            title: "Problem Discovery",
+            subtitle: "Quale problema operativo ha motivato l'applicazione?",
+            lead:
+              "L'integrazione tra Jira Cloud e il sistema di ticketing automatico via email di un cliente ha evidenziato un limite critico: le notifiche native di Jira inviano solo link autenticati agli allegati, mai i file reali.",
+            blocks: [
+              {
+                label: "Parser Automatici Lato Cliente",
+                body: "Il tool di ticketing del cliente elaborava le email in ingresso allegando automaticamente i file MIME al ticket. Senza credenziali Jira Cloud, i link autenticati agli allegati risultavano inutilizzabili."
+              },
+              {
+                label: "Workaround Manuali a Rischio SLA",
+                body: "Gli ingegneri dovevano scaricare log diagnostici, report SLA e screenshot da Jira, aprire Outlook/Mail, allegarli a mano e inviarli all'indirizzo di intake del cliente."
+              },
+              {
+                label: "Audit Trail Spezzato su Jira",
+                body: "Ogni email inviata fuori da Jira spariva dalla cronologia dell'issue se non veniva ricopiata manualmente come commento, creando lacune nelle review di incident."
+              },
+              {
+                label: "Nessun Socket SMTP Nativo in Forge",
+                body: "Il runtime sandbox di Atlassian Forge consente solo richieste HTTPS in uscita e blocca i socket TCP/SMTP diretti, rendendo impossibile l'invio SMTP diretto da Forge."
+              }
+            ]
+          },
+          {
+            num: "02",
+            id: "product-vision",
+            title: "Product Vision",
+            subtitle: "Che esperienza volevamo creare?",
+            lead:
+              "Consentire a ingegneri e regole Jira Automation di inviare veri allegati MIME direttamente da un'issue Jira Cloud verso qualsiasi casella di ticketing esterna, mantenendo Jira come unica fonte di audit.",
+            highlights: [
+              "Allegati MIME Reali senza Link Autenticati: I file binari arrivano direttamente al parser automatico del cliente senza richiedere login Jira.",
+              "Invio Interattivo e Automatizzato: Supporta sia l'invio in un clic da modale Issue Action sia regole Jira Automation e self-transition di workflow.",
+              "Commento di Audit ADF Automatico: Registra destinatari, oggetto, testo e nomi file come commento ADF strutturato sull'issue.",
+              "Recupero Sicuro su Errori Parziali: Il feedback in 4 fasi impedisce doppi upload o doppi commenti in caso di retry."
+            ]
+          },
+          {
+            num: "03",
+            id: "target-users",
+            title: "Utenti Target",
+            subtitle: "Chi utilizza il prodotto e di cosa ha bisogno ogni ruolo?",
+            lead:
+              "La soluzione collega i team interni su Jira Cloud con i sistemi di ticketing automatici esterni dei clienti.",
+            personas: [
+              {
+                role: "Ingegneri Support & Incident",
+                access: "Modale Jira Issue Action",
+                need: "Selezionare allegati Jira esistenti o caricare nuovi file, verificare il limite di 10 MB e inviare al ticketing cliente senza uscire dall'issue."
+              },
+              {
+                role: "Amministratori Jira & Integration Lead",
+                access: "Configurazione Webtrigger & Workflow",
+                need: "Integrare l'invio automatico allegati in Jira Automation o self-transition controllando segreti del relay e domini consentiti."
+              },
+              {
+                role: "Tool di Ticketing Automatico Cliente",
+                access: "Intake Email (Parser MIME)",
+                need: "Ricevere oggetti `[ISSUE-KEY]` puliti, aggiornamenti chiari e allegati MIME reali con nomi file sanificati senza credenziali Jira."
+              },
+              {
+                role: "Delivery Manager & Auditor",
+                access: "Cronologia Issue Jira (ADF)",
+                need: "Verificare cosa è stato inviato al cliente, a chi e con quali file allegati direttamente nei commenti Jira."
+              }
+            ]
+          },
+          {
+            num: "04",
+            id: "requirements",
+            title: "Requisiti",
+            subtitle: "Requisiti funzionali e non funzionali",
+            lead:
+              "I requisiti combinano compatibilità piena con i parser email esterni e sicurezza rigorosa tra Forge e relay SMTP.",
+            functional: [
+              "Modale Custom UI (`jira:issueAction`) con `[ISSUE-KEY] Summary` precompilato e selezione di nuovi file o allegati esistenti.",
+              "Indicatore live del budget 10 MB per prevenire payload troppo grandi prima dell'invio.",
+              "Upload automatico dei nuovi file su Jira (`POST /rest/api/3/issue/{key}/attachments`) e creazione del commento di audit ADF.",
+              "Webtrigger Forge (`email-attachments-webtrigger`) e Workflow Post-Function (`email-attachments-post-function`) per Automation e self-transition.",
+              "Selezione mirata allegati in automazione (`attachmentIds`, `changelog.items` o `latestAttachmentOnly: true`) per evitare reinvii di file storici.",
+              "Stato consegna in 4 fasi (`1. Upload to Jira`, `2. Jira Comment`, `3. Prepare Files`, `4. SMTP Relay`) con retry idempotente."
+            ],
+            nonFunctional: [
+              "Relay HTTPS-to-STARTTLS Disaccoppiato: Microservizio Express + Nodemailer su `smtp.mail.me.com:587` (STARTTLS) con alias dedicato revocabile e App-Specific Password.",
+              "Autenticazione Constant-Time: Confronto digest SHA-256 via `crypto.timingSafeEqual` su `Authorization: Bearer <RELAY_SECRET>`.",
+              "Segreti Cifrati: URL relay e `RELAY_SECRET` salvati in variabili Forge cifrate (`forge variables set --encrypt`).",
+              "Superficie HTTP Protetta: Header `helmet`, `express-rate-limit` su `/send`, limite JSON 15 MB, sanificazione nomi file e blocco estensioni eseguibili (`.exe`, `.bat`, `.ps1`, `.sh`)."
+            ]
+          },
+          {
+            num: "05",
+            id: "prioritisation",
+            title: "Prioritizzazione",
+            subtitle: "Come sono state selezionate le funzionalità MVP",
+            lead:
+              "L'MVP ha puntato a sbloccare in modo sicuro e affidabile l'integrazione di ticketing cliente prima di aggiungere adapter enterprise multi-provider.",
+            tiers: [
+              {
+                tier: "P0 · Integrazione Core (Rilasciato)",
+                items: [
+                  "Relay Express/Nodemailer HTTPS-to-SMTP protetto con auth Bearer constant-time e STARTTLS.",
+                  "Modale React/Vite `jira:issueAction` con selezione allegati e barra limite 10 MB.",
+                  "Download binari via Jira REST API v3 (incluso redirect 303 CDN) e commento audit ADF automatico.",
+                  "Sanificazione nomi file, blocco eseguibili, rate limiting e UX di recupero in 4 fasi."
+                ]
+              },
+              {
+                tier: "P1 · Workflow & Automation (Rilasciato)",
+                items: [
+                  "Webtrigger Forge per Jira Automation (`Send web request`) e webhook di workflow.",
+                  "Workflow Post-Function e filtro `changelog.items` / `latestAttachmentOnly` per self-transition."
+                ]
+              },
+              {
+                tier: "P2 · Rimandato Consapevolmente (Post-MVP)",
+                items: [
+                  "Adapter enterprise Microsoft Graph / Amazon SES / SendGrid (intercambiabili in `mailer.js`).",
+                  "Threading delle risposte email in ingresso e coda dead-letter con retry automatico."
+                ]
+              }
+            ]
+          },
+          {
+            num: "06",
+            id: "ux-decisions",
+            title: "Decisioni UX",
+            subtitle: "Navigazione, dashboard e flussi utente",
+            lead:
+              "L'obiettivo UX era rendere l'invio di un'email tracciata più rapido dell'apertura di Outlook, azzerando duplicati ed errori di dimensione.",
+            blocks: [
+              {
+                label: "Contesto Precompilato in Un Clic",
+                body: "L'apertura di 'Send Email with Attachments' precompila `[ISSUE-KEY] Summary` e destinatario predefinito, eliminando copia-incolla ripetitivi."
+              },
+              {
+                label: "Selettore Unificato & Barra 10 MB",
+                body: "Gli utenti selezionano allegati Jira esistenti (o 'Select all') e aggiungono nuovi file con barra live `0 B / 10.00 MB` prima dell'invio."
+              },
+              {
+                label: "Feedback Trasparente in 4 Fasi",
+                body: "Ogni fase (Upload, Commento, Preparazione File, Relay SMTP) mostra chiaramente `Done`, `Failed` o `Skipped`."
+              },
+              {
+                label: "Retry Parziale Senza Duplicati",
+                body: "Se upload e commento Jira riescono ma il relay fallisce, la UI sposta i file caricati tra gli allegati esistenti e deseleziona il commento per evitare duplicazioni al retry."
+              }
+            ]
+          },
+          {
+            num: "07",
+            id: "technical-constraints",
+            title: "Vincoli Tecnici",
+            subtitle: "Capacità Forge e API Atlassian",
+            lead:
+              "I confini del runtime Forge e della UI di workflow Jira Cloud hanno guidato direttamente l'architettura a due componenti.",
+            constraints: [
+              {
+                constraint: "Nessun Socket TCP/SMTP in Forge",
+                impact: "Atlassian Forge permette solo chiamate HTTP/HTTPS in uscita e blocca le porte SMTP 25/465/587.",
+                mitigation: "Architettura separata: app Forge + relay Docker Express/Nodemailer HTTPS-to-SMTP protetto da token Bearer SHA-256 constant-time."
+              },
+              {
+                constraint: "Nessuna Custom UI nelle Schermate di Transizione",
+                impact: "Jira Cloud non consente di inserire un modale Custom UI direttamente in una schermata di transizione workflow.",
+                mitigation: "Self-transition globale (*Any status → Itself*) con Transition Screen nativo e Workflow Webhook verso il Webtrigger Forge per inviare solo i file aggiunti nella transizione."
+              },
+              {
+                constraint: "Redirect 303 CDN sugli Allegati Jira",
+                impact: "`GET /rest/api/3/attachment/content/{id}` reindirizza al CDN media Atlassian richiedendo gestione binaria accurata.",
+                mitigation: "Helper dedicati in `jiraService.js` seguono i redirect, verificano i limiti in byte e codificano in Base64 in sicurezza."
+              },
+              {
+                constraint: "Allowlist Egress Rigida in manifest.yml",
+                impact: "Forge richiede di dichiarare ogni host esterno in `permissions.external.fetch.backend`.",
+                mitigation: "Egress limitato esclusivamente all'host HTTPS del relay (`https://*.trycloudflare.com` in dev, URL fisso in produzione)."
+              }
+            ]
+          },
+          {
+            num: "08",
+            id: "validation",
+            title: "Validazione",
+            subtitle: "Test, feedback e iterazioni",
+            lead:
+              "Entrambi i componenti sono stati validati con unit test dedicati, dry-run offline ed esecuzioni end-to-end su Jira Cloud e SMTP.",
+            blocks: [
+              {
+                label: "Suite di Unit Test Automatici",
+                body: "Test unitari per i validatori Forge (`test/validators.test.js`) e la sicurezza del relay (`test/relay.test.js` – auth timing-safe, limiti payload, blocco eseguibili)."
+              },
+              {
+                label: "Verifica Dry-Run SMTP Locale",
+                body: "`SMTP_DRY_RUN=true` consente di testare `/health` e `POST /send` con allegati Base64 via `curl` prima di collegare il server SMTP reale."
+              },
+              {
+                label: "Iterazione 1 — Invio Mirato Solo Nuovi Allegati",
+                body: "I primi test inviavano tutti gli allegati storici del ticket; `webtriggerHandler` ora legge `changelog.items` (fallback `latestAttachmentOnly`) inviando solo i file appena aggiunti."
+              },
+              {
+                label: "Iterazione 2 — Recupero Sicuro su Timeout Relay",
+                body: "Testando timeout del relay è stato introdotto il passaggio automatico dei file già caricati nella lista esistenti evitando doppi upload e commenti."
+              }
+            ]
+          },
+          {
+            num: "09",
+            id: "roadmap",
+            title: "Roadmap",
+            subtitle: "Miglioramenti futuri",
+            lead:
+              "Grazie all'isolamento del trasporto SMTP in `mailer.js`, l'architettura scala facilmente verso infrastrutture email enterprise.",
+            phases: [
+              {
+                horizon: "Breve Termine (Now)",
+                items: [
+                  "Sostituzione del trasporto iCloud con Microsoft Graph API, Amazon SES o SendGrid con dominio DKIM/SPF aziendale.",
+                  "Profili di routing e destinatari predefiniti per progetto salvati in Forge KVS."
+                ]
+              },
+              {
+                horizon: "Medio Termine (Next)",
+                items: [
+                  "Template email riutilizzabili con smart values (`{{issue.key}}`, `{{issue.summary}}`, riferimento ticket cliente).",
+                  "Webhook di conferma consegna per aggiornare il commento ADF su Jira in caso di bounce o ricezione."
+                ]
+              },
+              {
+                horizon: "Lungo Termine (Later)",
+                items: [
+                  "Threading automatico delle risposte email in ingresso collegandole all'issue Jira di origine.",
+                  "Coda dead-letter con retry esponenziale per gestire temporanei disservizi del mail server cliente."
+                ]
+              }
+            ]
+          },
+          {
+            num: "10",
+            id: "success-metrics",
+            title: "Metriche di Successo",
+            subtitle: "Come misurare il successo del prodotto",
+            lead:
+              "Il successo si misura sull'affidabilità di acquisizione nel ticketing cliente, sul tempo risparmiato dal supporto e sulla completezza dell'audit.",
+            metrics: [
+              {
+                category: "Affidabilità Integrazione",
+                metric: "100% Acquisizione Allegati MIME",
+                target: "Ogni log diagnostico, PDF e screenshot viene allegato automaticamente nel tool di ticketing del cliente."
+              },
+              {
+                category: "Efficienza Supporto",
+                metric: "< 30 sec Tempo di Invio",
+                target: "Eliminati i passaggi manuali di download/upload tra Jira e client email durante gli incident."
+              },
+              {
+                category: "Completezza Audit",
+                metric: "100% Copertura Commenti ADF",
+                target: "Ogni email verso il cliente e l'elenco allegati restano registrati automaticamente nell'issue Jira."
+              },
+              {
+                category: "Sicurezza Retry",
+                metric: "0 Upload / Commenti Duplicati",
+                target: "Il recupero da errori parziali garantisce zero file o commenti duplicati nei tentativi di reinvio."
+              }
+            ]
+          }
+        ]
+      }
+    }
   }
 ];

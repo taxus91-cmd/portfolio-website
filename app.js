@@ -242,9 +242,9 @@ const DEFAULT_NODES = [
     x: 415,
     y: 132,
     detail: {
-      en: "Built 8 Jira, JSM & Confluence Forge apps and toolkits (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcers).",
-      de: "8 eigene Jira-, JSM- & Confluence-Forge-Apps und Toolkits entwickelt (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcer).",
-      it: "Sviluppate 8 app Forge e toolkit per Jira, JSM e Confluence (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcer)."
+      en: "Built 9 Jira, JSM & Confluence Forge apps and toolkits (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Direct Email with Attachments, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcers).",
+      de: "9 eigene Jira-, JSM- & Confluence-Forge-Apps und Toolkits entwickelt (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Direct Email with Attachments, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcer).",
+      it: "Sviluppate 9 app Forge e toolkit per Jira, JSM e Confluence (JiraGuard, ScriptRunner-Lite, Issue Checklist, App Command Center, Direct Email with Attachments, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira & Confluence Announcer)."
     }
   },
   {
