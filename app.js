@@ -511,7 +511,6 @@ function renderFeaturedAtlassianApps() {
           <div class="card-thumb">
             <img src="${p.screenshot}" alt="${p.name}" loading="lazy" />
           </div>
-          <span class="project-tag ${p.badgeClass}">${p.badge}</span>
           <h4 class="project-title">${p.shortTitle}</h4>
           <p class="project-desc">${p.shortDesc}</p>
         </div>
@@ -1060,8 +1059,7 @@ function renderFeaturedCaseStudies() {
           <div class="card-thumb">
             <img src="${cs.screenshot}" alt="${cs.title}" loading="lazy" />
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-            <span class="project-tag ${cs.badgeClass}">${cs.badge}</span>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;">
             <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.readingTime} &middot; 10 ${t("cs.chapters", "Chapters")}</span>
           </div>
           <h3 class="project-title">${cs.title}</h3>

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218a" />
+  <link rel="stylesheet" href="styles.css?v=20261219b" />
 </head>
 
 <body>
@@ -163,10 +163,10 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261218a"></script>
-  <script src="case-studies-data.js?v=20261218b"></script>
-  <script src="i18n.js?v=20261218a"></script>
-  <script src="shared-ui.js?v=20261218a"></script>
+  <script src="projects-data.js?v=20261219b"></script>
+  <script src="case-studies-data.js?v=20261219b"></script>
+  <script src="i18n.js?v=20261219b"></script>
+  <script src="shared-ui.js?v=20261219b"></script>
   <script>
     (function () {
       const list = window.PROJECTS_DATA || [];
@@ -202,12 +202,9 @@
                 <span>${app.name}</span>
               </nav>
 
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
-                <span class="project-tag ${app.badgeClass}">${app.badge}</span>
-                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                  ${app.liveUrl ? `<a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.76rem;">${t("explainer.visitLive", "Visit Live Site ↗")}</a>` : ""}
-                  <a href="built.html" class="btn btn-ghost" style="padding:0.4rem 0.9rem;font-size:0.76rem;">${t("explainer.backAll", "← Back to All Apps")}</a>
-                </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0.5rem;">
+                ${app.liveUrl ? `<a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.76rem;">${t("explainer.visitLive", "Visit Live Site ↗")}</a>` : ""}
+                <a href="built.html" class="btn btn-ghost" style="padding:0.4rem 0.9rem;font-size:0.76rem;">${t("explainer.backAll", "← Back to All Apps")}</a>
               </div>
 
               <h1 class="hero-title" style="margin-top:1rem;">${app.name}</h1>
@@ -262,20 +259,17 @@
 
             <div class="business-case-grid">
               <article class="surface-card biz-card">
-                <span class="project-tag tag-automation">${t("explainer.problemTag", "THE PROBLEM")}</span>
-                <h3 style="margin:0.75rem 0 0;font-size:1.02rem;">${t("explainer.problemTitle", "Operational Friction")}</h3>
+                <h3 style="margin:0;font-size:1.02rem;">${t("explainer.problemTitle", "Operational Friction")}</h3>
                 <p style="margin:0.5rem 0 0;font-size:0.86rem;color:var(--ink-secondary);">${app.businessCase.problem}</p>
               </article>
 
               <article class="surface-card biz-card">
-                <span class="project-tag tag-atlassian">${t("explainer.solutionTag", "THE SOLUTION")}</span>
-                <h3 style="margin:0.75rem 0 0;font-size:1.02rem;">${t("explainer.solutionTitle", "Architecture & Approach")}</h3>
+                <h3 style="margin:0;font-size:1.02rem;">${t("explainer.solutionTitle", "Architecture & Approach")}</h3>
                 <p style="margin:0.5rem 0 0;font-size:0.86rem;color:var(--ink-secondary);">${app.businessCase.solution}</p>
               </article>
 
               <article class="surface-card biz-card">
-                <span class="project-tag tag-live">${t("explainer.outcomesTag", "OUTCOMES")}</span>
-                <h3 style="margin:0.75rem 0 0;font-size:1.02rem;">${t("explainer.outcomesTitle", "Measurable Value")}</h3>
+                <h3 style="margin:0;font-size:1.02rem;">${t("explainer.outcomesTitle", "Measurable Value")}</h3>
                 <ul class="role-bullets" style="margin-top:0.65rem;">
                   ${app.businessCase.outcomes.map((o) => `<li>${o}</li>`).join("")}
                 </ul>

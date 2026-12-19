@@ -13,7 +13,7 @@ window.CASE_STUDIES_DATA = [
     badgeClass: "tag-atlassian",
     title: "App Command Center for Confluence Cloud",
     shortDesc:
-      "Designing and shipping a zero-egress Atlassian Forge FinOps workbench to track Marketplace app spend, Australia/Sydney renewal rollovers, 12-month tier-jump forecasts, and role-based executive visibility.",
+      "Zero-egress Forge FinOps app for Marketplace spend, renewal tracking, and 12-month tier-jump forecasts.",
     tagline:
       "From scattered renewal spreadsheets to a single, zero-egress FinOps command center natively inside Confluence Cloud.",
     readingTime: "8 min read",
@@ -309,7 +309,7 @@ window.CASE_STUDIES_DATA = [
         badge: "FALLSTUDIE 01 · CONFLUENCE CLOUD · FINOPS",
         title: "App Command Center für Confluence Cloud",
         shortDesc:
-          "Konzeption und Entwicklung einer Zero-Egress Atlassian-Forge-FinOps-Workbench für Marketplace-App-Kosten, Australia/Sydney-Verlängerungsfristen, 12-Monats-Tier-Jump-Prognosen und rollenbasierte Transparenz.",
+          "Zero-Egress-Forge-FinOps-App für Marketplace-Kosten, Verlängerungen und 12-Monats-Prognosen.",
         tagline:
           "Von verstreuten Verlängerungs-Tabellen zu einer zentralen Zero-Egress-FinOps-Steuerzentrale nativ in Confluence Cloud.",
         readingTime: "8 Min. Lesezeit",
@@ -602,7 +602,7 @@ window.CASE_STUDIES_DATA = [
         badge: "CASE STUDY 01 · CONFLUENCE CLOUD · FINOPS",
         title: "App Command Center per Confluence Cloud",
         shortDesc:
-          "Progettazione e rilascio di una workbench FinOps zero-egress su Atlassian Forge per monitorare costi Marketplace, scadenze sul fuso Australia/Sydney, previsioni a 12 mesi con salti di fascia e visibilità controllata.",
+          "App Forge FinOps zero-egress per costi Marketplace, rinnovi e previsioni di spesa a 12 mesi.",
         tagline:
           "Da fogli di calcolo sparsi a un unico centro di controllo FinOps zero-egress nativamente dentro Confluence Cloud.",
         readingTime: "8 min di lettura",
@@ -902,7 +902,7 @@ window.CASE_STUDIES_DATA = [
     badgeClass: "tag-atlassian",
     title: "ScriptRunner-Lite for Jira Cloud",
     shortDesc:
-      "Reproducing 8 core ScriptRunner capabilities — Listeners, Behaviours (UIM), Workflow Validators, Post-Functions, Scheduled Jobs, Enhanced JQL, Script Console, and an encrypted KVS Secrets Vault — 100% natively on Atlassian Forge.",
+      "Reproducing 8 core ScriptRunner patterns natively on Atlassian Forge with zero external egress.",
     tagline:
       "Keeping mission-critical Jira automation, dynamic field behaviours, and workflow guardrails inside Atlassian's security boundary with zero external egress.",
     readingTime: "9 min read",
@@ -1197,7 +1197,7 @@ window.CASE_STUDIES_DATA = [
         badge: "FALLSTUDIE 02 · JIRA CLOUD · ZERO-EGRESS FORGE",
         title: "ScriptRunner-Lite für Jira Cloud",
         shortDesc:
-          "Umsetzung von 8 zentralen ScriptRunner-Funktionen — Listener, Behaviours (UIM), Workflow-Validatoren, Post-Functions, Scheduled Jobs, Enhanced JQL, Script Console und verschlüsseltem KVS-Vault — 100 % nativ auf Atlassian Forge.",
+          "8 zentrale ScriptRunner-Muster nativ auf Atlassian Forge umgesetzt – ohne externen Datenabfluss.",
         tagline:
           "Geschäftskritische Jira-Automatisierung, dynamische Feldregeln und Workflow-Guardrails innerhalb von Atlassians Sicherheitsgrenze ohne externen Datenabfluss.",
         readingTime: "9 Min. Lesezeit",
@@ -1489,7 +1489,7 @@ window.CASE_STUDIES_DATA = [
         badge: "CASE STUDY 02 · JIRA CLOUD · ZERO-EGRESS FORGE",
         title: "ScriptRunner-Lite per Jira Cloud",
         shortDesc:
-          "Riproduzione di 8 capacità chiave di ScriptRunner — Listener, Behaviour (UIM), Workflow Validator, Post-Function, Scheduled Job, Enhanced JQL, Script Console e Vault cifrato KVS — 100% nativamente su Atlassian Forge.",
+          "8 pattern chiave di ScriptRunner riprodotti nativamente su Atlassian Forge a zero egress.",
         tagline:
           "Mantenere automazioni Jira critiche, regole dinamiche sui campi e guardrail di workflow dentro il perimetro di sicurezza Atlassian con zero egress esterno.",
         readingTime: "9 min di lettura",

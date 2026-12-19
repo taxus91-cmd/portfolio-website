@@ -15,7 +15,7 @@ window.PROJECTS_DATA = [
     badgeClass: "tag-atlassian",
     featuredOnHome: true,
     shortDesc:
-      "Enterprise Jira Cloud governance suite scanning projects, permission schemes, workflows, and custom fields into a scored health dashboard with guided remediation.",
+      "Jira Cloud governance suite auditing projects, permissions, workflows, and custom fields with guided remediation.",
     chips: ["Atlassian Forge", "React + TypeScript", "Recharts", "Forge KVS"],
     screenshot: "assets/screenshots/jira-guard.png",
     screenshotCaption:
@@ -74,7 +74,7 @@ window.PROJECTS_DATA = [
         shortTitle: "JiraGuard — Governance & Config Manager",
         tagline: "Kontinuierliche Konfigurations-Audits, Custom-Field-Analyse, Berechtigungs-Risikoprüfung und Remediation-Tracking nativ in Jira Cloud.",
         badge: "JIRA CLOUD · FORGE · 7 MODULE",
-        shortDesc: "Enterprise-Jira-Cloud-Governance-Suite, die Projekte, Berechtigungsschemata, Workflows und Custom Fields in ein bewertetes Health-Dashboard mit geführter Behebung überführt.",
+        shortDesc: "Jira-Cloud-Governance-Suite für Projekt-, Berechtigungs-, Workflow- und Custom-Field-Audits mit geführter Behebung.",
         screenshotCaption: "JiraGuard-Übersicht mit Gesamt-Health-Score, Projektverteilung, Schweregrad-Aufschlüsselung und Konfigurations-Metriken.",
         telemetry: [
           { label: "Plattform", value: "Jira Cloud (Global & Admin Page)" },
@@ -110,7 +110,7 @@ window.PROJECTS_DATA = [
         shortTitle: "JiraGuard — Governance & Config Manager",
         tagline: "Audit continui della configurazione, analisi dei Custom Field, verifica dei rischi sui permessi e tracciamento delle correzioni nativamente in Jira Cloud.",
         badge: "JIRA CLOUD · FORGE · 7 MODULI",
-        shortDesc: "Suite enterprise di governance per Jira Cloud che analizza progetti, schemi permessi, workflow e campi personalizzati in una dashboard con punteggio e rimediazione guidata.",
+        shortDesc: "Suite di governance Jira Cloud per audit di progetti, permessi, workflow e campi personalizzati con rimediazione guidata.",
         screenshotCaption: "Dashboard principale di JiraGuard con health score globale, distribuzione dei progetti, gravità dei rilievi e indicatori di configurazione.",
         telemetry: [
           { label: "Piattaforma", value: "Jira Cloud (Global & Admin Page)" },
@@ -155,7 +155,7 @@ window.PROJECTS_DATA = [
     badgeClass: "tag-atlassian",
     featuredOnHome: true,
     shortDesc:
-      "Native Forge replacement for ScriptRunner reproducing Listeners, Behaviours (UIM), Workflow Validators, Post-Functions, Scheduled Jobs, Enhanced JQL, and a KVS Secret Vault.",
+      "Native Forge replacement for 8 core ScriptRunner patterns: Listeners, Behaviours, Validators, JQL, Cron, and KVS Vault.",
     chips: ["Atlassian Forge", "UI Modifications", "Workflow Validators", "Encrypted KVS Vault"],
     screenshot: "assets/screenshots/scriptrunner-lite.png",
     screenshotCaption:
@@ -214,7 +214,7 @@ window.PROJECTS_DATA = [
         shortTitle: "ScriptRunner-Lite — Zero-Egress Forge-Alternative",
         tagline: "8 zentrale ScriptRunner-Funktionen nativ auf Atlassian Forge umgesetzt – komplett ohne externen Datenabfluss.",
         badge: "JIRA CLOUD · FORGE · 8 MODULE",
-        shortDesc: "Native Forge-Alternative für ScriptRunner mit Listenern, Behaviours (UIM), Workflow-Validatoren, Post-Functions, Scheduled Jobs, Enhanced JQL und verschlüsseltem KVS-Vault.",
+        shortDesc: "Native Forge-Alternative für 8 ScriptRunner-Kernfunktionen: Listener, Behaviours, Validatoren, JQL, Cron und KVS-Vault.",
         screenshotCaption: "ScriptRunner-Lite Admin-Übersicht mit UIM-Registrierungsbereich und dem Live-Inventar aller 8 Forge-Module.",
         telemetry: [
           { label: "Plattform", value: "Jira Cloud (Admin, Issue Panel & UIM)" },
@@ -250,7 +250,7 @@ window.PROJECTS_DATA = [
         shortTitle: "ScriptRunner-Lite — Alternativa Forge Zero-Egress",
         tagline: "8 funzionalità chiave di ScriptRunner per Jira riprodotte nativamente su Atlassian Forge con zero egress esterno.",
         badge: "JIRA CLOUD · FORGE · 8 MODULI",
-        shortDesc: "Alternativa nativa Forge per ScriptRunner che riproduce Listener, Behaviour (UIM), Workflow Validator, Post-Function, Scheduled Job, Enhanced JQL e un Vault KVS cifrato.",
+        shortDesc: "Alternativa nativa Forge per 8 pattern chiave di ScriptRunner: Listener, Behaviour, Validator, JQL, Cron e KVS Vault.",
         screenshotCaption: "Pannello Admin di ScriptRunner-Lite con l'ambito UIM registrato e l'inventario live degli 8 moduli Forge.",
         telemetry: [
           { label: "Piattaforma", value: "Jira Cloud (Admin, Issue Panel & UIM)" },
@@ -293,7 +293,7 @@ window.PROJECTS_DATA = [
     category: "jira",
     badge: "RUNS ON ATLASSIAN · ZERO EGRESS",
     badgeClass: "tag-live",
-    featuredOnHome: true,
+    featuredOnHome: false,
     shortDesc:
       "Self-contained Jira Cloud checklist suite with live issue panels, project auto-apply templates, mandatory transition validators, and 3 executive dashboard gadgets.",
     chips: ["Runs on Atlassian", "Dashboard Gadgets", "JQL Entity Props", "AST Markdown"],
@@ -433,7 +433,7 @@ window.PROJECTS_DATA = [
     category: "confluence",
     badge: "CONFLUENCE CLOUD · FORGE · FINOPS",
     badgeClass: "tag-atlassian",
-    featuredOnHome: true,
+    featuredOnHome: false,
     shortDesc:
       "Tracks purchased Atlassian Marketplace apps, license expiry rollovers, 12-month spend forecasts, and Connect-to-Forge migration status with CSV import/export.",
     chips: ["Confluence Cloud", "12-Mo Spend Forecast", "Snapshot Macro", "Daily Cron Trigger"],
