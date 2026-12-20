@@ -989,6 +989,146 @@ window.PROJECTS_DATA = [
     }
   },
   {
+    slug: "jira-email-attachments",
+    name: "Jira Direct Email with Attachments",
+    shortTitle: "Direct Email with Attachments (Forge)",
+    tagline: "Send real file attachments directly from Jira Cloud issues and Automation rules via an authenticated SMTP relay—with full ADF audit comments.",
+    platform: "Jira Cloud",
+    category: "jira",
+    badge: "JIRA CLOUD · FORGE · SMTP RELAY",
+    badgeClass: "tag-atlassian",
+    featuredOnHome: false,
+    shortDesc:
+      "Jira Cloud Forge app and hardened SMTP relay enabling direct outbound emails with real file attachments for client ticketing integrations, plus ADF audit comments.",
+    chips: ["Atlassian Forge", "SMTP Relay", "Custom UI Modal", "Webtrigger & Post-Function"],
+    screenshot: "assets/screenshots/jira-email-attachments.png",
+    screenshotCaption:
+      "Send Email with Attachments Custom UI modal on INC-4821 displaying recipient fields, ADF audit comment toggle, 10 MB attachment budget meter, and existing Jira attachments selector.",
+    telemetry: [
+      { label: "Platform", value: "Jira Cloud (Issue Action, Webtrigger & Post-Function)" },
+      { label: "Runtime & UI", value: "Forge Node.js 22 · React/Vite Custom UI + Express/Nodemailer" },
+      { label: "Security", value: "SHA-256 Constant-Time Bearer Auth · STARTTLS · 10 MB Cap" },
+      { label: "Audit Trail", value: "Automatic ADF Issue Comment + Step-by-Step Delivery Status" }
+    ],
+    businessCase: {
+      headline: "Deliver real file attachments to external client ticketing systems without breaking Jira's audit trail.",
+      problem:
+        "Jira Cloud's native notifications only include authenticated links to attachments—causing automated client-side ticketing parsers to drop diagnostic logs, invoices, and compliance PDFs that require real MIME file attachments.",
+      solution:
+        "Combines a Jira Cloud Forge app (Custom UI Issue Action, Automation Webtrigger, and Workflow Post-Function) with a hardened Express/Nodemailer SMTP relay that streams Jira attachment binaries as real MIME attachments while logging an ADF audit comment on the issue.",
+      outcomes: [
+        "Enables automated client ticketing tools to ingest attachments natively without Jira credentials.",
+        "Supports interactive sends, workflow self-transitions, and Jira Automation rules with latest-attachment targeting.",
+        "Prevents duplicate uploads or comments via defensive 4-step status reporting and partial-retry recovery."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Compose or Trigger from Jira Cloud",
+        detail: "Users open the Send Email with Attachments modal (jira:issueAction), or Jira Automation / workflow webhooks invoke the Forge webtrigger with issue and attachment IDs."
+      },
+      {
+        step: "02",
+        title: "Upload & Log ADF Audit Comment",
+        detail: "New files upload via Jira REST API v3 (X-Atlassian-Token: no-check), and an Atlassian Document Format (ADF) audit comment records recipients, subject, and attached filenames."
+      },
+      {
+        step: "03",
+        title: "Fetch Binaries & Enforce 10 MB Guardrails",
+        detail: "The Forge backend downloads attachment binaries (following 303 CDN redirects), sanitizes filenames, blocks executable extensions, and enforces the 10 MB total payload budget."
+      },
+      {
+        step: "04",
+        title: "Authenticated SMTP Relay Dispatch",
+        detail: "Posts Base64 attachments over HTTPS with constant-time Bearer auth to the hardened Express/Nodemailer relay, which delivers real MIME attachments over STARTTLS."
+      }
+    ],
+    modules: [
+      { key: "send-email-attachments-action", type: "jira:issueAction", role: "Interactive React/Vite Custom UI modal with 10 MB budget meter" },
+      { key: "email-attachments-webtrigger", type: "webtrigger", role: "Endpoint for Jira Automation rules and workflow self-transition webhooks" },
+      { key: "email-attachments-post-function", type: "jira:workflowPostFunction", role: "Workflow post-function dispatching attachments on transition" },
+      { key: "icloud-smtp-relay", type: "Express + Nodemailer", role: "Hardened HTTPS-to-STARTTLS relay (helmet, rate-limit, timingSafeEqual)" }
+    ],
+    securityPosture:
+      "Constant-time SHA-256 Bearer authentication (`crypto.timingSafeEqual`), encrypted Forge environment variables (`RELAY_SECRET`), helmet headers, rate limiting, path-traversal sanitization, and executable file blocking.",
+    contactTopic: "ScriptRunner, Backbone Sync & REST APIs",
+    i18n: {
+      de: {
+        shortTitle: "Direct Email with Attachments (Forge)",
+        tagline: "Echte Dateianhänge direkt aus Jira-Cloud-Vorgängen und Automation-Regeln über ein authentifiziertes SMTP-Relay versenden – inklusive ADF-Audit-Kommentar.",
+        badge: "JIRA CLOUD · FORGE · SMTP-RELAY",
+        shortDesc: "Jira-Cloud-Forge-App und gehärtetes SMTP-Relay für direkten E-Mail-Versand mit echten Dateianhängen an externe Client-Ticketing-Systeme samt ADF-Audit-Kommentar.",
+        screenshotCaption: "Custom-UI-Modal 'Send Email with Attachments' auf INC-4821 mit Empfängern, ADF-Kommentar-Option, 10-MB-Budgetanzeige und Auswahl bestehender Jira-Anhänge.",
+        telemetry: [
+          { label: "Plattform", value: "Jira Cloud (Issue Action, Webtrigger & Post-Function)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React/Vite Custom UI + Express/Nodemailer" },
+          { label: "Sicherheit", value: "SHA-256 Constant-Time Bearer Auth · STARTTLS · 10-MB-Limit" },
+          { label: "Audit-Trail", value: "Automatischer ADF-Kommentar + 4-Stufen-Statusfeedback" }
+        ],
+        businessCase: {
+          headline: "Echte Dateianhänge an automatisierte Client-Ticketing-Systeme liefern, ohne den Jira-Audit-Trail zu verlieren.",
+          problem: "Native Jira-Cloud-Benachrichtigungen senden nur geschützte Links statt echter Dateien – automatisierte Ticketing-Systeme auf Kundenseite verwerfen dadurch Logs, Rechnungen und PDFs.",
+          solution: "Verbindet eine Jira-Cloud-Forge-App (Custom UI Modal, Automation-Webtrigger und Workflow-Post-Function) mit einem gehärteten Express/Nodemailer-SMTP-Relay für echte MIME-Anhänge samt ADF-Audit-Kommentar.",
+          outcomes: [
+            "Ermöglicht externen Client-Ticketing-Tools die automatische Verarbeitung von Anhängen ohne Jira-Zugangsdaten.",
+            "Unterstützt interaktiven Versand, Workflow-Self-Transitions und Jira Automation mit gezielter Anhangsauswahl.",
+            "Verhindert doppelte Uploads oder Kommentare durch 4-Stufen-Statusfeedback und sichere Retry-Logik."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Aus Jira Cloud starten oder triggern", detail: "Nutzer öffnen das Modal (jira:issueAction) oder Jira Automation / Workflow-Webhooks rufen den Forge-Webtrigger mit Issue- und Anhangs-IDs auf." },
+          { step: "02", title: "Upload & ADF-Audit-Kommentar", detail: "Neue Dateien werden über Jira REST API v3 hochgeladen und ein ADF-Kommentar protokolliert Empfänger, Betreff und Dateinamen." },
+          { step: "03", title: "Binärdaten laden & 10-MB-Prüfung", detail: "Das Forge-Backend lädt Anhangs-Binärdaten (inkl. 303-CDN-Redirect), bereinigt Dateinamen, blockiert ausführbare Endungen und prüft das 10-MB-Limit." },
+          { step: "04", title: "Authentifizierter SMTP-Relay-Versand", detail: "Sendet Base64-Anhänge per HTTPS und Constant-Time-Bearer-Auth an das Express/Nodemailer-Relay für echte MIME-Zustellung über STARTTLS." }
+        ],
+        modules: [
+          { key: "send-email-attachments-action", type: "jira:issueAction", role: "Interaktives React/Vite-Modal mit 10-MB-Budgetanzeige" },
+          { key: "email-attachments-webtrigger", type: "webtrigger", role: "Endpunkt für Jira-Automation-Regeln und Workflow-Webhooks" },
+          { key: "email-attachments-post-function", type: "jira:workflowPostFunction", role: "Workflow-Post-Function zum Versand bei Statusübergängen" },
+          { key: "icloud-smtp-relay", type: "Express + Nodemailer", role: "Gehärtetes HTTPS-zu-STARTTLS-Relay (helmet, rate-limit, timingSafeEqual)" }
+        ],
+        securityPosture: "Constant-Time SHA-256 Bearer-Authentifizierung (`crypto.timingSafeEqual`), verschlüsselte Forge-Umgebungsvariablen (`RELAY_SECRET`), Helmet-Header, Rate-Limiting und Blockierung ausführbarer Dateien."
+      },
+      it: {
+        shortTitle: "Direct Email with Attachments (Forge)",
+        tagline: "Invia allegati reali direttamente da Jira Cloud e Jira Automation tramite relay SMTP autenticato, con commento di audit ADF automatico.",
+        badge: "JIRA CLOUD · FORGE · SMTP RELAY",
+        shortDesc: "App Forge Jira Cloud e relay SMTP protetto per inviare email con veri allegati file verso sistemi di ticketing esterni, con commento di audit ADF.",
+        screenshotCaption: "Modale Custom UI 'Send Email with Attachments' su INC-4821 con destinatari, opzione commento ADF, indicatore limite 10 MB e selezione allegati esistenti.",
+        telemetry: [
+          { label: "Piattaforma", value: "Jira Cloud (Issue Action, Webtrigger & Post-Function)" },
+          { label: "Runtime & UI", value: "Forge Node.js 22 · React/Vite Custom UI + Express/Nodemailer" },
+          { label: "Sicurezza", value: "Auth Bearer Constant-Time SHA-256 · STARTTLS · Limite 10 MB" },
+          { label: "Audit Trail", value: "Commento ADF Automatico + Stato Consegna in 4 Fasi" }
+        ],
+        businessCase: {
+          headline: "Consegnare allegati reali ai sistemi di ticketing automatici dei clienti preservando l'audit trail su Jira.",
+          problem: "Le notifiche native di Jira Cloud inviano solo link autenticati agli allegati: i sistemi di ticketing automatici lato cliente scartano così log diagnostici, fatture e PDF che richiedono file MIME reali.",
+          solution: "Combina un'app Forge Jira Cloud (modale Custom UI, Webtrigger Automation e Post-Function) con un relay Express/Nodemailer protetto che trasmette i binari come veri allegati MIME registrando un commento ADF.",
+          outcomes: [
+            "Consente ai tool di ticketing client-side di acquisire gli allegati senza credenziali Jira.",
+            "Supporta invii interattivi, self-transition di workflow e regole Jira Automation con selezione mirata degli allegati.",
+            "Evita duplicazioni di file o commenti grazie al feedback in 4 fasi e al recupero sicuro in caso di retry."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Composizione o Trigger da Jira Cloud", detail: "Gli utenti aprono il modale (jira:issueAction) oppure Jira Automation / webhook di workflow richiamano il Webtrigger Forge." },
+          { step: "02", title: "Upload & Commento Audit ADF", detail: "I nuovi file vengono caricati via Jira REST API v3 e un commento ADF registra destinatari, oggetto e nomi dei file inviati." },
+          { step: "03", title: "Download Binari & Limite 10 MB", detail: "Il backend Forge scarica i binari (seguendo redirect 303 CDN), sanifica i nomi file, blocca estensioni eseguibili e applica il limite di 10 MB." },
+          { step: "04", title: "Invio tramite Relay SMTP Autenticato", detail: "Trasmette gli allegati Base64 via HTTPS con auth Bearer constant-time al relay Express/Nodemailer per consegna MIME su STARTTLS." }
+        ],
+        modules: [
+          { key: "send-email-attachments-action", type: "jira:issueAction", role: "Modale interattivo React/Vite con barra limite 10 MB" },
+          { key: "email-attachments-webtrigger", type: "webtrigger", role: "Endpoint per regole Jira Automation e webhook di workflow" },
+          { key: "email-attachments-post-function", type: "jira:workflowPostFunction", role: "Post-function di workflow per invio allegati su transizione" },
+          { key: "icloud-smtp-relay", type: "Express + Nodemailer", role: "Relay HTTPS-to-STARTTLS protetto (helmet, rate-limit, timingSafeEqual)" }
+        ],
+        securityPosture: "Autenticazione Bearer SHA-256 constant-time (`crypto.timingSafeEqual`), variabili Forge cifrate (`RELAY_SECRET`), header helmet, rate limiting, sanificazione path e blocco file eseguibili."
+      }
+    }
+  },
+  {
     slug: "confluence-announcer",
     name: "Confluence Announcer",
     shortTitle: "SG Announcer for Confluence (Forge)",
