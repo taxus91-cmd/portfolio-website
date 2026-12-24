@@ -988,10 +988,12 @@ document.getElementById("assistant-form").addEventListener("submit", (e) => {
 });
 
 ["job-mode-filter", "job-city-filter", "job-score-filter"].forEach((id) => {
-  document.getElementById(id).addEventListener("input", renderJobPreview);
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", renderJobPreview);
 });
 ["re-region-filter", "re-cap-filter", "re-dedupe-filter"].forEach((id) => {
-  document.getElementById(id).addEventListener("input", renderPropertyPreview);
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", renderPropertyPreview);
 });
 
 function setupHeaderScrollSpy() {
@@ -1085,8 +1087,8 @@ function refreshHomeDynamicSections() {
   renderFeaturedCaseStudies();
   renderTrajectory();
   renderEcosystem();
-  renderJobPreview();
-  renderPropertyPreview();
+  if (document.getElementById("job-preview-rows")) renderJobPreview();
+  if (document.getElementById("re-preview-rows")) renderPropertyPreview();
   renderAssistantLog();
   if (document.getElementById("cv-modal").classList.contains("is-open")) {
     renderFullCvModal();
