@@ -117,9 +117,24 @@
 
   function updateThemeIcon() {
     const icon = document.getElementById("theme-icon");
-    if (!icon) return;
     const theme = document.documentElement.getAttribute("data-theme") || "dark";
-    icon.textContent = theme === "dark" ? "☀" : "☾";
+    if (icon) {
+      icon.textContent = theme === "dark" ? "☀" : "☾";
+    }
+    const meta = document.getElementById("theme-color-meta");
+    if (meta) {
+      meta.setAttribute("content", theme === "dark" ? "#2e2e2e" : "#eae7e1");
+    }
+  }
+
+  function closeMobileMenu() {
+    const panel = document.getElementById("mobile-nav-panel");
+    const btn = document.getElementById("mobile-menu-btn");
+    if (panel) {
+      panel.classList.remove("is-open");
+      panel.setAttribute("aria-hidden", "true");
+    }
+    if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
   function getSearchItems() {
@@ -508,6 +523,22 @@
       return;
     }
 
+    const mobileBtn = e.target.closest("#mobile-menu-btn");
+    if (mobileBtn) {
+      const panel = document.getElementById("mobile-nav-panel");
+      if (panel) {
+        const opening = !panel.classList.contains("is-open");
+        panel.classList.toggle("is-open", opening);
+        panel.setAttribute("aria-hidden", opening ? "false" : "true");
+        mobileBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+      }
+      return;
+    }
+
+    if (e.target.closest("#mobile-nav-panel a, #mobile-nav-panel button")) {
+      closeMobileMenu();
+    }
+
     const openContactBtn = e.target.closest("[data-open-contact]");
     if (openContactBtn) {
       const d = document.getElementById("contact-drawer");
@@ -572,6 +603,14 @@
       e.preventDefault();
       openSearchModal();
       return;
+    }
+    if (e.key === "Escape") {
+      closeMobileMenu();
+      const drawer = document.getElementById("contact-drawer");
+      if (drawer && drawer.classList.contains("is-open")) {
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+      }
     }
     if (!isOpen) return;
 

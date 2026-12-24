@@ -3,7 +3,9 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" id="theme-color-meta" content="#2e2e2e" />
   <title>Federico Tassinari — Atlassian Program &amp; Application Manager</title>
   <meta name="description"
     content="Federico Tassinari — Atlassian Program &amp; Application Manager in Vienna. Jira Data Center, Confluence Cloud, Cloud Migrations, ScriptRunner, Backbone Sync, REST APIs, and local automation workflows." />
@@ -73,8 +75,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219b" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261224b" />
 </head>
 
 <body>
@@ -87,11 +89,9 @@
       </a>
 
       <nav class="header-nav" aria-label="Section navigation">
-        <a href="#overview" class="nav-link is-current" data-section="overview" data-i18n="nav.overview">Overview</a>
         <a href="built.html" class="nav-link" data-section="built" data-i18n="nav.built">What I've Built</a>
-        <a href="#focus" class="nav-link" data-section="focus" data-i18n="nav.focus">How I Work</a>
-        <a href="#trajectory" class="nav-link" data-section="trajectory" data-i18n="nav.trajectory">Trajectory</a>
         <a href="case-studies.html" class="nav-link" data-section="case-studies" data-i18n="nav.caseStudies">Case Studies</a>
+        <a href="#trajectory" class="nav-link" data-section="trajectory" data-i18n="nav.trajectory">Career</a>
         <a href="#assistant" class="nav-link" data-section="assistant" data-i18n="nav.assistant">CV Assistant</a>
         <button type="button" class="nav-link" data-open-contact data-section="contact" data-i18n="nav.contact">Contact</button>
       </nav>
@@ -114,6 +114,23 @@
         <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
           <span id="theme-icon" class="mono">☀</span>
         </button>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav-panel" class="mobile-nav-panel" aria-hidden="true">
+      <div class="mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="built.html" class="nav-link" data-i18n="nav.built">What I've Built</a>
+          <a href="case-studies.html" class="nav-link" data-i18n="nav.caseStudies">Case Studies</a>
+          <a href="#trajectory" class="nav-link" data-i18n="nav.trajectory">Career</a>
+          <a href="#assistant" class="nav-link" data-i18n="nav.assistant">CV Assistant</a>
+          <button type="button" class="nav-link" data-open-contact data-i18n="nav.contact">Contact</button>
+        </nav>
       </div>
     </div>
   </header>
@@ -269,89 +286,60 @@
       <div id="featured-atlassian-grid" class="cards-grid-2"></div>
 
       <div class="section-footer-cta" style="gap:0.75rem;flex-wrap:wrap;">
-        <a href="built.html" id="built-see-more-bottom" class="btn btn-cta-featured" data-i18n="built.seeMoreBtn">See all 13 Projects &rarr;</a>
         <a href="jira-automation.html" class="btn btn-secondary" data-i18n="built.jiraAutoBtn">Jira Automation Demo &rarr;</a>
       </div>
 
       <h3 class="subsection-label" data-i18n="built.branchingLabel">Side Projects · Automations</h3>
       <div class="cards-grid-2">
         <!-- Automated Job Searcher -->
-        <article class="surface-card project-card">
+        <a href="app.html?slug=job-collector" class="surface-card project-card project-card-link">
           <div>
-            <div style="display:flex;justify-content:flex-end;align-items:center;gap:0.5rem;">
-              <a href="app.html?slug=job-collector" class="card-cta-arrow mono" style="font-size:0.72rem;" data-i18n="built.readPager">Read 1-Pager &rarr;</a>
+            <div class="card-thumb">
+              <img src="assets/screenshots/job-collector.png" alt="Automated Job Searcher" loading="lazy" />
             </div>
             <h4 class="project-title" data-i18n="auto.jobTitle">Automated Job Searcher (job-collector)</h4>
             <p class="project-desc" data-i18n="auto.jobDesc">
               Daily local Python pipeline scraping LinkedIn, karriere.at, and Indeed into SQLite with rule-based scoring and email digests.
             </p>
-
-            <div class="recessed-box filter-bar">
-              <select id="job-mode-filter" class="control-input" aria-label="Filter job work mode">
-                <option value="all" data-i18n="auto.modeAll">Mode: All</option>
-                <option value="Hybrid" data-i18n="auto.modeHybrid">Hybrid</option>
-                <option value="Remote" data-i18n="auto.modeRemote">Remote</option>
-              </select>
-              <select id="job-city-filter" class="control-input" aria-label="Filter job city">
-                <option value="all" data-i18n="auto.cityAll">City: All</option>
-                <option value="Vienna" data-i18n="auto.cityVienna">Vienna</option>
-                <option value="Budapest" data-i18n="auto.cityBudapest">Budapest</option>
-              </select>
-              <label class="control-input" style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
-                <span class="mono" style="font-size:0.68rem;"><span data-i18n="auto.minPrefix">Min</span> <strong id="job-score-val">80</strong>%</span>
-                <input id="job-score-filter" type="range" min="70" max="95" step="5" value="80" style="width:4.2rem;accent-color:var(--accent-primary);" />
-              </label>
+          </div>
+          <div>
+            <div class="chip-row" style="margin-bottom:0.85rem;">
+              <span class="chip">Python</span>
+              <span class="chip">SQLite</span>
+              <span class="chip">Hermes Cron</span>
+              <span class="chip">HTML Email Digest</span>
             </div>
-
-            <div id="job-preview-rows" class="preview-list"></div>
+            <div class="card-footer-row">
+              <span>Local Automation</span>
+              <span class="card-cta-arrow" data-i18n="built.readPager">Read 1-Pager &rarr;</span>
+            </div>
           </div>
-
-          <div class="chip-row">
-            <span class="chip">Python</span>
-            <span class="chip">SQLite</span>
-            <span class="chip">Hermes Cron</span>
-            <span class="chip">HTML Email Digest</span>
-          </div>
-        </article>
+        </a>
 
         <!-- Austrian Real Estate Scraper -->
-        <article class="surface-card project-card">
+        <a href="app.html?slug=real-estate-scraper" class="surface-card project-card project-card-link">
           <div>
-            <div style="display:flex;justify-content:flex-end;align-items:center;gap:0.5rem;">
-              <a href="app.html?slug=real-estate-scraper" class="card-cta-arrow mono" style="font-size:0.72rem;" data-i18n="built.readPager">Read 1-Pager &rarr;</a>
+            <div class="card-thumb">
+              <img src="assets/screenshots/real-estate-scraper.png" alt="Austrian Real Estate Scraper" loading="lazy" />
             </div>
             <h4 class="project-title" data-i18n="auto.reTitle">Austrian Real Estate Scraper (Immo Scraper Studio)</h4>
             <p class="project-desc" data-i18n="auto.reDesc">
               Multi-portal Austrian property monitor with cross-portal deduplication, SQLite price tracking, runner UI, and email alerts.
             </p>
-
-            <div class="recessed-box filter-bar">
-              <select id="re-region-filter" class="control-input" aria-label="Filter property region">
-                <option value="all" data-i18n="auto.regionAll">Region: All</option>
-                <option value="Vienna" data-i18n="auto.regionVienna">Vienna</option>
-                <option value="Lower Austria" data-i18n="auto.regionLowerAustria">Lower Austria</option>
-              </select>
-              <select id="re-cap-filter" class="control-input" aria-label="Filter property price cap">
-                <option value="550000" data-i18n="auto.cap550">Cap: &le; &euro;550k</option>
-                <option value="420000" data-i18n="auto.cap420">Cap: &le; &euro;420k</option>
-                <option value="350000" data-i18n="auto.cap350">Cap: &le; &euro;350k</option>
-              </select>
-              <label class="control-input" style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
-                <input id="re-dedupe-filter" type="checkbox" checked style="accent-color:var(--accent-primary);" />
-                <span data-i18n="auto.dedupe">Deduplicated</span>
-              </label>
+          </div>
+          <div>
+            <div class="chip-row" style="margin-bottom:0.85rem;">
+              <span class="chip">FastAPI / Python</span>
+              <span class="chip">SQLite</span>
+              <span class="chip">Cross-Portal Dedupe</span>
+              <span class="chip">pytest</span>
             </div>
-
-            <div id="re-preview-rows" class="preview-list"></div>
+            <div class="card-footer-row">
+              <span>Multi-Portal Monitor</span>
+              <span class="card-cta-arrow" data-i18n="built.readPager">Read 1-Pager &rarr;</span>
+            </div>
           </div>
-
-          <div class="chip-row">
-            <span class="chip">FastAPI / Python</span>
-            <span class="chip">SQLite</span>
-            <span class="chip">Cross-Portal Dedupe</span>
-            <span class="chip">pytest</span>
-          </div>
-        </article>
+        </a>
       </div>
     </section>
 
@@ -369,15 +357,15 @@
         <div>
           <h3 class="subsection-label" style="margin-top:0;" data-i18n="focus.principlesTitle">Core Principles</h3>
           <ul class="principle-list">
-            <li class="surface-card principle-item">
+            <li class="principle-item">
               <div class="principle-title" data-i18n="focus.p1Title">Governance Before Customization</div>
               <div class="principle-body" data-i18n="focus.p1Body">Exhaust native Jira &amp; Confluence workflows before adding scripts or add-ons.</div>
             </li>
-            <li class="surface-card principle-item">
+            <li class="principle-item">
               <div class="principle-title" data-i18n="focus.p2Title">Sandbox-First Releases</div>
               <div class="principle-body" data-i18n="focus.p2Body">Test every schema change, script, and upgrade in sandbox before production.</div>
             </li>
-            <li class="surface-card principle-item">
+            <li class="principle-item">
               <div class="principle-title" data-i18n="focus.p3Title">Automate Repetitive Toil</div>
               <div class="principle-body" data-i18n="focus.p3Body">Replace manual checks with deterministic APIs, syncs, and scheduled pipelines.</div>
             </li>
@@ -387,15 +375,15 @@
         <div>
           <h3 class="subsection-label" style="margin-top:0;" data-i18n="focus.tracksTitle">Engagement Tracks</h3>
           <ul class="principle-list">
-            <li class="surface-card principle-item">
+            <li class="principle-item">
               <div class="principle-title" data-i18n="focus.t1Title">Senior Roles</div>
               <div class="principle-body" data-i18n="focus.t1Body">Atlassian Program / Application Manager or Technical Delivery Lead (Vienna Hybrid / Remote).</div>
             </li>
-            <li class="surface-card principle-item">
+            <li class="principle-item">
               <div class="principle-title" data-i18n="focus.t2Title">Freelance · Atlassian &amp; Cloud</div>
               <div class="principle-body" data-i18n="focus.t2Body">Jira Cloud migrations, ScriptRunner &amp; Backbone Sync, custom Forge apps, and governance.</div>
             </li>
-            <li class="surface-card principle-item">
+            <li class="principle-item">
               <div class="principle-title" data-i18n="focus.t3Title">Freelance · APIs &amp; Automation</div>
               <div class="principle-body" data-i18n="focus.t3Body">REST API connectors, scheduled scrapers, monitoring pipelines, and automated digests.</div>
             </li>
@@ -469,10 +457,6 @@
       </div>
 
       <div id="featured-case-studies-grid" class="cards-grid-2"></div>
-
-      <div class="section-footer-cta">
-        <a href="case-studies.html" class="btn btn-ghost" data-i18n="caseStudies.seeAllBtn">Open Case Studies Library &rarr;</a>
-      </div>
     </section>
 
     <!-- 6. CREDENTIALS & GROUNDED CV ASSISTANT -->
@@ -713,11 +697,11 @@
   <!-- Toast Banner -->
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261220a"></script>
-  <script src="case-studies-data.js?v=20261220a"></script>
-  <script src="i18n.js?v=20261220a"></script>
-  <script src="shared-ui.js?v=20261220a"></script>
-  <script src="app.js?v=20261220a"></script>
+  <script src="projects-data.js?v=20261224a"></script>
+  <script src="case-studies-data.js?v=20261224a"></script>
+  <script src="i18n.js?v=20261224a"></script>
+  <script src="shared-ui.js?v=20261224a"></script>
+  <script src="app.js?v=20261224a"></script>
 </body>
 
 </html>

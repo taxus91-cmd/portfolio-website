@@ -3,7 +3,9 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" id="theme-color-meta" content="#2e2e2e" />
   <title>Advanced Jira Automation Showcase — Federico Tassinari</title>
   <meta name="description"
     content="Conceptual Jira Automation architecture showcase by Federico Tassinari: Release Readiness Gate interactive simulator, Stale Issue Escalation, Cross-Project Dependency Sync, governance checklist, and measurement plan." />
@@ -22,8 +24,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219b" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261224b" />
 </head>
 
 <body>
@@ -36,11 +38,9 @@
       </a>
 
       <nav class="header-nav" aria-label="Section navigation">
-        <a href="index.html#overview" class="nav-link" data-i18n="nav.overview">Overview</a>
         <a href="built.html" class="nav-link is-current" data-i18n="nav.built">What I've Built</a>
-        <a href="index.html#focus" class="nav-link" data-i18n="nav.focus">How I Work</a>
-        <a href="index.html#trajectory" class="nav-link" data-i18n="nav.trajectory">Trajectory</a>
         <a href="case-studies.html" class="nav-link" data-i18n="nav.caseStudies">Case Studies</a>
+        <a href="index.html#trajectory" class="nav-link" data-i18n="nav.trajectory">Career</a>
         <a href="index.html#assistant" class="nav-link" data-i18n="nav.assistant">CV Assistant</a>
         <button type="button" class="nav-link" data-open-contact data-i18n="nav.contact">Contact</button>
       </nav>
@@ -63,6 +63,23 @@
         <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
           <span id="theme-icon" class="mono">☀</span>
         </button>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav-panel" class="mobile-nav-panel" aria-hidden="true">
+      <div class="mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="built.html" class="nav-link is-current" data-i18n="nav.built">What I've Built</a>
+          <a href="case-studies.html" class="nav-link" data-i18n="nav.caseStudies">Case Studies</a>
+          <a href="index.html#trajectory" class="nav-link" data-i18n="nav.trajectory">Career</a>
+          <a href="index.html#assistant" class="nav-link" data-i18n="nav.assistant">CV Assistant</a>
+          <button type="button" class="nav-link" data-open-contact data-i18n="nav.contact">Contact</button>
+        </nav>
       </div>
     </div>
   </header>
@@ -774,11 +791,11 @@ HARD ENFORCEMENT (SEPARATE SYNCHRONOUS CONTROL):
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261220a"></script>
-  <script src="case-studies-data.js?v=20261220a"></script>
-  <script src="i18n.js?v=20261220a"></script>
-  <script src="shared-ui.js?v=20261220a"></script>
-  <script src="jira-automation.js?v=20261220a"></script>
+  <script src="projects-data.js?v=20261224a"></script>
+  <script src="case-studies-data.js?v=20261224a"></script>
+  <script src="i18n.js?v=20261224a"></script>
+  <script src="shared-ui.js?v=20261224a"></script>
+  <script src="jira-automation.js?v=20261224a"></script>
 </body>
 
 </html>
