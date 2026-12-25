@@ -879,7 +879,7 @@ function animateTelemetryCounters() {
   counters.forEach((el) => {
     const end = Number(el.dataset.target || 0);
     const suffix = el.dataset.plus === "true" ? "+" : "";
-    const duration = 750;
+    const duration = 860;
     const start = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - start) / duration);
