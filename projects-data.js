@@ -1564,15 +1564,15 @@ window.PROJECTS_DATA = [
     featuredOnHome: false,
     liveUrl: "https://taxus91-cmd.github.io/mr-badger-website/",
     shortDesc:
-      "Official brand landing page & online shop for Mr. Badger (Wien) implementing the four-color guideline palette, custom Gambarino & Be Vietnam Pro typography, SVG logo kit, interactive bundles, and Stempelkarte loyalty showcase.",
-    chips: ["Brand Guidelines UI", "Custom Typography", "E-Commerce UX", "GitHub Pages"],
+      "Official brand storefront for Mr. Badger (Vienna) featuring the 4-color guideline palette, Gambarino & Be Vietnam Pro typography, EN/DE language switcher, Account login/register modal, and interactive bundles.",
+    chips: ["Brand Guidelines UI", "EN/DE Switcher", "Account Modal & Cart", "GitHub Pages"],
     screenshot: "assets/screenshots/mr-badger-website.png",
     screenshotCaption:
-      "Mr. Badger hero and navigation bar featuring the official Burgundy Brown, Coffee Bean Brown, Cream, and Latte palette, arch-framed espresso photography, batch availability bar, and trademarked badger illustrations.",
+      "Mr. Badger hero and navigation bar featuring the EN/DE language switcher, Account modal trigger, Burgundy/Cream/Latte palette, arch-framed espresso photography, and batch availability bar.",
     telemetry: [
       { label: "Platform", value: "Static Web App · GitHub Pages (HTTPS)" },
       { label: "Brand System", value: "4-Color Palette · Gambarino & Be Vietnam Pro" },
-      { label: "UX Components", value: "Bundles, Cart Drawer, 5-Step Roast & FAQ" },
+      { label: "UX Components", value: "EN/DE i18n, Account Modal, Bundles, Cart & FAQ" },
       { label: "Live URL", value: "taxus91-cmd.github.io/mr-badger-website" }
     ],
     businessCase: {
@@ -1624,12 +1624,12 @@ window.PROJECTS_DATA = [
         tagline: "Konversionsstarke Landingpage und Online-Shop für die Wiener Kaffee-Marke Mr. Badger – exakt nach dem offiziellen Brand Guideline Booklet umgesetzt.",
         platform: "Web- & Markendesign",
         badge: "MARKEN-WEBSITE · LIVE AUF GITHUB PAGES",
-        shortDesc: "Offizielle Marken-Landingpage & Shop-Entwurf für Mr. Badger (Wien) mit Vier-Farben-Palette, Gambarino- & Be-Vietnam-Pro-Typografie, SVG-Logokit, Genuss-Paketen und Stempelkarte.",
-        screenshotCaption: "Mr. Badger Hero-Bereich mit offizieller Farbpalette (Burgundy Brown, Coffee Bean Brown, Cream, Latte), Bogen-Fotografie, Röstchargen-Leiste und Dachs-Illustrationen.",
+        shortDesc: "Offizielle Marken-Storefront für Mr. Badger (Wien) mit 4-Farben-Palette, Gambarino- & Be-Vietnam-Pro-Typografie, EN/DE-Sprachumschalter, Account-Login/Registrierung und Genuss-Paketen.",
+        screenshotCaption: "Mr. Badger Hero-Bereich mit EN/DE-Sprachumschalter, Account-Modal, offizieller Farbpalette, Bogen-Fotografie und Röstchargen-Leiste.",
         telemetry: [
           { label: "Plattform", value: "Statische Web-App · GitHub Pages (HTTPS)" },
           { label: "Markensystem", value: "4-Farben-Palette · Gambarino & Be Vietnam Pro" },
-          { label: "UX-Komponenten", value: "Pakete, Warenkorb, 5-Stufen-Röstung & FAQ" },
+          { label: "UX-Komponenten", value: "EN/DE i18n, Account-Modal, Pakete, Warenkorb & FAQ" },
           { label: "Live-URL", value: "taxus91-cmd.github.io/mr-badger-website" }
         ],
         businessCase: {
@@ -1661,12 +1661,12 @@ window.PROJECTS_DATA = [
         tagline: "Landing page e shop online orientati alla conversione per il brand di caffè italiano a Vienna Mr. Badger, fedele al 100% al Brand Guideline Booklet.",
         platform: "Web & Brand Design",
         badge: "SITO BRAND · LIVE SU GITHUB PAGES",
-        shortDesc: "Landing page ufficiale e vetrina e-commerce per Mr. Badger (Vienna) con palette a 4 colori, font Gambarino & Be Vietnam Pro, logo kit SVG, bundle prodotto e tessera fedeltà Stempelkarte.",
-        screenshotCaption: "Sezione hero di Mr. Badger con palette ufficiale (Burgundy Brown, Coffee Bean Brown, Cream, Latte), fotografia espresso ad arco, barra disponibilità lotto e illustrazioni del tasso.",
+        shortDesc: "Vetrina e-commerce ufficiale per Mr. Badger (Vienna) con palette a 4 colori, font Gambarino & Be Vietnam Pro, selettore EN/DE, modale Account Login/Registrazione e bundle prodotto.",
+        screenshotCaption: "Sezione hero di Mr. Badger con selettore EN/DE, accesso Account, palette ufficiale, fotografia espresso ad arco e barra disponibilità lotto.",
         telemetry: [
           { label: "Piattaforma", value: "Web App Statica · GitHub Pages (HTTPS)" },
           { label: "Identità Visiva", value: "Palette 4 Colori · Gambarino & Be Vietnam Pro" },
-          { label: "Componenti UX", value: "Bundle, Carrello, Percorso Tostatura & FAQ" },
+          { label: "Componenti UX", value: "EN/DE i18n, Modale Account, Bundle, Carrello & FAQ" },
           { label: "URL Live", value: "taxus91-cmd.github.io/mr-badger-website" }
         ],
         businessCase: {
@@ -1692,6 +1692,148 @@ window.PROJECTS_DATA = [
           { key: "assets/keyvisuals/", type: "Illustrazioni & Foto", role: "Illustrazioni registrate del tasso e fotografie espresso ottimizzate" }
         ],
         securityPosture: "Sito statico HTML/CSS/JS puro con font e asset inclusi localmente, zero tracker di terze parti e HTTPS forzato tramite GitHub Pages."
+      }
+    }
+  },
+  {
+    slug: "bill-optimizer",
+    name: "Bill Optimizer — Local Utility & Telecom Analyzer",
+    shortTitle: "Bill Optimizer (Docling + Ollama + FastAPI)",
+    tagline: "Privacy-first local utility & telecom bill analyzer for Austria, Italy, and Hungary—with E-Control tariff comparison, Year-1 vs. Year-2 ranking, and trap-tariff detection.",
+    platform: "Python · FastAPI · Local AI",
+    category: "automation",
+    badge: "100% LOCAL AI · DOCLING + OLLAMA",
+    badgeClass: "tag-live",
+    featuredOnHome: false,
+    shortDesc:
+      "Privacy-first local bill analyzer parsing PDFs and phone photos via Docling + Ollama (qwen2.5), comparing Austria/Italy/Hungary energy & telecom tariffs, and flagging Year-2 trap hikes.",
+    chips: ["React + FastAPI", "Docling + Ollama", "Pydantic v2", "E-Control API"],
+    screenshot: "assets/screenshots/bill-optimizer.png",
+    screenshotCaption:
+      "Bill Optimizer React + FastAPI interface showing the 3-country toggle (Austria, Italy, Hungary), EN/DE switcher, local Ollama extraction dropzone, E-Control Tarifkalkulator integration, and sample bills.",
+    telemetry: [
+      { label: "Platform", value: "React/TS + FastAPI Web App & Cron Watcher" },
+      { label: "Local AI Stack", value: "Docling + Ollama (qwen2.5:14b & qwen2.5vl:7b)" },
+      { label: "Markets", value: "Austria (E-Control), Italy & Hungary" },
+      { label: "Privacy", value: "100% Local Processing · Zero Cloud Uploads" }
+    ],
+    businessCase: {
+      headline: "Spot utility & telecom overpayments and trap tariffs without ever uploading IBANs or personal bills to the cloud.",
+      problem:
+        "Household electricity, gas, internet, and mobile bills contain sensitive personal data (IBANs, addresses, meter IDs), while comparison portals often rank 'trap tariffs' with steep Year-2 price hikes artificially high.",
+      solution:
+        "Bill Optimizer parses PDF invoices and phone photos 100% locally on Apple Silicon using Docling + Ollama + strict Pydantic v2 schemas, queries official tariff APIs (such as Austria's E-Control Tarifkalkulator), models Year-1 vs. Year-2 post-bonus costs, and alerts when net savings exceed €100/yr or contracts near expiry.",
+      outcomes: [
+        "Zero cloud uploads—sensitive IBANs, addresses, and meter numbers never leave the local machine.",
+        "Flags trap tariffs with steep Year-2 renewals and runs arithmetic sanity checks on extracted totals.",
+        "Supports Austria, Italy, and Hungary with localized portals, VAT rates, postal codes, and automated inbox folder watching."
+      ]
+    },
+    howItWorks: [
+      {
+        step: "01",
+        title: "Local PDF & Vision Extraction",
+        detail: "Converts PDFs to Markdown via Docling and extracts structured JSON with Ollama (qwen2.5:14b) or parses phone photos via qwen2.5vl:7b under strict Pydantic v2 schemas."
+      },
+      {
+        step: "02",
+        title: "Arithmetic Sanity Check",
+        detail: "Validates calculated unit energy/telecom cost against printed invoice totals, flagging >35% discrepancies (such as grid fees or VAT) before ranking."
+      },
+      {
+        step: "03",
+        title: "3-Country Tariff Benchmarking",
+        detail: "Queries Austria's E-Control Tarifkalkulator REST API, Playwright telecom scrapers, and localized Italy/Hungary market data across electricity, gas, internet, and mobile."
+      },
+      {
+        step: "04",
+        title: "Trap-Tariff Ranking & Expiry Alerts",
+        detail: "Compares Year-1 (with switching bonus) vs. Year-2 post-bonus totals, flags trap tariffs, and fires alerts for >€100/yr savings or contracts ending within 60 days."
+      }
+    ],
+    modules: [
+      { key: "api.py + frontend/", type: "React + FastAPI", role: "Interactive Upload & Analyze, Market Search, and Saved & Alerts UI" },
+      { key: "src/extractor.py", type: "Docling + Ollama", role: "100% local PDF/image extraction with Pydantic v2 schema validation" },
+      { key: "src/tariffs/", type: "E-Control & Playwright", role: "Austrian E-Control REST client, telecom scraper & 3-country market profiles" },
+      { key: "src/ranker.py + watcher.py", type: "Ranking & Cron", role: "Year-1/Year-2 trap-tariff detector, €100 savings alerts & inbox watcher" }
+    ],
+    securityPosture:
+      "100% local execution on Apple Silicon via Docling and Ollama. Personal bills, IBANs, and meter IDs are never transmitted to any third-party LLM or cloud OCR provider.",
+    contactTopic: "Automation / Scraping Pipeline",
+    i18n: {
+      de: {
+        shortTitle: "Bill Optimizer (Docling + Ollama + FastAPI)",
+        tagline: "Datenschutzfreundlicher lokaler Energie- & Telekom-Rechnungsprüfer für Österreich, Italien und Ungarn – mit E-Control-Tarifvergleich, Jahr-1/Jahr-2-Ranking und Lockangebot-Erkennung.",
+        platform: "Python · FastAPI · Lokale KI",
+        badge: "100 % LOKALE KI · DOCLING + OLLAMA",
+        shortDesc: "Lokaler Rechnungsprüfer mit Docling + Ollama (qwen2.5) für PDFs und Fotos, 3-Länder-Tarifvergleich (AT/IT/HU) und Warnung vor teuren Jahr-2-Lockangeboten.",
+        screenshotCaption: "Bill Optimizer React + FastAPI Oberfläche mit 3-Länder-Umschalter (Österreich, Italien, Ungarn), EN/DE-Wechsel, lokalem Ollama-Upload und E-Control-Tarifkalkulator.",
+        telemetry: [
+          { label: "Plattform", value: "React/TS + FastAPI Web-App & Cron-Watcher" },
+          { label: "Lokaler KI-Stack", value: "Docling + Ollama (qwen2.5:14b & qwen2.5vl:7b)" },
+          { label: "Märkte", value: "Österreich (E-Control), Italien & Ungarn" },
+          { label: "Datenschutz", value: "100 % lokal · Keine Cloud-Uploads" }
+        ],
+        businessCase: {
+          headline: "Überzahlte Strom-, Gas- & Telekomtarife erkennen, ohne IBANs oder Rechnungen in die Cloud zu laden.",
+          problem: "Energie- und Mobilfunkrechnungen enthalten sensible Daten (IBAN, Zählernummer, Adresse), während Vergleichsportale oft Lockangebote mit hohen Jahr-2-Preissprüngen zu hoch ranken.",
+          solution: "Bill Optimizer extrahiert PDFs und Fotos zu 100 % lokal per Docling + Ollama + Pydantic v2, vergleicht gegen offizielle Tarif-APIs (z. B. E-Control), berechnet Jahr-1 vs. Jahr-2-Kosten und warnt bei >100 €/Jahr Ersparnis oder Vertragsende.",
+          outcomes: [
+            "Keine Cloud-Uploads – IBANs, Adressen und Zählernummern verlassen niemals den eigenen Rechner.",
+            "Markiert Lockangebote mit steilen Jahr-2-Erhöhungen und führt rechnerische Plausibilitätschecks durch.",
+            "Unterstützt Österreich, Italien und Ungarn inklusive lokalem Ordner-Watcher für automatische Verarbeitung."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Lokale PDF- & Foto-Extraktion", detail: "Wandelt PDFs per Docling in Markdown um und extrahiert strukturierte Daten lokal via Ollama (qwen2.5:14b / qwen2.5vl:7b) und Pydantic v2." },
+          { step: "02", title: "Rechnerische Plausibilitätsprüfung", detail: "Prüft berechnete Verbrauchskosten gegen den Rechnungsbetrag und markiert Abweichungen >35 % (z. B. Netzgebühren oder MwSt.)." },
+          { step: "03", title: "3-Länder-Tarifvergleich", detail: "Fragt die E-Control Tarifkalkulator-API, Playwright-Telekom-Scraper sowie lokale Profile für Österreich, Italien und Ungarn ab." },
+          { step: "04", title: "Lockangebot-Ranking & Alerts", detail: "Vergleicht Jahr-1- (inkl. Wechselbonus) vs. Jahr-2-Kosten und alarmiert bei >100 €/Jahr Ersparnis oder <60 Tagen Restlaufzeit." }
+        ],
+        modules: [
+          { key: "api.py + frontend/", type: "React + FastAPI", role: "Oberfläche für Upload & Analyse, Marktsuche und gespeicherte Alerts" },
+          { key: "src/extractor.py", type: "Docling + Ollama", role: "100 % lokale PDF-/Bild-Extraktion mit Pydantic-v2-Validierung" },
+          { key: "src/tariffs/", type: "E-Control & Playwright", role: "Österreichischer E-Control-Client, Telekom-Scraper & 3-Länder-Profile" },
+          { key: "src/ranker.py + watcher.py", type: "Ranking & Cron", role: "Jahr-1/Jahr-2-Lockangebot-Erkennung, 100-€-Alerts & Inbox-Watcher" }
+        ],
+        securityPosture: "100 % lokale Ausführung auf Apple Silicon via Docling und Ollama. Persönliche Rechnungen, IBANs und Zählernummern werden niemals an Cloud-LLMs gesendet."
+      },
+      it: {
+        shortTitle: "Bill Optimizer (Docling + Ollama + FastAPI)",
+        tagline: "Analizzatore locale privacy-first per bollette luce, gas e telecom in Austria, Italia e Ungheria — con confronto E-Control, costi Anno 1 vs Anno 2 e rilevamento tariffe trappola.",
+        platform: "Python · FastAPI · AI Locale",
+        badge: "100% AI LOCALE · DOCLING + OLLAMA",
+        shortDesc: "Analizzatore bollette 100% locale con Docling + Ollama (qwen2.5) per PDF e foto, confronto tariffe Austria/Italia/Ungheria e avvisi su rincari al secondo anno.",
+        screenshotCaption: "Interfaccia React + FastAPI di Bill Optimizer con selettore 3 paesi (Austria, Italia, Ungheria), lingua EN/DE, caricamento Ollama locale e integrazione E-Control.",
+        telemetry: [
+          { label: "Piattaforma", value: "Web App React/TS + FastAPI & Cron Watcher" },
+          { label: "Stack AI Locale", value: "Docling + Ollama (qwen2.5:14b & qwen2.5vl:7b)" },
+          { label: "Mercati", value: "Austria (E-Control), Italia e Ungheria" },
+          { label: "Privacy", value: "100% Locale · Zero Upload in Cloud" }
+        ],
+        businessCase: {
+          headline: "Individuare rincari e tariffe trappola su utenze e telecom senza mai caricare IBAN o bollette nel cloud.",
+          problem: "Le bollette di luce, gas, internet e mobile contengono dati sensibili (IBAN, indirizzi, POD/PDR), mentre molti comparatori spingono offerte civetta con forti rincari al secondo anno.",
+          solution: "Bill Optimizer estrae PDF e foto 100% in locale su Apple Silicon con Docling + Ollama + Pydantic v2, interroga le API tariffarie ufficiali (es. E-Control Austria), confronta Anno 1 vs Anno 2 e segnala risparmi >100 €/anno o scadenze imminenti.",
+          outcomes: [
+            "Zero upload in cloud: IBAN, indirizzi e codici contatore non lasciano mai il computer locale.",
+            "Segnala le tariffe trappola con rincari al secondo anno ed esegue verifiche aritmetiche sugli importi.",
+            "Supporta Austria, Italia e Ungheria con portali localizzati, aliquote IVA e monitoraggio automatico della cartella inbox."
+          ]
+        },
+        howItWorks: [
+          { step: "01", title: "Estrazione Locale PDF & Foto", detail: "Converte PDF in Markdown con Docling ed estrae JSON strutturato via Ollama (qwen2.5:14b / qwen2.5vl:7b) con validazione Pydantic v2." },
+          { step: "02", title: "Verifica Aritmetica Automatica", detail: "Confronta il costo calcolato con il totale in bolletta, segnalando scostamenti >35% (oneri di rete o IVA)." },
+          { step: "03", title: "Benchmark Tariffe su 3 Paesi", detail: "Interroga l'API E-Control Tarifkalkulator, scraper Playwright telecom e profili dedicati per Austria, Italia e Ungheria." },
+          { step: "04", title: "Ranking Anti-Trappola & Alert", detail: "Confronta Anno 1 (con bonus) vs Anno 2 post-bonus e genera alert per risparmi >100 €/anno o contratti in scadenza entro 60 giorni." }
+        ],
+        modules: [
+          { key: "api.py + frontend/", type: "React + FastAPI", role: "Interfaccia per Upload & Analisi, Ricerca Mercato e Alert salvati" },
+          { key: "src/extractor.py", type: "Docling + Ollama", role: "Estrazione locale 100% di PDF/immagini con schema Pydantic v2" },
+          { key: "src/tariffs/", type: "E-Control & Playwright", role: "Client REST E-Control Austria, scraper telecom e profili 3 paesi" },
+          { key: "src/ranker.py + watcher.py", type: "Ranking & Cron", role: "Rilevamento tariffe trappola Anno 1/2, alert 100 € e watcher inbox" }
+        ],
+        securityPosture: "Esecuzione 100% locale su Apple Silicon tramite Docling e Ollama. Bollette personali, IBAN e numeri contatore non vengono mai inviati a LLM esterni o servizi cloud."
       }
     }
   }
