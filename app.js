@@ -567,8 +567,8 @@ function renderTrajectory() {
       const bullets = r.bullets[lang] || r.bullets.en;
 
       return `
-        <div class="role-row">
-          <button type="button" data-role-toggle="${r.id}" class="role-trigger">
+        <div class="role-row${isOpen ? " is-expanded" : ""}" data-role-row="${r.id}">
+          <button type="button" data-role-toggle="${r.id}" class="role-trigger" aria-expanded="${isOpen ? "true" : "false"}">
             <div>
               <div style="font-size:0.92rem;font-weight:700;color:var(--ink-primary);">${title}</div>
               <div style="font-size:0.78rem;color:var(--ink-muted);">${r.company}, ${city} &middot; <span class="mono" style="font-size:0.72rem;">${period}</span></div>
@@ -578,17 +578,19 @@ function renderTrajectory() {
                 <div class="gantt-bar" style="margin-left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></div>
               </div>
             </div>
-            <div class="mono" style="text-align:right;font-size:0.85rem;color:var(--ink-muted);">
-              ${isOpen ? "−" : "+"}
+            <div class="role-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </div>
           </button>
-          ${
-            isOpen
-              ? `<ul class="role-bullets">
-                  ${bullets.map((b) => `<li>${b}</li>`).join("")}
-                </ul>`
-              : ""
-          }
+          <div class="role-details-wrap">
+            <div class="role-details-inner">
+              <ul class="role-bullets">
+                ${bullets.map((b) => `<li>${b}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
         </div>`;
     })
     .join("");
@@ -929,7 +931,12 @@ document.addEventListener("click", (e) => {
   if (roleBtn) {
     const id = roleBtn.dataset.roleToggle;
     state.expandedRoleId = state.expandedRoleId === id ? "" : id;
-    renderTrajectory();
+    document.querySelectorAll("[data-role-row]").forEach((row) => {
+      const open = row.dataset.roleRow === state.expandedRoleId;
+      row.classList.toggle("is-expanded", open);
+      const trigger = row.querySelector("[data-role-toggle]");
+      if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
     return;
   }
 
@@ -1003,16 +1010,19 @@ function setupHeaderScrollSpy() {
     .filter(Boolean);
   if (!navItems.length || !sections.length) return;
 
-  let activeId = "";
+  let activeId = null;
   const setActive = (id) => {
-    if (!id || id === activeId) return;
+    if (id === activeId) return;
     activeId = id;
     navItems.forEach((el) => {
-      const match = el.dataset.section === id;
+      const match = Boolean(id) && el.dataset.section === id;
       el.classList.toggle("is-current", match);
       if (match) el.setAttribute("aria-current", "location");
       else el.removeAttribute("aria-current");
     });
+    if (window.SharedUI && typeof window.SharedUI.updateNavIndicator === "function") {
+      window.SharedUI.updateNavIndicator();
+    }
   };
 
   let rafId = 0;
@@ -1025,7 +1035,7 @@ function setupHeaderScrollSpy() {
       return;
     }
     const probeY = Math.min(vh * 0.34, 260);
-    let current = sections[0].id;
+    let current = "";
     for (const sec of sections) {
       if (sec.getBoundingClientRect().top <= probeY) {
         current = sec.id;

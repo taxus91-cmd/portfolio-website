@@ -113,6 +113,7 @@
     if (emitEvent) {
       window.dispatchEvent(new CustomEvent("ft:langchange", { detail: { lang: normalized } }));
     }
+    requestAnimationFrame(updateNavIndicator);
   }
 
   function updateThemeIcon() {
@@ -125,6 +126,26 @@
     if (meta) {
       meta.setAttribute("content", theme === "dark" ? "#2e2e2e" : "#eae7e1");
     }
+  }
+
+  function updateNavIndicator() {
+    const nav = document.querySelector(".header-nav");
+    if (!nav) return;
+    let bar = nav.querySelector(".nav-indicator");
+    if (!bar) {
+      bar = document.createElement("span");
+      bar.className = "nav-indicator";
+      bar.setAttribute("aria-hidden", "true");
+      nav.appendChild(bar);
+    }
+    const active = nav.querySelector(".nav-link.is-current");
+    if (!active || nav.offsetParent === null) {
+      bar.style.opacity = "0";
+      return;
+    }
+    bar.style.width = `${active.offsetWidth}px`;
+    bar.style.transform = `translateX(${active.offsetLeft}px)`;
+    bar.style.opacity = "1";
   }
 
   function closeMobileMenu() {
@@ -497,6 +518,8 @@
     }
 
     document.querySelectorAll("form[data-contact-form], #contact-form").forEach(bindContactForm);
+    window.addEventListener("resize", updateNavIndicator, { passive: true });
+    requestAnimationFrame(updateNavIndicator);
   }
 
   document.addEventListener("click", (e) => {
@@ -643,6 +666,7 @@
     copyText,
     applyLanguage,
     setupScrollAnimations,
+    updateNavIndicator,
     initSharedUI
   };
 })();
