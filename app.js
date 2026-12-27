@@ -17,35 +17,40 @@ const ROLES = [
     company: "Scientific Games",
     city: { en: "Vienna", de: "Wien", it: "Vienna" },
     period: { en: "August 2025 – Current", de: "August 2025 – Aktuell", it: "Agosto 2025 – Attuale" },
+    impact: {
+      en: "1,400 Jira & 1,600 Confluence users · ~$700k–$800k/yr licensing · Cloud Migration Co-Lead",
+      de: "1.400 Jira- & 1.600 Confluence-Nutzer · ~$700k–$800k/Jahr Lizenzen · Cloud Migration Co-Lead",
+      it: "1.400 utenti Jira & 1.600 Confluence · ~$700k–$800k/anno licenze · Co-Lead Migrazione Cloud"
+    },
     startYear: 2025 + 7 / 12,
     endYear: 2026 + 11 / 12,
     bullets: {
       en: [
-        "Enterprise Platform Administration: Administer and maintain Atlassian products, including Confluence Cloud and Jira Data Center, alongside core system interfaces.",
-        "System Integrations: Architect, build, and maintain custom and backbone integrations utilizing ScriptRunner and mail interfaces for Jira Data Center.",
-        "Cloud Migration Co-Lead: Co-lead the enterprise Jira Cloud migration, overseeing technical due diligence, architectural reviews, and legal/regulatory compliance.",
-        "Add-on & Integration Lifecycle: Scope, evaluate, and test new add-ons and custom extensions to expand platform capabilities.",
-        "Testing & Sandbox Environments: Configure, tailor, and maintain dedicated sandbox and testing environments across Jira and Confluence.",
-        "Platform Security & Availability: Direct architectural reviews and resolve complex technical defects to ensure robust platform security and availability.",
-        "Stakeholder Management: Collaborate with internal teams and external vendors to align technical requirements with business goals."
+        "Enterprise Platform Ownership: Own day-to-day administration and governance for 1,400 Jira users and 1,600 Confluence Cloud users, maintaining high service availability and consistent workflows.",
+        "Automation & System Integrations: Designed and maintained ScriptRunner, Backbone Sync, and mail integrations to eliminate repetitive administrative work, improve cross-system consistency, and reduce manual intervention.",
+        "Cloud Migration Co-Lead: Co-led the enterprise Jira Data Center to Cloud migration across 1,400 users, driving technical due diligence, architectural reviews, and legal/regulatory compliance to de-risk cutover.",
+        "Cost Avoidance & In-House Tooling: Managed an Atlassian licensing footprint of ~$700k–$800k/yr (before savings), avoiding recurring 1,400–1,600-user Marketplace add-on licenses and saving admin hours (~€80k/yr admin cost baseline) by developing targeted in-house apps.",
+        "Sandbox-First Release Discipline: Built and maintained dedicated Jira and Confluence sandbox environments so schema changes, scripts, and upgrades are validated before touching production.",
+        "Security & Incident Resolution: Directed architectural reviews and resolved complex platform defects to protect data integrity, security posture, and operational continuity.",
+        "Stakeholder & Vendor Alignment: Partnered with internal business teams and external vendors to translate operational requirements into maintainable platform solutions."
       ],
       de: [
-        "Enterprise-Plattform-Administration: Verwaltung und Betrieb von Atlassian-Produkten (Confluence Cloud, Jira Data Center) sowie zentralen Systemschnittstellen.",
-        "Systemintegrationen: Konzeption, Entwicklung und Wartung von ScriptRunner-, Backbone-Sync- und Mail-Schnittstellen für Jira Data Center.",
-        "Cloud Migration Co-Lead: Co-Leitung der Enterprise-Jira-Cloud-Migration inklusive technischer Due Diligence, Architektur-Reviews und Compliance.",
-        "Add-on- & Integrations-Lifecycle: Bewertung, Evaluierung und Testing neuer Marketplace-Add-ons und eigener Erweiterungen.",
-        "Test- & Sandbox-Umgebungen: Aufbau und Pflege dedizierter Sandbox-Umgebungen für Jira und Confluence.",
-        "Plattformsicherheit & Verfügbarkeit: Leitung von Architektur-Reviews und Lösung komplexer Störungen für höchste Betriebssicherheit.",
-        "Stakeholder-Management: Abstimmung technischer Anforderungen zwischen internen Teams und externen Partnern."
+        "Enterprise-Plattform-Verantwortung: Betrieb und Governance für 1.400 Jira-Nutzer und 1.600 Confluence-Cloud-Nutzer zur Sicherstellung hoher Verfügbarkeit und einheitlicher Workflows.",
+        "Automatisierung & Systemintegrationen: Konzeption und Betrieb von ScriptRunner-, Backbone-Sync- und Mail-Integrationen zur Reduzierung repetitiver Admin-Arbeit, höherer Konsistenz und weniger manuellen Eingriffen.",
+        "Cloud Migration Co-Lead: Co-Leitung der Enterprise-Migration von Jira Data Center in die Cloud für 1.400 Nutzer inklusive technischer Due Diligence, Architektur-Reviews und Compliance.",
+        "Lizenz- & Zeitersparnis durch Eigenentwicklungen: Verwaltung eines Atlassian-Lizenzvolumens von ~$700k–$800k/Jahr (vor Einsparungen); wiederkehrende Marketplace-Add-on-Lizenzen im 1.400–1.600-Nutzer-Tier vermieden und Admin-Stunden eingespart (~80.000 €/Jahr Admin-Kostenbasis) durch gezielte In-House-Apps.",
+        "Sandbox-First-Releases: Aufbau und Pflege dedizierter Jira- und Confluence-Sandboxes, damit Schemaänderungen, Skripte und Upgrades vor Produktion abgesichert werden.",
+        "Sicherheit & Störungsbehebung: Leitung von Architektur-Reviews und Behebung komplexer Störungen zum Schutz von Datenintegrität, Sicherheit und Betriebskontinuität.",
+        "Stakeholder- & Vendor-Steuerung: Abstimmung mit Fachabteilungen und externen Partnern, um Geschäftsanforderungen in wartbare Plattformlösungen zu übersetzen."
       ],
       it: [
-        "Amministrazione Piattaforma Enterprise: Gestione e manutenzione dei prodotti Atlassian, inclusi Confluence Cloud e Jira Data Center, e relative interfacce core.",
-        "Integrazioni di Sistema: Progettazione e manutenzione di integrazioni custom, Backbone Sync, ScriptRunner e interfacce email per Jira Data Center.",
-        "Co-Lead Migrazione Cloud: Co-guida della migrazione enterprise a Jira Cloud, curando due diligence tecnica, review architetturali e conformità normativa.",
-        "Ciclo di Vita Add-on & Integrazioni: Valutazione e test di nuovi add-on ed estensioni personalizzate.",
-        "Ambienti Test & Sandbox: Configurazione e manutenzione di sandbox dedicate per Jira e Confluence.",
-        "Sicurezza & Disponibilità: Guida di review architetturali e risoluzione di difetti complessi per garantire sicurezza e continuità operativa.",
-        "Gestione Stakeholder: Collaborazione con team interni e fornitori esterni per allineare requisiti tecnici e obiettivi aziendali."
+        "Ownership della Piattaforma Enterprise: Gestione e governance per 1.400 utenti Jira e 1.600 utenti Confluence Cloud, garantendo alta disponibilità e coerenza dei workflow.",
+        "Automazione & Integrazioni di Sistema: Progettazione e manutenzione di integrazioni ScriptRunner, Backbone Sync ed email per eliminare attività amministrative ripetitive, aumentare la coerenza e ridurre gli interventi manuali.",
+        "Co-Lead Migrazione Cloud: Co-guida della migrazione enterprise da Jira Data Center a Cloud per 1.400 utenti, curando due diligence tecnica, review architetturali e conformità normativa.",
+        "Risparmio Licenze & Sviluppo In-House: Gestione di un portafoglio licenze Atlassian di ~$700k–$800k/anno (prima dei risparmi), evitando licenze Marketplace ricorrenti nella fascia 1.400–1.600 utenti e riducendo le ore amministrative (~80k €/anno di costo admin) tramite app sviluppate internamente.",
+        "Disciplina Sandbox-First: Configurazione e manutenzione di sandbox dedicate Jira e Confluence per validare modifiche, script e aggiornamenti prima della produzione.",
+        "Sicurezza & Risoluzione Incidenti: Guida di review architetturali e risoluzione di difetti complessi a tutela di sicurezza, integrità dei dati e continuità operativa.",
+        "Allineamento Stakeholder & Fornitori: Collaborazione con team interni e vendor esterni per tradurre esigenze di business in soluzioni di piattaforma sostenibili."
       ]
     }
   },
@@ -59,26 +64,31 @@ const ROLES = [
     company: "Pivot88",
     city: { en: "Vienna", de: "Wien", it: "Vienna" },
     period: { en: "March 2023 – August 2025", de: "März 2023 – August 2025", it: "Marzo 2023 – Agosto 2025" },
+    impact: {
+      en: "$1M budget · 16 staff · >97% CSAT · >95% retention · 50% YoY upsell",
+      de: "$1M Budget · 16 Mitarbeitende · >97% CSAT · >95% Retention · 50% YoY-Upsell",
+      it: "Budget $1M · 16 risorse · >97% CSAT · >95% retention · +50% upsell YoY"
+    },
     startYear: 2023 + 2 / 12,
     endYear: 2025 + 7 / 12,
     bullets: {
       en: [
-        "Division Leadership & Agile Transition: Led the Agile transformation for the Consulting Division, establishing operational frameworks and client onboarding curricula.",
-        "KPI & Financial Performance: Managed a $1M annual division budget across 16 staff members (>97% CSAT, >80% billability, >95% retention, 50% YoY upsell).",
-        "Go-to-Market & Client Engagement: Directed pre- and post-sales strategies for enterprise accounts, driving platform adoption and expansion.",
-        "Talent Acquisition & Management: Conducted hiring, onboarding, and performance evaluations for team members to scale delivery capabilities."
+        "KPI & P&L Performance: Managed a $1M annual division budget across 16 staff members while consistently exceeding targets (>97% CSAT, >80% billability, >95% client retention, 50% YoY upsell).",
+        "Division Leadership & Agile Transition: Led the Agile transformation of the Consulting Division, introducing standardized delivery frameworks and onboarding curricula to improve consistency across client engagements.",
+        "Go-to-Market & Account Expansion: Directed pre- and post-sales strategies for enterprise accounts, accelerating platform adoption and driving 50% year-over-year upsell growth.",
+        "Team Scaling & Capability Building: Led hiring, onboarding, and performance evaluations across the 16-person division to expand delivery capacity without sacrificing CSAT."
       ],
       de: [
-        "Bereichsleitung & Agile Transformation: Leitung der agilen Transformation der Consulting-Division inklusive operativer Frameworks und Onboarding-Curricula.",
-        "KPI- & Finanzverantwortung: Steuerung eines $1M-Jahresbudgets für 16 Mitarbeitende (>97 % CSAT, >80 % Auslastung, >95 % Retention, 50 % YoY-Upsell).",
-        "Go-to-Market & Kundenbetreuung: Steuerung von Pre- und Post-Sales-Strategien für Enterprise-Kunden zur Steigerung der Plattform-Adoption.",
-        "Recruiting & Teamführung: Einstellung, Einarbeitung und Leistungsbewertung zum Ausbau der Delivery-Kapazitäten."
+        "KPI- & Budgetverantwortung: Steuerung eines $1M-Jahresbudgets für 16 Mitarbeitende bei konstanter Zielübererfüllung (>97 % CSAT, >80 % Auslastung, >95 % Kundenbindung, 50 % YoY-Upsell).",
+        "Bereichsleitung & Agile Transformation: Leitung der agilen Transformation der Consulting-Division mit standardisierten Delivery-Frameworks und Onboarding-Curricula für konsistentere Kundenprojekte.",
+        "Go-to-Market & Account-Wachstum: Steuerung von Pre- und Post-Sales-Strategien für Enterprise-Kunden zur Steigerung der Plattform-Adoption und 50 % jährlichem Upsell-Wachstum.",
+        "Teamaufbau & Skalierung: Recruiting, Einarbeitung und Leistungsbewertung im 16-köpfigen Team zum Ausbau der Delivery-Kapazität bei gleichbleibend hohem CSAT."
       ],
       it: [
-        "Leadership di Divisione & Transizione Agile: Guida della trasformazione Agile per la divisione Consulting, definendo framework operativi e percorsi di onboarding.",
-        "KPI & Performance Finanziaria: Gestione di un budget annuo di $1M su 16 risorse (>97% CSAT, >80% billability, >95% retention, 50% YoY upsell).",
-        "Go-to-Market & Clienti Enterprise: Direzione delle strategie pre e post-vendita per aumentare adozione ed espansione sugli account enterprise.",
-        "Recruiting & Gestione Team: Selezione, onboarding e valutazioni di performance per scalare le capacità di delivery."
+        "KPI & Performance Finanziaria: Gestione di un budget annuo di $1M su 16 risorse superando costantemente i target (>97% CSAT, >80% billability, >95% retention, +50% upsell YoY).",
+        "Leadership & Trasformazione Agile: Guida della trasformazione Agile della divisione Consulting, introducendo framework operativi standard e percorsi di onboarding per migliorare la coerenza di delivery.",
+        "Go-to-Market & Espansione Account: Direzione delle strategie pre e post-vendita su clienti enterprise, accelerando l'adozione della piattaforma e generando +50% di crescita upsell annua.",
+        "Crescita del Team: Selezione, onboarding e valutazioni di performance su 16 risorse per scalare la capacità di delivery mantenendo alta la soddisfazione cliente."
       ]
     }
   },
@@ -92,23 +102,28 @@ const ROLES = [
     company: "Pivot88",
     city: { en: "Vienna", de: "Wien", it: "Vienna" },
     period: { en: "July 2022 – March 2023", de: "Juli 2022 – März 2023", it: "Luglio 2022 – Marzo 2023" },
+    impact: {
+      en: "Product roadmap & Jira backlog · Enterprise client UAT",
+      de: "Produkt-Roadmap & Jira-Backlog · Enterprise-Kunden-UAT",
+      it: "Roadmap prodotto & backlog Jira · UAT clienti enterprise"
+    },
     startYear: 2022 + 6 / 12,
     endYear: 2023 + 2 / 12,
     bullets: {
       en: [
-        "Product Strategy & Backlog: Managed the product roadmap and Jira backlog, leading cross-functional delivery of new features and client UAT.",
-        "Client Requirements & Scoping: Conducted scoping sessions for enterprise client requirements and served as the primary product SME.",
-        "Onboarding & Asset Creation: Authored and produced multimedia onboarding initiatives and technical documentation for new users."
+        "Product Strategy & Delivery: Owned the Training Suite roadmap and Jira backlog, coordinating cross-functional releases and client UAT to deliver validated features on schedule.",
+        "Enterprise Requirements & Scoping: Led scoping workshops with enterprise clients as primary product SME, reducing rework by aligning acceptance criteria before engineering began.",
+        "User Enablement & Adoption: Created structured multimedia onboarding and technical documentation to shorten ramp-up time for new platform users."
       ],
       de: [
-        "Produktstrategie & Backlog: Verwaltung der Produkt-Roadmap und des Jira-Backlogs sowie bereichsübergreifende Auslieferung und Kunden-UAT.",
-        "Anforderungsanalyse & Scoping: Durchführung von Scoping-Workshops für Enterprise-Kunden als zentraler Product SME.",
-        "Onboarding & Dokumentation: Erstellung multimedialer Onboarding-Formate und technischer Dokumentationen."
+        "Produktstrategie & Delivery: Verantwortung für Roadmap und Jira-Backlog der Training Suite inklusive bereichsübergreifender Releases und Kunden-UAT.",
+        "Enterprise-Scoping: Leitung von Anforderungs-Workshops als zentraler Product SME, um Akzeptanzkriterien vor Entwicklungsstart abzusichern und Nacharbeit zu reduzieren.",
+        "User-Enablement & Adoption: Erstellung multimedialer Onboarding-Formate und technischer Dokumentationen zur schnelleren Einarbeitung neuer Nutzer."
       ],
       it: [
-        "Strategia di Prodotto & Backlog: Gestione della roadmap e del backlog Jira, guidando il rilascio cross-funzionale di nuove funzionalità e UAT clienti.",
-        "Raccolta Requisiti & Scoping: Conduzione di sessioni di scoping per clienti enterprise come Product SME principale.",
-        "Onboarding & Documentazione: Creazione di percorsi multimediali di onboarding e documentazione tecnica."
+        "Strategia di Prodotto & Delivery: Ownership della roadmap Training Suite e del backlog Jira, coordinando rilasci cross-funzionali e UAT clienti.",
+        "Scoping & Requisiti Enterprise: Conduzione di workshop di scoping come Product SME principale per allineare criteri di accettazione prima dello sviluppo e ridurre le rilavorazioni.",
+        "Abilitazione & Adozione Utenti: Creazione di percorsi di onboarding multimediali e documentazione tecnica per accelerare l'avviamento dei nuovi utenti."
       ]
     }
   },
@@ -122,23 +137,28 @@ const ROLES = [
     company: "Tricentis GmbH",
     city: { en: "Vienna", de: "Wien", it: "Vienna" },
     period: { en: "April 2018 – June 2022", de: "April 2018 – Juni 2022", it: "Aprile 2018 – Giugno 2022" },
+    impact: {
+      en: "3 global regions (EMEA/APAC/AMS) · 2 LMS platforms",
+      de: "3 globale Regionen (EMEA/APAC/AMS) · 2 LMS-Plattformen",
+      it: "3 regioni globali (EMEA/APAC/AMS) · 2 piattaforme LMS"
+    },
     startYear: 2018 + 3 / 12,
     endYear: 2022 + 5 / 12,
     bullets: {
       en: [
-        "Global Agile Leadership: Served as Scrum Master and Product Owner for development teams across EMEA, APAC, and AMS.",
-        "LMS Architecture & Administration: Managed platform architecture and administration for CSOD and Teachable, co-leading global LMS selection.",
-        "Strategy & Organizational Transformation: Designed blended learning frameworks and authored materials to drive enterprise Agile transitions."
+        "Global Agile Delivery: Served as Scrum Master and Product Owner across distributed development teams in EMEA, APAC, and AMS, improving cross-regional delivery cadence.",
+        "LMS Platform Ownership: Administered platform architecture for CSOD and Teachable and co-led global LMS vendor selection to consolidate enterprise learning operations.",
+        "Organizational Enablement: Designed blended learning frameworks and enterprise curricula supporting company-wide Agile transitions."
       ],
       de: [
-        "Globale Agile-Führung: Scrum Master und Product Owner für Entwicklungsteams in EMEA, APAC und AMS.",
-        "LMS-Architektur & Administration: Plattform-Architektur und Betrieb für CSOD und Teachable sowie Co-Leitung der globalen LMS-Auswahl.",
-        "Strategie & Transformation: Konzeption von Blended-Learning-Frameworks zur Unterstützung unternehmensweiter Agile-Transformationen."
+        "Globale Agile-Delivery: Scrum Master und Product Owner für verteilte Entwicklungsteams in EMEA, APAC und AMS zur Verbesserung der globalen Lieferkadenz.",
+        "LMS-Plattform-Verantwortung: Architektur und Administration für CSOD und Teachable sowie Co-Leitung der globalen LMS-Auswahl zur Konsolidierung der Lernplattform.",
+        "Organisations-Enablement: Entwicklung von Blended-Learning-Frameworks und Curricula zur Unterstützung unternehmensweiter Agile-Transformationen."
       ],
       it: [
-        "Leadership Agile Globale: Scrum Master e Product Owner per team di sviluppo in EMEA, APAC e AMS.",
-        "Architettura & Amministrazione LMS: Gestione architetturale e amministrativa per CSOD e Teachable, co-guidando la selezione LMS globale.",
-        "Strategia & Trasformazione: Progettazione di framework di apprendimento blended per supportare la transizione Agile aziendale."
+        "Delivery Agile Globale: Scrum Master e Product Owner per team distribuiti in EMEA, APAC e AMS, migliorando il ritmo di consegna tra le regioni.",
+        "Ownership Piattaforme LMS: Gestione architetturale e amministrativa per CSOD e Teachable e co-guida della selezione LMS globale per consolidare la formazione aziendale.",
+        "Abilitazione Organizzativa: Progettazione di framework blended learning e percorsi formativi a supporto della transizione Agile aziendale."
       ]
     }
   },
@@ -152,23 +172,28 @@ const ROLES = [
     company: "Tata Consultancy Services",
     city: { en: "Budapest", de: "Budapest", it: "Budapest" },
     period: { en: "January 2016 – March 2018", de: "Januar 2016 – März 2018", it: "Gennaio 2016 – Marzo 2018" },
+    impact: {
+      en: "50-person multicultural org · 2 European delivery hubs",
+      de: "50-köpfige Organisation · 2 europäische Standorte",
+      it: "Organizzazione di 50 persone · 2 sedi europee"
+    },
     startYear: 2016,
     endYear: 2018 + 2 / 12,
     bullets: {
       en: [
-        "Operations & SLA Management: Oversaw regional training, quality, schedules, and SLA compliance across two European locations.",
-        "Cross-Functional Team Leadership: Directed a 50-person multicultural organization, coaching team leads and optimizing team structures.",
-        "Incident & Process Management: Led crisis, outage, and change management protocols while driving regional productivity initiatives."
+        "Multi-Site SLA & Quality Ownership: Oversaw training, quality standards, workforce scheduling, and SLA compliance across two European delivery locations.",
+        "50-Person Org Leadership: Directed a 50-person multicultural organization, coaching team leads and restructuring workflows to improve regional productivity.",
+        "Incident, Outage & Change Management: Led crisis, outage, and change management protocols to stabilize service continuity and reduce operational disruption."
       ],
       de: [
-        "Operations & SLA-Management: Verantwortung für Training, Qualität, Einsatzplanung und SLA-Einhaltung an zwei europäischen Standorten.",
-        "Multikulturelle Teamführung: Leitung einer 50-köpfigen Organisation inklusive Coaching von Teamleads und Strukturoptimierung.",
-        "Incident- & Prozessmanagement: Steuerung von Krisen-, Ausfall- und Change-Protokollen sowie regionalen Produktivitätsinitiativen."
+        "Standortübergreifende SLA- & Qualitätsverantwortung: Steuerung von Training, Qualitätsstandards, Einsatzplanung und SLA-Einhaltung an zwei europäischen Standorten.",
+        "Führung einer 50-köpfigen Organisation: Leitung eines multikulturellen Teams, Coaching von Teamleads und Prozessoptimierung zur Steigerung der regionalen Produktivität.",
+        "Incident-, Ausfall- & Change-Management: Leitung von Krisen-, Ausfall- und Change-Protokollen zur Sicherung der Betriebsstabilität und Reduzierung von Unterbrechungen."
       ],
       it: [
-        "Operations & Gestione SLA: Supervisione di formazione, qualità, pianificazione e conformità SLA su due sedi europee.",
-        "Leadership Multiculturale: Direzione di un'organizzazione di 50 persone, coaching dei team lead e ottimizzazione dei processi.",
-        "Incident & Change Management: Gestione di crisi, disservizi, change protocol e iniziative regionali di produttività."
+        "SLA & Qualità Multi-Sede: Supervisione di formazione, standard qualitativi, pianificazione turni e conformità SLA su due sedi europee.",
+        "Leadership su 50 Persone: Direzione di un'organizzazione multiculturale di 50 risorse, coaching dei team lead e ottimizzazione dei flussi per aumentare la produttività regionale.",
+        "Incident, Outage & Change Management: Guida dei protocolli di crisi, disservizio e change management per stabilizzare la continuità di servizio e ridurre i blocchi operativi."
       ]
     }
   }
@@ -564,6 +589,7 @@ function renderTrajectory() {
       const title = r.title[lang] || r.title.en;
       const city = r.city[lang] || r.city.en;
       const period = r.period[lang] || r.period.en;
+      const impact = r.impact ? (r.impact[lang] || r.impact.en) : "";
       const bullets = r.bullets[lang] || r.bullets.en;
 
       return `
@@ -572,6 +598,7 @@ function renderTrajectory() {
             <div>
               <div style="font-size:0.92rem;font-weight:700;color:var(--ink-primary);">${title}</div>
               <div style="font-size:0.78rem;color:var(--ink-muted);">${r.company}, ${city} &middot; <span class="mono" style="font-size:0.72rem;">${period}</span></div>
+              ${impact ? `<div class="role-impact-line">${impact}</div>` : ""}
             </div>
             <div>
               <div class="gantt-track">
@@ -1071,8 +1098,9 @@ function renderFeaturedCaseStudies() {
           <div class="card-thumb">
             <img src="${cs.screenshot}" alt="${cs.title}" loading="lazy" />
           </div>
-          <div style="display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;">
-            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.readingTime} &middot; 10 ${t("cs.chapters", "Chapters")}</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.68rem;color:var(--accent-primary);font-weight:600;">${cs.focusArea || cs.platform}</span>
+            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.readingTime} &middot; ${cs.sections.length} ${t("cs.chapters", "Chapters")}</span>
           </div>
           <h3 class="project-title">${cs.title}</h3>
           <p class="project-desc">${cs.shortDesc}</p>

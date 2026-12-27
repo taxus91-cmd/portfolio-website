@@ -76,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261225b" />
+  <link rel="stylesheet" href="styles.css?v=20261227c" />
 </head>
 
 <body>
@@ -150,7 +150,7 @@
           </p>
 
           <p class="hero-summary" data-i18n="hero.summary">
-            Managing enterprise Jira &amp; Confluence Cloud at Scientific Games in Vienna. Previously scaled a $1M consulting division at Pivot88 (&gt;97% CSAT) and led a 50-person team at TCS.
+            Managing enterprise Jira (1,400 users) &amp; Confluence Cloud (1,600 users) at Scientific Games in Vienna. Previously scaled a $1M consulting division at Pivot88 (&gt;97% CSAT) and led a 50-person team at TCS.
           </p>
 
           <div class="hero-actions">
@@ -267,6 +267,30 @@
           </div>
         </aside>
       </div>
+
+      <!-- Verified Business Impact Strip -->
+      <div class="impact-strip" aria-label="Verified Business Impact">
+        <div class="impact-item">
+          <div class="impact-metric mono">1,400 / 1,600</div>
+          <div class="impact-label" data-i18n="impact.scaleLabel">Jira &amp; Confluence Users</div>
+          <div class="impact-sub" data-i18n="impact.scaleSub">~$700k&ndash;$800k/yr licensing &middot; in-house apps avoiding add-on spend</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-metric mono">&gt;97% CSAT</div>
+          <div class="impact-label" data-i18n="impact.csatLabel">Client Satisfaction &amp; Growth</div>
+          <div class="impact-sub" data-i18n="impact.csatSub">&gt;95% retention &middot; 50% YoY upsell at Pivot88</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-metric mono">$1M Budget</div>
+          <div class="impact-label" data-i18n="impact.budgetLabel">Consulting Division P&amp;L</div>
+          <div class="impact-sub" data-i18n="impact.budgetSub">16-person team &middot; &gt;80% billability</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-metric mono">50-Person Org</div>
+          <div class="impact-label" data-i18n="impact.orgLabel">Multi-Site Service Delivery</div>
+          <div class="impact-sub" data-i18n="impact.orgSub">2 European hubs &middot; SLA &amp; incident ownership</div>
+        </div>
+      </div>
     </section>
 
     <!-- 2. WHAT I'VE BUILT (TOP 4 ATLASSIAN APPS + BRANCHING OUT) -->
@@ -299,7 +323,7 @@
             </div>
             <h4 class="project-title" data-i18n="auto.jobTitle">Automated Job Searcher (job-collector)</h4>
             <p class="project-desc" data-i18n="auto.jobDesc">
-              Daily local Python pipeline scraping LinkedIn, karriere.at, and Indeed into SQLite with rule-based scoring and email digests.
+              Eliminates daily manual job-board screening by scraping LinkedIn, karriere.at, and Indeed on schedule, scoring relevance in SQLite, and delivering one curated digest.
             </p>
           </div>
           <div>
@@ -343,7 +367,23 @@
       </div>
     </section>
 
-    <!-- 3. HOW I WORK & FREELANCE SERVICES -->
+    <!-- 3. CASE STUDIES (INTRO + MAX 2 FEATURED) -->
+    <section id="case-studies" class="section" aria-labelledby="case-studies-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow" data-i18n="caseStudies.eyebrow">04 // Case Studies</p>
+          <h2 class="section-title" id="case-studies-heading" data-i18n="caseStudies.heading">Case Studies</h2>
+          <p class="section-subtitle" data-i18n="caseStudies.subtitle">
+            Product discovery, UX, technical constraints, and metrics.
+          </p>
+        </div>
+        <a href="case-studies.html" class="btn btn-secondary" data-i18n="caseStudies.seeAll">See all Case Studies &rarr;</a>
+      </div>
+
+      <div id="featured-case-studies-grid" class="cards-grid-2"></div>
+    </section>
+
+    <!-- 4. HOW I WORK & FREELANCE SERVICES -->
     <section id="focus" class="section" aria-labelledby="focus-heading">
       <div class="section-header-row">
         <div>
@@ -441,22 +481,6 @@
           <aside id="ecosystem-inspector" class="surface-card inspector-card"></aside>
         </div>
       </div>
-    </section>
-
-    <!-- 5. CASE STUDIES (INTRO + MAX 2 FEATURED) -->
-    <section id="case-studies" class="section" aria-labelledby="case-studies-heading">
-      <div class="section-header-row">
-        <div>
-          <p class="section-eyebrow" data-i18n="caseStudies.eyebrow">04 // Case Studies</p>
-          <h2 class="section-title" id="case-studies-heading" data-i18n="caseStudies.heading">Case Studies</h2>
-          <p class="section-subtitle" data-i18n="caseStudies.subtitle">
-            Product discovery, UX, technical constraints, and metrics.
-          </p>
-        </div>
-        <a href="case-studies.html" class="btn btn-secondary" data-i18n="caseStudies.seeAll">See all Case Studies &rarr;</a>
-      </div>
-
-      <div id="featured-case-studies-grid" class="cards-grid-2"></div>
     </section>
 
     <!-- 6. CREDENTIALS & GROUNDED CV ASSISTANT -->
@@ -697,11 +721,11 @@
   <!-- Toast Banner -->
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261225a"></script>
-  <script src="case-studies-data.js?v=20261225a"></script>
-  <script src="i18n.js?v=20261225a"></script>
-  <script src="shared-ui.js?v=20261225b"></script>
-  <script src="app.js?v=20261225c"></script>
+  <script src="projects-data.js?v=20261227c"></script>
+  <script src="case-studies-data.js?v=20261227c"></script>
+  <script src="i18n.js?v=20261227c"></script>
+  <script src="shared-ui.js?v=20261227c"></script>
+  <script src="app.js?v=20261227c"></script>
 </body>
 
 </html>

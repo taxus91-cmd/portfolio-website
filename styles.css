@@ -2430,7 +2430,52 @@ button,
 
 .cs-metric-card {
   padding: 1.05rem 1.15rem;
-  border-left: 3px solid var(--accent-primary);
+}
+
+.cs-verified-box {
+  padding: 1rem 1.15rem;
+  border-color: rgba(95, 211, 141, 0.35);
+  background: var(--status-live-soft);
+}
+
+.cs-maturity-card {
+  padding: 1.35rem 1.5rem;
+}
+
+.cs-status-col {
+  padding: 0.95rem 1.05rem;
+}
+
+.cs-status-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-primary);
+  margin-bottom: 0.55rem;
+}
+
+.cs-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dot-shipped {
+  background: var(--status-live);
+}
+
+.dot-proto {
+  background: var(--accent-primary);
+}
+
+.dot-planned {
+  background: var(--accent-secondary);
 }
 
 .cs-metric-val {
@@ -2570,6 +2615,64 @@ button,
     transform: translateY(-2px);
     box-shadow: 0 12px 28px -10px rgba(229, 169, 60, 0.55);
   }
+}
+
+/* Verified Business Impact Strip (Overview) */
+.impact-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.impact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.impact-metric {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+}
+
+.impact-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.impact-sub {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .impact-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .impact-strip {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
+
+/* Career Role Headline Impact Line */
+.role-impact-line {
+  margin-top: 0.28rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--accent-primary);
+  letter-spacing: 0.01em;
 }
 
 /* Print Styles for Full CV */
