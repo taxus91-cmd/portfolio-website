@@ -702,8 +702,8 @@ window.CASE_STUDIES_DATA = [
     chips: ["Cloud Migration Co-Lead", "Stakeholder Alignment", "Sandbox Governance", "Add-on Due Diligence"],
     telemetry: [
       { label: "Focus", value: "Operational Management · Stakeholder Coordination · Delivery" },
-      { label: "Scope", value: "Enterprise Jira Cloud, Jira DC & Confluence Cloud" },
-      { label: "Integrations", value: "ScriptRunner, Backbone Sync & Mail Interfaces" },
+      { label: "User Scale", value: "1,400 Jira Users · 1,600 Confluence Cloud Users" },
+      { label: "Licensing Footprint", value: "~$700k–$800k/yr (Before In-House App Savings)" },
       { label: "Status", value: "Live Enterprise Operations (Vienna)" }
     ],
     statusMatrix: {
@@ -852,9 +852,10 @@ window.CASE_STUDIES_DATA = [
         lead:
           "In enterprise platform management, credibility comes from sustained reliability, clean governance, and trust earned across engineering, legal, and leadership.",
         verifiedOutcomes: [
-          "Successfully transitioned enterprise operations onto Jira Cloud alongside Confluence Cloud after co-leading technical due diligence, architectural reviews, and regulatory compliance.",
-          "Established sandbox-first testing and structured add-on/integration scoping across Jira and Confluence.",
-          "Built on 10+ years of prior tech delivery and leadership—including scaling a $1M consulting division at Pivot88 (>97% CSAT, >95% retention) and leading a 50-person multicultural service delivery org at TCS Budapest."
+          "Operate enterprise Jira (1,400 users) and Confluence Cloud (1,600 users) across a ~$700k–$800k/yr Atlassian licensing footprint (before savings) at Scientific Games Vienna after co-leading the Jira Data Center → Cloud migration.",
+          "Avoided recurring Marketplace add-on licensing at the 1,400–1,600 user tier by developing targeted in-house apps instead of purchasing paid third-party add-ons.",
+          "Reduced repetitive administrative hours across platform operations (~€80k/yr admin cost baseline) through sandbox-validated automation and custom tooling.",
+          "Built on 10+ years of prior tech delivery and leadership—including scaling a $1M consulting division at Pivot88 (>97% CSAT, >95% retention, 50% YoY upsell) and leading a 50-person multicultural service delivery org at TCS Budapest."
         ],
         metrics: [
           {
@@ -894,8 +895,8 @@ window.CASE_STUDIES_DATA = [
         timeline: "August 2025 – Aktuell (Scientific Games, Wien)",
         telemetry: [
           { label: "Fokus", value: "Operatives Management · Stakeholder · Delivery" },
-          { label: "Umfang", value: "Enterprise Jira Cloud, Jira DC & Confluence Cloud" },
-          { label: "Integrationen", value: "ScriptRunner, Backbone Sync & Mail-Schnittstellen" },
+          { label: "Nutzerzahl", value: "1.400 Jira-Nutzer · 1.600 Confluence-Cloud-Nutzer" },
+          { label: "Lizenzvolumen", value: "~$700k–$800k/Jahr (vor Einsparungen durch Eigenentwicklungen)" },
           { label: "Status", value: "Aktiver Enterprise-Betrieb (Wien)" }
         ],
         statusMatrix: {

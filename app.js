@@ -18,36 +18,36 @@ const ROLES = [
     city: { en: "Vienna", de: "Wien", it: "Vienna" },
     period: { en: "August 2025 – Current", de: "August 2025 – Aktuell", it: "Agosto 2025 – Attuale" },
     impact: {
-      en: "Jira & Confluence Cloud · Migration Co-Lead · Sandbox-first governance",
-      de: "Jira & Confluence Cloud · Migration Co-Lead · Sandbox-First-Governance",
-      it: "Jira & Confluence Cloud · Co-Lead Migrazione · Governance Sandbox-First"
+      en: "1,400 Jira & 1,600 Confluence users · ~$700k–$800k/yr licensing · Cloud Migration Co-Lead",
+      de: "1.400 Jira- & 1.600 Confluence-Nutzer · ~$700k–$800k/Jahr Lizenzen · Cloud Migration Co-Lead",
+      it: "1.400 utenti Jira & 1.600 Confluence · ~$700k–$800k/anno licenze · Co-Lead Migrazione Cloud"
     },
     startYear: 2025 + 7 / 12,
     endYear: 2026 + 11 / 12,
     bullets: {
       en: [
-        "Enterprise Platform Ownership: Own day-to-day administration and governance of Confluence Cloud, Jira Cloud, and Jira Data Center to maintain high service availability and consistent workflows.",
+        "Enterprise Platform Ownership: Own day-to-day administration and governance for 1,400 Jira users and 1,600 Confluence Cloud users, maintaining high service availability and consistent workflows.",
         "Automation & System Integrations: Designed and maintained ScriptRunner, Backbone Sync, and mail integrations to eliminate repetitive administrative work, improve cross-system consistency, and reduce manual intervention.",
-        "Cloud Migration Co-Lead: Co-led the enterprise Jira Data Center to Cloud migration, driving technical due diligence, architectural reviews, and legal/regulatory compliance to de-risk cutover.",
-        "Add-on & Custom Extension Lifecycle: Scoped, evaluated, and tested Marketplace add-ons and custom Forge extensions to close functional gaps without introducing unnecessary licensing sprawl.",
+        "Cloud Migration Co-Lead: Co-led the enterprise Jira Data Center to Cloud migration across 1,400 users, driving technical due diligence, architectural reviews, and legal/regulatory compliance to de-risk cutover.",
+        "Cost Avoidance & In-House Tooling: Managed an Atlassian licensing footprint of ~$700k–$800k/yr (before savings), avoiding recurring 1,400–1,600-user Marketplace add-on licenses and saving admin hours (~€80k/yr admin cost baseline) by developing targeted in-house apps.",
         "Sandbox-First Release Discipline: Built and maintained dedicated Jira and Confluence sandbox environments so schema changes, scripts, and upgrades are validated before touching production.",
         "Security & Incident Resolution: Directed architectural reviews and resolved complex platform defects to protect data integrity, security posture, and operational continuity.",
         "Stakeholder & Vendor Alignment: Partnered with internal business teams and external vendors to translate operational requirements into maintainable platform solutions."
       ],
       de: [
-        "Enterprise-Plattform-Verantwortung: Betrieb und Governance von Confluence Cloud, Jira Cloud und Jira Data Center zur Sicherstellung hoher Verfügbarkeit und einheitlicher Workflows.",
+        "Enterprise-Plattform-Verantwortung: Betrieb und Governance für 1.400 Jira-Nutzer und 1.600 Confluence-Cloud-Nutzer zur Sicherstellung hoher Verfügbarkeit und einheitlicher Workflows.",
         "Automatisierung & Systemintegrationen: Konzeption und Betrieb von ScriptRunner-, Backbone-Sync- und Mail-Integrationen zur Reduzierung repetitiver Admin-Arbeit, höherer Konsistenz und weniger manuellen Eingriffen.",
-        "Cloud Migration Co-Lead: Co-Leitung der Enterprise-Migration von Jira Data Center in die Cloud inklusive technischer Due Diligence, Architektur-Reviews und Compliance zur Risikominimierung.",
-        "Add-on- & Erweiterungs-Lifecycle: Evaluierung und Testing von Marketplace-Add-ons und eigenen Forge-Erweiterungen, um Funktionslücken ohne unnötige Lizenzkosten zu schließen.",
+        "Cloud Migration Co-Lead: Co-Leitung der Enterprise-Migration von Jira Data Center in die Cloud für 1.400 Nutzer inklusive technischer Due Diligence, Architektur-Reviews und Compliance.",
+        "Lizenz- & Zeitersparnis durch Eigenentwicklungen: Verwaltung eines Atlassian-Lizenzvolumens von ~$700k–$800k/Jahr (vor Einsparungen); wiederkehrende Marketplace-Add-on-Lizenzen im 1.400–1.600-Nutzer-Tier vermieden und Admin-Stunden eingespart (~80.000 €/Jahr Admin-Kostenbasis) durch gezielte In-House-Apps.",
         "Sandbox-First-Releases: Aufbau und Pflege dedizierter Jira- und Confluence-Sandboxes, damit Schemaänderungen, Skripte und Upgrades vor Produktion abgesichert werden.",
         "Sicherheit & Störungsbehebung: Leitung von Architektur-Reviews und Behebung komplexer Störungen zum Schutz von Datenintegrität, Sicherheit und Betriebskontinuität.",
         "Stakeholder- & Vendor-Steuerung: Abstimmung mit Fachabteilungen und externen Partnern, um Geschäftsanforderungen in wartbare Plattformlösungen zu übersetzen."
       ],
       it: [
-        "Ownership della Piattaforma Enterprise: Gestione e governance di Confluence Cloud, Jira Cloud e Jira Data Center per garantire alta disponibilità e coerenza dei workflow.",
+        "Ownership della Piattaforma Enterprise: Gestione e governance per 1.400 utenti Jira e 1.600 utenti Confluence Cloud, garantendo alta disponibilità e coerenza dei workflow.",
         "Automazione & Integrazioni di Sistema: Progettazione e manutenzione di integrazioni ScriptRunner, Backbone Sync ed email per eliminare attività amministrative ripetitive, aumentare la coerenza e ridurre gli interventi manuali.",
-        "Co-Lead Migrazione Cloud: Co-guida della migrazione enterprise da Jira Data Center a Cloud, curando due diligence tecnica, review architetturali e conformità normativa per ridurre i rischi di cutover.",
-        "Ciclo di Vita Add-on & Estensioni: Valutazione e test di add-on Marketplace ed estensioni Forge custom per colmare gap funzionali evitando costi di licenza superflui.",
+        "Co-Lead Migrazione Cloud: Co-guida della migrazione enterprise da Jira Data Center a Cloud per 1.400 utenti, curando due diligence tecnica, review architetturali e conformità normativa.",
+        "Risparmio Licenze & Sviluppo In-House: Gestione di un portafoglio licenze Atlassian di ~$700k–$800k/anno (prima dei risparmi), evitando licenze Marketplace ricorrenti nella fascia 1.400–1.600 utenti e riducendo le ore amministrative (~80k €/anno di costo admin) tramite app sviluppate internamente.",
         "Disciplina Sandbox-First: Configurazione e manutenzione di sandbox dedicate Jira e Confluence per validare modifiche, script e aggiornamenti prima della produzione.",
         "Sicurezza & Risoluzione Incidenti: Guida di review architetturali e risoluzione di difetti complessi a tutela di sicurezza, integrità dei dati e continuità operativa.",
         "Allineamento Stakeholder & Fornitori: Collaborazione con team interni e vendor esterni per tradurre esigenze di business in soluzioni di piattaforma sostenibili."
