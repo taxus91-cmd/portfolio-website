@@ -2617,6 +2617,64 @@ button,
   }
 }
 
+/* Verified Business Impact Strip (Overview) */
+.impact-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.impact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.impact-metric {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+}
+
+.impact-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.impact-sub {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .impact-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .impact-strip {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
+
+/* Career Role Headline Impact Line */
+.role-impact-line {
+  margin-top: 0.28rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--accent-primary);
+  letter-spacing: 0.01em;
+}
+
 /* Print Styles for Full CV */
 @media print {
   .site-header,
