@@ -1071,8 +1071,9 @@ function renderFeaturedCaseStudies() {
           <div class="card-thumb">
             <img src="${cs.screenshot}" alt="${cs.title}" loading="lazy" />
           </div>
-          <div style="display:flex;align-items:center;justify-content:flex-end;gap:0.5rem;">
-            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.readingTime} &middot; 10 ${t("cs.chapters", "Chapters")}</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.68rem;color:var(--accent-primary);font-weight:600;">${cs.focusArea || cs.platform}</span>
+            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${cs.readingTime} &middot; ${cs.sections.length} ${t("cs.chapters", "Chapters")}</span>
           </div>
           <h3 class="project-title">${cs.title}</h3>
           <p class="project-desc">${cs.shortDesc}</p>

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261225b" />
+  <link rel="stylesheet" href="styles.css?v=20261227a" />
 </head>
 
 <body>
@@ -180,10 +180,10 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261225a"></script>
-  <script src="case-studies-data.js?v=20261225a"></script>
-  <script src="i18n.js?v=20261225a"></script>
-  <script src="shared-ui.js?v=20261225b"></script>
+  <script src="projects-data.js?v=20261227a"></script>
+  <script src="case-studies-data.js?v=20261227a"></script>
+  <script src="i18n.js?v=20261227a"></script>
+  <script src="shared-ui.js?v=20261227a"></script>
   <script>
     (function () {
       const list = window.CASE_STUDIES_DATA || [];
@@ -297,7 +297,18 @@
             </div>`;
         }
         if (sec.metrics) {
+          const verifiedHtml = sec.verifiedOutcomes
+            ? `
+              <div class="recessed-box cs-verified-box" style="margin-bottom:1rem;">
+                <div class="cs-subcard-label" style="color:var(--status-live);">${t("cs.verifiedLabel", "Verified Today (Implemented & Tested)")}</div>
+                <ul class="cs-list compact">
+                  ${sec.verifiedOutcomes.map((v) => `<li>${v}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="cs-subcard-label" style="margin:0.25rem 0 0.65rem;color:var(--ink-muted);">${t("cs.targetMetricsLabel", "Target Production KPIs (Post-Rollout Measurement Plan)")}</div>`
+            : "";
           return `
+            ${verifiedHtml}
             <div class="cs-grid-2">
               ${sec.metrics
                 .map(
@@ -359,7 +370,7 @@
                   .join("")}
               </div>
 
-              <!-- 10-CHAPTER QUICK JUMP TOC -->
+              <!-- QUICK JUMP TOC -->
               <nav class="cs-toc" aria-label="Case study sections">
                 ${cs.sections
                   .map(
@@ -370,6 +381,44 @@
             </div>
           </section>
 
+          ${
+            cs.statusMatrix
+              ? `
+          <!-- DELIVERY & MATURITY STATUS (CREDIBILITY BOUNDARY) -->
+          <section id="cs-maturity" class="section" aria-labelledby="cs-maturity-heading">
+            <div class="surface-card cs-section-card cs-maturity-card">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.85rem;">
+                <h2 id="cs-maturity-heading" style="margin:0;font-size:1.08rem;">${t("cs.maturityHeading", "Scope & Delivery Status")}</h2>
+                <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${t("cs.maturityNote", "Implemented vs. Prototype vs. Planned")}</span>
+              </div>
+              <div class="cs-grid-3">
+                <div class="recessed-box cs-status-col is-shipped">
+                  <div class="cs-status-head"><span class="cs-dot dot-shipped"></span>${t("cs.statusImplemented", "Implemented")}</div>
+                  <ul class="cs-list compact">
+                    ${cs.statusMatrix.implemented.map((item) => `<li>${item}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="recessed-box cs-status-col is-proto">
+                  <div class="cs-status-head"><span class="cs-dot dot-proto"></span>${t("cs.statusPrototype", "Prototype / Sandbox")}</div>
+                  <ul class="cs-list compact">
+                    ${cs.statusMatrix.prototype.map((item) => `<li>${item}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="recessed-box cs-status-col is-planned">
+                  <div class="cs-status-head"><span class="cs-dot dot-planned"></span>${t("cs.statusPlanned", "Planned / Roadmap")}</div>
+                  <ul class="cs-list compact">
+                    ${cs.statusMatrix.planned.map((item) => `<li>${item}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>`
+              : ""
+          }
+
+          ${
+            cs.screenshot
+              ? `
           <!-- PRODUCT SNAPSHOT -->
           <section id="cs-screenshot" class="section" aria-labelledby="cs-shot-heading">
             <div class="section-header-row">
@@ -388,7 +437,9 @@
                 <button type="button" id="open-lightbox-btn" class="btn btn-secondary" style="padding:0.42rem 0.9rem;font-size:0.76rem;">${t("explainer.zoomBtn", "Zoom Screenshot")}</button>
               </div>
             </div>
-          </section>
+          </section>`
+              : ""
+          }
 
           <!-- 10 STRUCTURED CASE STUDY CHAPTERS -->
           ${cs.sections
