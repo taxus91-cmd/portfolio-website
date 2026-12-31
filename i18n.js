@@ -123,6 +123,10 @@ window.I18N_DICT = {
     "trajectory.windowStart": "Window start",
     "trajectory.rolesShown": "role(s) shown",
     "trajectory.current": "Current (Dec 2026)",
+    "trajectory.trackPlatform": "Platform & Cloud",
+    "trajectory.trackProduct": "Consulting & Product",
+    "trajectory.trackDelivery": "Agile & Delivery",
+    "trajectory.clickHint": "Click any timeline bar to inspect role details & business impact",
 
     "ecosystem.heading": "Interactive Capability Ecosystem",
     "ecosystem.subtitle": "Drag nodes or click to inspect.",
@@ -234,6 +238,9 @@ window.I18N_DICT = {
 
     "search.placeholder": "Jump to role, app, project, or section...",
     "search.empty": "No matching items found.",
+    "search.resultsLabel": "results",
+    "search.navHint": "Navigate",
+    "search.openHint": "Open",
     "search.typeHome": "Home",
     "search.typeCatalog": "Catalog",
     "search.typePager": "1-Pager",
@@ -423,6 +430,10 @@ window.I18N_DICT = {
     "trajectory.windowStart": "Zeitfenster ab",
     "trajectory.rolesShown": "Rolle(n) angezeigt",
     "trajectory.current": "Aktuell (Dez 2026)",
+    "trajectory.trackPlatform": "Plattform & Cloud",
+    "trajectory.trackProduct": "Consulting & Produkt",
+    "trajectory.trackDelivery": "Agile & Delivery",
+    "trajectory.clickHint": "Auf einen Zeitbalken klicken, um Details & Business Impact anzuzeigen",
 
     "ecosystem.heading": "Interaktives Kompetenz-Ökosystem",
     "ecosystem.subtitle": "Knoten verschieben oder anklicken.",
@@ -534,6 +545,9 @@ window.I18N_DICT = {
 
     "search.placeholder": "Zu Rolle, App, Projekt oder Abschnitt springen...",
     "search.empty": "Keine passenden Einträge gefunden.",
+    "search.resultsLabel": "Ergebnisse",
+    "search.navHint": "Navigieren",
+    "search.openHint": "Öffnen",
     "search.typeHome": "Startseite",
     "search.typeCatalog": "Katalog",
     "search.typePager": "1-Pager",
@@ -723,6 +737,10 @@ window.I18N_DICT = {
     "trajectory.windowStart": "Inizio finestra",
     "trajectory.rolesShown": "ruoli mostrati",
     "trajectory.current": "Attuale (Dic 2026)",
+    "trajectory.trackPlatform": "Piattaforma & Cloud",
+    "trajectory.trackProduct": "Consulting & Prodotto",
+    "trajectory.trackDelivery": "Agile & Delivery",
+    "trajectory.clickHint": "Clicca su una barra della timeline per vedere dettagli e impatto di business",
 
     "ecosystem.heading": "Ecosistema interattivo delle competenze",
     "ecosystem.subtitle": "Trascina i nodi o clicca per esplorare.",
@@ -834,6 +852,9 @@ window.I18N_DICT = {
 
     "search.placeholder": "Vai a ruolo, app, progetto o sezione...",
     "search.empty": "Nessun risultato trovato.",
+    "search.resultsLabel": "risultati",
+    "search.navHint": "Naviga",
+    "search.openHint": "Apri",
     "search.typeHome": "Home",
     "search.typeCatalog": "Catalogo",
     "search.typePager": "1-Pager",
