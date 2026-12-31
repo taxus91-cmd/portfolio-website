@@ -1455,7 +1455,7 @@ button,
    ========================================================================== */
 .reveal-unit {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(10px) scale(0.985);
   transition:
     opacity 280ms var(--ease-out),
     transform 300ms var(--ease-out),
@@ -1466,23 +1466,30 @@ button,
 
 .reveal-unit.is-below {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(10px) scale(0.985);
 }
 
 .reveal-unit.is-above {
   opacity: 0;
-  transform: translateY(-10px);
+  transform: translateY(-10px) scale(0.985);
 }
 
 .reveal-unit.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   transition:
-    opacity 340ms var(--ease-out),
-    transform 360ms var(--ease-out),
+    opacity 420ms var(--ease-out),
+    transform 440ms var(--ease-out),
     border-color 180ms var(--ease-out),
     box-shadow 180ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+.particle-reveal-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
 }
 
 /* Hover lift strictly on clickable cards with fine pointer */

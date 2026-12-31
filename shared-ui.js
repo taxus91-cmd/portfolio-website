@@ -8,6 +8,184 @@
   let searchIndexActive = 0;
   let revealCleanupFn = null;
   let telemetryCountersRan = false;
+  let initialParticleLoadRan = false;
+
+  /* =========================================================================
+     BKLIT-STYLE PARTICLE-COALESCE REVEAL ENGINE (Single Idle-Free 2D Canvas)
+     ========================================================================= */
+  const ParticleEngine = (function () {
+    let canvas = null;
+    let ctx = null;
+    let particles = [];
+    let rafId = 0;
+    const MAX_PARTICLES = 320;
+
+    function ensureCanvas() {
+      if (canvas) return true;
+      if (typeof document === "undefined") return false;
+      canvas = document.createElement("canvas");
+      canvas.id = "particle-reveal-canvas";
+      canvas.className = "particle-reveal-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+      ctx = canvas.getContext("2d");
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      return Boolean(ctx);
+    }
+
+    function resize() {
+      if (!canvas || !ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function getPalette() {
+      const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
+      return isDark
+        ? ["#e5a93c", "#7e9cd8", "#5fd38d", "#fffef2"]
+        : ["#b87614", "#4b6ba8", "#2f8f5b", "#383838"];
+    }
+
+    function sampleRectPoint(rect) {
+      /* 70% along perimeter, 30% across interior for a crisp architectural outline */
+      if (Math.random() < 0.7) {
+        const side = Math.floor(Math.random() * 4);
+        if (side === 0) return { x: rect.left + Math.random() * rect.width, y: rect.top };
+        if (side === 1) return { x: rect.right, y: rect.top + Math.random() * rect.height };
+        if (side === 2) return { x: rect.left + Math.random() * rect.width, y: rect.bottom };
+        return { x: rect.left, y: rect.top + Math.random() * rect.height };
+      }
+      return {
+        x: rect.left + Math.random() * rect.width,
+        y: rect.top + Math.random() * rect.height
+      };
+    }
+
+    function spawn(el, mode, dir, isInitial) {
+      if (!el) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      if (!ensureCanvas()) return;
+
+      const isMobile = window.innerWidth < 700;
+      const areaFactor = Math.min(1.35, Math.max(0.65, (rect.width * rect.height) / 110000));
+      const baseCount =
+        mode === "dissolve"
+          ? isMobile ? 8 : 14
+          : isInitial
+          ? isMobile ? 22 : 42
+          : isMobile ? 16 : 30;
+      const count = Math.round(baseCount * areaFactor);
+      const palette = getPalette();
+      const now = performance.now();
+      const yBias = dir === "up" ? -18 : 18;
+
+      for (let i = 0; i < count; i++) {
+        const pt = sampleRectPoint(rect);
+        const angle = Math.random() * Math.PI * 2;
+        const spread =
+          mode === "dissolve"
+            ? 24 + Math.random() * 34
+            : isInitial
+            ? 44 + Math.random() * 58
+            : 30 + Math.random() * 44;
+
+        const ox = Math.cos(angle) * spread;
+        const oy = Math.sin(angle) * spread + (mode === "coalesce" ? yBias : -yBias);
+
+        particles.push({
+          sx: mode === "coalesce" ? pt.x + ox : pt.x,
+          sy: mode === "coalesce" ? pt.y + oy : pt.y,
+          tx: mode === "coalesce" ? pt.x : pt.x + ox,
+          ty: mode === "coalesce" ? pt.y : pt.y + oy,
+          mode,
+          start: now + Math.random() * (isInitial ? 120 : 65),
+          duration: (mode === "dissolve" ? 340 : isInitial ? 580 : 480) + Math.random() * 140,
+          size: 1.25 + Math.random() * 1.55,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+
+      if (particles.length > MAX_PARTICLES) {
+        particles.splice(0, particles.length - MAX_PARTICLES);
+      }
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function tick(now) {
+      if (!ctx || !canvas) {
+        rafId = 0;
+        return;
+      }
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      const alive = [];
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const elapsed = now - p.start;
+        if (elapsed < 0) {
+          alive.push(p);
+          continue;
+        }
+        const t = elapsed / p.duration;
+        if (t >= 1) continue;
+
+        const eased = 1 - Math.pow(1 - t, 3);
+        const x = p.sx + (p.tx - p.sx) * eased;
+        const y = p.sy + (p.ty - p.sy) * eased;
+
+        /* Fade in fast, peak mid-flight, dissolve smoothly into card border */
+        const alpha =
+          p.mode === "coalesce"
+            ? t < 0.2
+              ? (t / 0.2) * 0.9
+              : (1 - (t - 0.2) / 0.8) * 0.9
+            : (1 - t) * 0.65;
+
+        const prevEased = Math.max(0, 1 - Math.pow(1 - Math.max(0, t - 0.06), 3));
+        const px = p.sx + (p.tx - p.sx) * prevEased;
+        const py = p.sy + (p.ty - p.sy) * prevEased;
+
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        alive.push(p);
+      }
+
+      ctx.globalAlpha = 1;
+      particles = alive;
+
+      if (particles.length > 0) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        rafId = 0;
+      }
+    }
+
+    return { spawn };
+  })();
 
   function getLang() {
     return currentLang;
@@ -300,7 +478,7 @@
 
     const headerSelector = "main > section > .section-header-row, main > section .subsection-label";
     const cardSelector =
-      ".hero-card, .telemetry-card, .project-card, .principle-item, .gantt-card, .graph-box, .inspector-card, .cred-assist-grid > .surface-card, #contact > .surface-card, #catalog-cta > .surface-card, .explainer-card, .step-card, .biz-card, .screenshot-stage, .pager-nav, .cs-section-card, .cs-card";
+      ".hero-card, .telemetry-card, .impact-strip, .project-card, .principle-item, .gantt-card, .graph-box, .inspector-card, .cred-assist-grid > .surface-card, #contact > .surface-card, #catalog-cta > .surface-card, .explainer-card, .step-card, .biz-card, .screenshot-stage, .pager-nav, .cs-section-card, .cs-card";
 
     const headers = Array.from(document.querySelectorAll(headerSelector));
     const cards = Array.from(document.querySelectorAll(cardSelector));
@@ -341,6 +519,9 @@
 
     const setInitialStates = () => {
       const vh = window.innerHeight || document.documentElement.clientHeight;
+      const shouldBurstInitial = !initialParticleLoadRan;
+      initialParticleLoadRan = true;
+
       units.forEach((el) => {
         const rect = el.getBoundingClientRect();
         el.classList.remove("is-revealed", "is-above", "is-below");
@@ -350,8 +531,20 @@
           el.classList.add("is-below");
         } else {
           el.setAttribute("data-enter-dir", "down");
-          el.classList.add("is-revealed");
-          triggerTelemetryOnce(el);
+          if (shouldBurstInitial && el.classList.contains("reveal-card")) {
+            el.classList.add("is-below");
+            ParticleEngine.spawn(el, "coalesce", "down", true);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                el.classList.remove("is-below");
+                el.classList.add("is-revealed");
+                triggerTelemetryOnce(el);
+              });
+            });
+          } else {
+            el.classList.add("is-revealed");
+            triggerTelemetryOnce(el);
+          }
         }
       });
     };
@@ -368,6 +561,9 @@
             el.setAttribute("data-enter-dir", dir);
             el.classList.remove("is-above", "is-below");
             el.classList.add("is-revealed");
+            if (el.classList.contains("reveal-card")) {
+              ParticleEngine.spawn(el, "coalesce", dir, false);
+            }
             triggerTelemetryOnce(el);
           } else if (rect.bottom < HEADER_OFFSET - 12) {
             el.classList.remove("is-below");
@@ -378,9 +574,15 @@
           }
         } else {
           if (rect.bottom < HEADER_OFFSET - 12) {
+            if (el.classList.contains("reveal-card")) {
+              ParticleEngine.spawn(el, "dissolve", "up", false);
+            }
             el.classList.remove("is-revealed", "is-below");
             el.classList.add("is-above");
           } else if (rect.top > vh + 12) {
+            if (el.classList.contains("reveal-card")) {
+              ParticleEngine.spawn(el, "dissolve", "down", false);
+            }
             el.classList.remove("is-revealed", "is-above");
             el.classList.add("is-below");
           }
