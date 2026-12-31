@@ -11,14 +11,16 @@
   let initialParticleLoadRan = false;
 
   /* =========================================================================
-     BKLIT-STYLE PARTICLE-COALESCE REVEAL ENGINE (Single Idle-Free 2D Canvas)
+     BKLIT-STYLE SWEEPING STARDUST SOLIDIFICATION ENGINE (Single 2D Canvas)
+     Synchronizes a crisp clip-path solidification wave with hundreds of 1px
+     micro-dust grains swarming into the moving leading edge.
      ========================================================================= */
   const ParticleEngine = (function () {
     let canvas = null;
     let ctx = null;
-    let particles = [];
+    let waves = [];
     let rafId = 0;
-    const MAX_PARTICLES = 320;
+    const activeElMap = new WeakMap();
 
     function ensureCanvas() {
       if (canvas) return true;
@@ -49,73 +51,102 @@
     function getPalette() {
       const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
       return isDark
-        ? ["#e5a93c", "#7e9cd8", "#5fd38d", "#fffef2"]
-        : ["#b87614", "#4b6ba8", "#2f8f5b", "#383838"];
+        ? ["#e5a93c", "#f3c96b", "#7e9cd8", "#a8bef0", "#fffef2"]
+        : ["#b87614", "#d49428", "#4b6ba8", "#6d89c2", "#2b2b2b"];
     }
 
-    function sampleRectPoint(rect) {
-      /* 70% along perimeter, 30% across interior for a crisp architectural outline */
-      if (Math.random() < 0.7) {
-        const side = Math.floor(Math.random() * 4);
-        if (side === 0) return { x: rect.left + Math.random() * rect.width, y: rect.top };
-        if (side === 1) return { x: rect.right, y: rect.top + Math.random() * rect.height };
-        if (side === 2) return { x: rect.left + Math.random() * rect.width, y: rect.bottom };
-        return { x: rect.left, y: rect.top + Math.random() * rect.height };
+    function cancelFor(el) {
+      const existing = activeElMap.get(el);
+      if (existing) {
+        existing.cancelled = true;
+        activeElMap.delete(el);
       }
-      return {
-        x: rect.left + Math.random() * rect.width,
-        y: rect.top + Math.random() * rect.height
-      };
+      if (el) {
+        el.style.clipPath = "";
+        el.style.webkitClipPath = "";
+      }
     }
 
     function spawn(el, mode, dir, isInitial) {
       if (!el) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const rect = el.getBoundingClientRect();
-      if (rect.width < 20 || rect.height < 20) return;
+      if (rect.width < 24 || rect.height < 24) return;
       if (!ensureCanvas()) return;
 
+      cancelFor(el);
+
       const isMobile = window.innerWidth < 700;
-      const areaFactor = Math.min(1.35, Math.max(0.65, (rect.width * rect.height) / 110000));
-      const baseCount =
-        mode === "dissolve"
-          ? isMobile ? 8 : 14
-          : isInitial
-          ? isMobile ? 22 : 42
-          : isMobile ? 16 : 30;
-      const count = Math.round(baseCount * areaFactor);
       const palette = getPalette();
       const now = performance.now();
-      const yBias = dir === "up" ? -18 : 18;
 
+      /* Axis: horizontal left->right sweep on initial load; vertical sweep on scroll */
+      const axis = isInitial ? "x" : "y";
+      const reverse = !isInitial && dir === "up";
+      const duration = mode === "dissolve" ? 360 : isInitial ? 860 : 680;
+
+      /* High-density 1.25px stardust grains (fast fillRect) */
+      const areaRatio = Math.min(1.5, Math.max(0.55, (rect.width * rect.height) / 95000));
+      const baseCount =
+        mode === "dissolve"
+          ? isMobile ? 55 : 110
+          : isInitial
+          ? isMobile ? 160 : 340
+          : isMobile ? 120 : 240;
+      const count = Math.round(baseCount * areaRatio);
+
+      const grains = new Array(count);
       for (let i = 0; i < count; i++) {
-        const pt = sampleRectPoint(rect);
+        /* Position along the sweep axis (0..1) and cross-axis (0..1) */
+        const u = Math.random();
+        const v = Math.random();
+        /* Subtle radial/swirl scatter offset ahead of the wave front */
         const angle = Math.random() * Math.PI * 2;
-        const spread =
-          mode === "dissolve"
-            ? 24 + Math.random() * 34
-            : isInitial
-            ? 44 + Math.random() * 58
-            : 30 + Math.random() * 44;
-
-        const ox = Math.cos(angle) * spread;
-        const oy = Math.sin(angle) * spread + (mode === "coalesce" ? yBias : -yBias);
-
-        particles.push({
-          sx: mode === "coalesce" ? pt.x + ox : pt.x,
-          sy: mode === "coalesce" ? pt.y + oy : pt.y,
-          tx: mode === "coalesce" ? pt.x : pt.x + ox,
-          ty: mode === "coalesce" ? pt.y : pt.y + oy,
-          mode,
-          start: now + Math.random() * (isInitial ? 120 : 65),
-          duration: (mode === "dissolve" ? 340 : isInitial ? 580 : 480) + Math.random() * 140,
-          size: 1.25 + Math.random() * 1.55,
-          color: palette[Math.floor(Math.random() * palette.length)]
-        });
+        const radius = (mode === "dissolve" ? 18 : isInitial ? 36 : 28) * (0.25 + Math.random() * 0.85);
+        grains[i] = {
+          u,
+          v,
+          ox: Math.cos(angle) * radius,
+          oy: Math.sin(angle) * radius,
+          size: Math.random() < 0.72 ? 1.35 : 2.0,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          band: 0.14 + Math.random() * 0.14
+        };
       }
 
-      if (particles.length > MAX_PARTICLES) {
-        particles.splice(0, particles.length - MAX_PARTICLES);
+      if (mode === "coalesce") {
+        const initClip =
+          axis === "x"
+            ? "inset(0 100% 0 0 round 16px)"
+            : reverse
+            ? "inset(100% 0 0 0 round 16px)"
+            : "inset(0 0 100% 0 round 16px)";
+        el.style.clipPath = initClip;
+        el.style.webkitClipPath = initClip;
+      }
+
+      const wave = {
+        el,
+        mode,
+        axis,
+        reverse,
+        start: now,
+        duration,
+        grains,
+        cancelled: false
+      };
+
+      activeElMap.set(el, wave);
+      waves.push(wave);
+
+      /* Keep active wave count bounded for 60fps during rapid scrolling */
+      if (waves.length > 10) {
+        const dropped = waves.shift();
+        if (dropped && dropped.el) {
+          dropped.cancelled = true;
+          dropped.el.style.clipPath = "";
+          dropped.el.style.webkitClipPath = "";
+        }
       }
 
       if (!rafId) {
@@ -131,52 +162,96 @@
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       const alive = [];
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        const elapsed = now - p.start;
-        if (elapsed < 0) {
-          alive.push(p);
+      for (let wIdx = 0; wIdx < waves.length; wIdx++) {
+        const w = waves[wIdx];
+        if (w.cancelled) continue;
+
+        const rawT = (now - w.start) / w.duration;
+        if (rawT >= 1) {
+          if (w.el) {
+            w.el.style.clipPath = "";
+            w.el.style.webkitClipPath = "";
+            activeElMap.delete(w.el);
+          }
           continue;
         }
-        const t = elapsed / p.duration;
-        if (t >= 1) continue;
 
-        const eased = 1 - Math.pow(1 - t, 3);
-        const x = p.sx + (p.tx - p.sx) * eased;
-        const y = p.sy + (p.ty - p.sy) * eased;
+        /* Smooth cubic ease-out wave front */
+        const progress = 1 - Math.pow(1 - Math.max(0, rawT), 2.6);
+        const rect = w.el.getBoundingClientRect();
 
-        /* Fade in fast, peak mid-flight, dissolve smoothly into card border */
-        const alpha =
-          p.mode === "coalesce"
-            ? t < 0.2
-              ? (t / 0.2) * 0.9
-              : (1 - (t - 0.2) / 0.8) * 0.9
-            : (1 - t) * 0.65;
+        if (w.mode === "coalesce") {
+          const remainPct = Math.max(0, (1 - progress) * 100).toFixed(2);
+          const clip =
+            w.axis === "x"
+              ? `inset(0 ${remainPct}% 0 0 round 16px)`
+              : w.reverse
+              ? `inset(${remainPct}% 0 0 0 round 16px)`
+              : `inset(0 0 ${remainPct}% 0 round 16px)`;
+          w.el.style.clipPath = clip;
+          w.el.style.webkitClipPath = clip;
+        }
 
-        const prevEased = Math.max(0, 1 - Math.pow(1 - Math.max(0, t - 0.06), 3));
-        const px = p.sx + (p.tx - p.sx) * prevEased;
-        const py = p.sy + (p.ty - p.sy) * prevEased;
+        /* Draw micro-dust grains around the live solidification front */
+        const grains = w.grains;
+        for (let i = 0; i < grains.length; i++) {
+          const g = grains[i];
 
-        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = p.size * 0.85;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(x, y);
-        ctx.stroke();
+          if (w.mode === "coalesce") {
+            /* Grain activates as the wave front approaches g.u and locks in once passed */
+            const dist = g.u - progress;
+            if (dist < -0.04 || dist > g.band + 0.14) continue;
 
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(x, y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+            /* Local convergence 0 (scattered ahead of wave) -> 1 (snapped into solid edge) */
+            const local = Math.max(0, Math.min(1, 1 - dist / (g.band + 0.14)));
+            const scatter = Math.pow(1 - local, 1.8);
 
-        alive.push(p);
+            let tx, ty;
+            if (w.axis === "x") {
+              tx = rect.left + g.u * rect.width;
+              ty = rect.top + g.v * rect.height;
+            } else {
+              tx = rect.left + g.v * rect.width;
+              ty = w.reverse
+                ? rect.bottom - g.u * rect.height
+                : rect.top + g.u * rect.height;
+            }
+
+            /* Bias scatter slightly ahead of the moving wave front */
+            const leadX = w.axis === "x" ? scatter * 22 : 0;
+            const leadY = w.axis === "y" ? (w.reverse ? -scatter * 22 : scatter * 22) : 0;
+            const x = tx + g.ox * scatter + leadX;
+            const y = ty + g.oy * scatter + leadY;
+
+            const alpha = local < 0.25 ? (local / 0.25) * 0.92 : (1 - Math.max(0, (local - 0.72) / 0.28)) * 0.92;
+            if (alpha <= 0.02) continue;
+
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = g.color;
+            ctx.fillRect(x, y, g.size, g.size);
+          } else {
+            /* Dissolve-out: edge turns into fine scattering stardust */
+            const scatter = progress;
+            const tx = rect.left + g.v * rect.width;
+            const ty = w.reverse ? rect.bottom - g.u * Math.min(rect.height, 90) : rect.top + g.u * Math.min(rect.height, 90);
+            const x = tx + g.ox * scatter * 1.4;
+            const y = ty + g.oy * scatter * 1.4 + (w.reverse ? 16 * scatter : -16 * scatter);
+            const alpha = (1 - progress) * 0.78;
+            if (alpha <= 0.02) continue;
+
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = g.color;
+            ctx.fillRect(x, y, g.size, g.size);
+          }
+        }
+
+        alive.push(w);
       }
 
       ctx.globalAlpha = 1;
-      particles = alive;
+      waves = alive;
 
-      if (particles.length > 0) {
+      if (waves.length > 0) {
         rafId = requestAnimationFrame(tick);
       } else {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -184,7 +259,7 @@
       }
     }
 
-    return { spawn };
+    return { spawn, cancelFor };
   })();
 
   function getLang() {
