@@ -594,14 +594,14 @@ function renderTrajectory() {
 
       return `
         <div class="role-row${isOpen ? " is-expanded" : ""}" data-role-row="${r.id}">
-          <button type="button" data-role-toggle="${r.id}" class="role-trigger" aria-expanded="${isOpen ? "true" : "false"}">
+          <button type="button" data-role-toggle="${r.id}" data-gantt-role="${r.id}" class="role-trigger" aria-expanded="${isOpen ? "true" : "false"}">
             <div>
               <div style="font-size:0.92rem;font-weight:700;color:var(--ink-primary);">${title}</div>
               <div style="font-size:0.78rem;color:var(--ink-muted);">${r.company}, ${city} &middot; <span class="mono" style="font-size:0.72rem;">${period}</span></div>
               ${impact ? `<div class="role-impact-line">${impact}</div>` : ""}
             </div>
             <div>
-              <div class="gantt-track">
+              <div class="gantt-track" data-gantt-role="${r.id}">
                 <div class="gantt-bar" style="margin-left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></div>
               </div>
             </div>
@@ -631,10 +631,95 @@ function renderTrajectory() {
     <div>${ganttRows}</div>`;
 }
 
+/* Bklit-style Interactive Gantt Hover Tooltip */
+(function setupGanttTooltip() {
+  const container = document.getElementById("trajectory-container");
+  if (!container) return;
+  if (window.matchMedia && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  let tip = document.getElementById("gantt-tooltip");
+  if (!tip) {
+    tip = document.createElement("div");
+    tip.id = "gantt-tooltip";
+    tip.className = "gantt-tooltip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+  }
+
+  function formatTenure(startYear, endYear, lang) {
+    const totalMonths = Math.max(1, Math.round((endYear - startYear) * 12));
+    const yrs = Math.floor(totalMonths / 12);
+    const mos = totalMonths % 12;
+    if (lang === "de") {
+      return [yrs ? `${yrs} J.` : "", mos ? `${mos} Mon.` : ""].filter(Boolean).join(" ");
+    }
+    if (lang === "it") {
+      return [yrs ? `${yrs} ${yrs === 1 ? "anno" : "anni"}` : "", mos ? `${mos} ${mos === 1 ? "mese" : "mesi"}` : ""].filter(Boolean).join(" ");
+    }
+    return [yrs ? `${yrs} ${yrs === 1 ? "yr" : "yrs"}` : "", mos ? `${mos} ${mos === 1 ? "mo" : "mos"}` : ""].filter(Boolean).join(" ");
+  }
+
+  function positionTip(clientX, clientY) {
+    const pad = 14;
+    const rect = tip.getBoundingClientRect();
+    let x = clientX + 16;
+    let y = clientY - rect.height - 14;
+    if (x + rect.width > window.innerWidth - pad) {
+      x = Math.max(pad, clientX - rect.width - 16);
+    }
+    if (y < pad) {
+      y = clientY + 18;
+    }
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  }
+
+  let activeRoleId = null;
+
+  container.addEventListener("pointermove", (e) => {
+    const track = e.target.closest(".gantt-track[data-gantt-role]");
+    if (!track) {
+      if (activeRoleId) {
+        activeRoleId = null;
+        tip.classList.remove("is-visible");
+      }
+      return;
+    }
+
+    const roleId = track.dataset.ganttRole;
+    if (roleId !== activeRoleId) {
+      activeRoleId = roleId;
+      const role = ROLES.find((r) => r.id === roleId);
+      if (!role || !window.SharedUI) return;
+      const lang = window.SharedUI.getLang();
+      const title = role.title[lang] || role.title.en;
+      const city = role.city[lang] || role.city.en;
+      const period = role.period[lang] || role.period.en;
+      const impact = role.impact ? (role.impact[lang] || role.impact.en) : "";
+      const tenure = formatTenure(role.startYear, role.endYear, lang);
+
+      tip.innerHTML = `
+        <div class="gantt-tooltip-head">
+          <div class="gantt-tooltip-title">${title}</div>
+          <span class="gantt-tooltip-tenure">${tenure}</span>
+        </div>
+        <div class="gantt-tooltip-meta">${role.company}, ${city} &middot; ${period}</div>
+        ${impact ? `<div class="gantt-tooltip-impact">${impact}</div>` : ""}`;
+      tip.classList.add("is-visible");
+    }
+    positionTip(e.clientX, e.clientY);
+  });
+
+  container.addEventListener("pointerleave", () => {
+    activeRoleId = null;
+    tip.classList.remove("is-visible");
+  });
+})();
+
 /* =========================================================================
    4. DRAGGABLE / FILTERABLE ECOSYSTEM SVG GRAPH
    ========================================================================= */
-function renderEcosystem() {
+function renderEcosystem(animateEdges = false) {
   const svg = document.getElementById("ecosystem-svg");
   const inspector = document.getElementById("ecosystem-inspector");
   if (!svg || !inspector || !window.SharedUI) return;
@@ -658,7 +743,7 @@ function renderEcosystem() {
     const b = nodeMap[bId];
     if (!a || !b) return "";
     const dim = !(isVisible(a) && isVisible(b));
-    return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${dim ? "rgba(163,161,150,0.16)" : "rgba(163,161,150,0.45)"}" stroke-width="1.5" />`;
+    return `<line class="eco-edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${dim ? "rgba(163,161,150,0.16)" : "rgba(163,161,150,0.45)"}" stroke-width="1.5" />`;
   }).join("");
 
   const nodesHtml = state.nodes
@@ -676,6 +761,19 @@ function renderEcosystem() {
     .join("");
 
   svg.innerHTML = edgesHtml + nodesHtml;
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animateEdges && !reduceMotion && window.anime && typeof window.anime.createDrawable === "function") {
+    try {
+      const drawables = window.anime.createDrawable("#ecosystem-svg .eco-edge");
+      window.anime.animate(drawables, {
+        draw: ["0 0", "0 1"],
+        duration: 540,
+        delay: window.anime.stagger(20),
+        ease: "outCubic"
+      });
+    } catch (_) {}
+  }
 
   const sel = nodeMap[state.selectedNodeId] || state.nodes[0];
   const catLabel = t(CAT_KEY_MAP[sel.cat] || "", sel.cat);
@@ -798,9 +896,9 @@ function renderPropertyPreview() {
    ========================================================================= */
 const CV_ANSWERS = {
   migration: {
-    en: "At Scientific Games in Vienna (August 2025 – Current), Federico serves as Application Manager administering Jira Cloud, Confluence Cloud, and legacy Jira Data Center interfaces after co-leading the enterprise Jira Data Center → Cloud migration (technical due diligence, architectural reviews, and legal/regulatory compliance). He has also built 8 Atlassian Forge apps & toolkits (JiraGuard, ScriptRunner-Lite, Zero-Egress Issue Checklist, App Command Center, Jira Cloud Migration Toolkit, JSM Portal JQL Search, Jira Announcer, and Confluence Announcer).",
-    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico als Application Manager Jira Cloud, Confluence Cloud sowie Legacy-Jira-Data-Center-Schnittstellen nach der Co-Leitung der Enterprise-Migration von Jira Data Center zu Cloud (technische Due Diligence, Architektur-Reviews und Compliance). Zudem hat er 8 Atlassian-Forge-Apps & Toolkits entwickelt.",
-    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico opera come Application Manager amministrando Jira Cloud, Confluence Cloud e le interfacce Jira Data Center dopo aver co-guidato la migrazione enterprise da Jira Data Center a Cloud (due diligence tecnica, review architetturali e conformità normativa). Ha inoltre realizzato 8 app e toolkit Atlassian Forge."
+    en: "At Scientific Games in Vienna (August 2025 – Current), Federico manages enterprise Jira (1,400 users) and Confluence Cloud (1,600 users) across a ~$700k–$800k/yr Atlassian licensing footprint after co-leading the Jira Data Center → Cloud migration (technical due diligence, architectural reviews, and compliance). He also built 9 Atlassian Forge apps & toolkits to avoid recurring Marketplace add-on spend and cut repetitive admin toil.",
+    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico Enterprise Jira (1.400 Nutzer) und Confluence Cloud (1.600 Nutzer) bei einem Atlassian-Lizenzvolumen von ~$700k–$800k/Jahr nach der Co-Leitung der Jira-DC-zu-Cloud-Migration. Zudem hat er 9 Atlassian-Forge-Apps & Toolkits entwickelt, um Marketplace-Lizenzkosten und manuellen Admin-Aufwand zu reduzieren.",
+    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico gestisce Jira (1.400 utenti) e Confluence Cloud (1.600 utenti) su un portafoglio licenze Atlassian di ~$700k–$800k/anno dopo aver co-guidato la migrazione da Jira Data Center a Cloud. Ha inoltre sviluppato 9 app e toolkit Forge per evitare costi di licenze Marketplace e ridurre il carico amministrativo."
   },
   pivot: {
     en: "As Director - Consulting Services (Contractor) at Pivot88 in Vienna (March 2023 – August 2025), Federico led the Agile transformation for the Consulting Division and managed a $1M annual budget across 16 staff with >97% CSAT, >80% billability, >95% retention, and 50% YoY upsell.",
@@ -839,6 +937,36 @@ function classifyQueryKey(q) {
   return "fallback";
 }
 
+const CV_SOURCES = {
+  migration: [
+    { label: "Scientific Games · Career", href: "#trajectory" },
+    { label: "Enterprise Atlassian · Case Study", href: "case-study.html?slug=enterprise-atlassian-management" },
+    { label: "JiraGuard · Case Study", href: "case-study.html?slug=jira-guard" }
+  ],
+  pivot: [
+    { label: "Pivot88 · Career", href: "#trajectory" },
+    { label: "Verified Impact · Overview", href: "#overview" }
+  ],
+  scrapers: [
+    { label: "Job Searcher · 1-Pager", href: "app.html?slug=job-collector" },
+    { label: "Real Estate Scraper · 1-Pager", href: "app.html?slug=immo-scraper" },
+    { label: "All 14 Projects", href: "built.html" }
+  ],
+  creds: [
+    { label: "Certifications & Education", href: "#assistant" },
+    { label: "Career Timeline", href: "#trajectory" }
+  ],
+  tcs: [
+    { label: "Tricentis & TCS · Career", href: "#trajectory" },
+    { label: "Verified Impact · Overview", href: "#overview" }
+  ],
+  fallback: [
+    { label: "What I've Built", href: "built.html" },
+    { label: "Case Studies", href: "case-studies.html" },
+    { label: "Career Timeline", href: "#trajectory" }
+  ]
+};
+
 function renderAssistantLog() {
   const log = document.getElementById("assistant-log");
   if (!log || !window.SharedUI) return;
@@ -855,7 +983,14 @@ function renderAssistantLog() {
     .map((entry) => {
       const qText = entry.customQ || t(chipKeys[entry.key] || "assistant.chipMigration");
       const aText = (CV_ANSWERS[entry.key] || CV_ANSWERS.fallback)[lang] || CV_ANSWERS.fallback.en;
-      return `<div style="padding-bottom:0.65rem;border-bottom:1px solid var(--border-hairline);"><div class="mono" style="font-size:0.72rem;font-weight:600;color:var(--accent-primary);">&gt; ${qText}</div><div style="margin-top:0.25rem;color:var(--ink-secondary);">${aText}</div></div>`;
+      const sources = CV_SOURCES[entry.key] || CV_SOURCES.fallback;
+      const sourcesHtml = sources
+        .map(
+          (s) =>
+            `<a href="${s.href}" class="assistant-source-chip"><span class="source-dot" aria-hidden="true"></span>${s.label}</a>`
+        )
+        .join("");
+      return `<div style="padding-bottom:0.75rem;border-bottom:1px solid var(--border-hairline);"><div class="mono" style="font-size:0.72rem;font-weight:600;color:var(--accent-primary);">&gt; ${qText}</div><div style="margin-top:0.25rem;color:var(--ink-secondary);">${aText}</div><div class="assistant-sources">${sourcesHtml}</div></div>`;
     })
     .join("");
   log.scrollTop = log.scrollHeight;
@@ -917,6 +1052,25 @@ function animateTelemetryCounters() {
     };
     requestAnimationFrame(step);
   });
+
+  if (window.anime && typeof window.anime.animate === "function") {
+    try {
+      window.anime.animate("#telemetry-card .seg.on", {
+        scaleY: [0.3, 1],
+        opacity: [0.2, 1],
+        duration: 420,
+        delay: window.anime.stagger(22),
+        ease: "outQuad"
+      });
+      window.anime.animate(".impact-strip .impact-item", {
+        translateY: [10, 0],
+        opacity: [0, 1],
+        duration: 480,
+        delay: window.anime.stagger(75, { start: 120 }),
+        ease: "outCubic"
+      });
+    } catch (_) {}
+  }
 }
 window.animateTelemetryCounters = animateTelemetryCounters;
 
@@ -970,13 +1124,13 @@ document.addEventListener("click", (e) => {
   const ecoBtn = e.target.closest("[data-eco-cat]");
   if (ecoBtn) {
     state.ecoCat = ecoBtn.dataset.ecoCat;
-    renderEcosystem();
+    renderEcosystem(true);
     return;
   }
 
   if (e.target.closest("#reset-graph-btn")) {
     state.nodes = DEFAULT_NODES.map((n) => ({ ...n }));
-    renderEcosystem();
+    renderEcosystem(true);
     window.SharedUI.showToast(window.SharedUI.t("toast.graphReset", "Graph layout reset"));
     return;
   }
@@ -1140,3 +1294,21 @@ window.addEventListener("ft:langchange", refreshHomeDynamicSections);
 window.SharedUI.initSharedUI();
 setupHeaderScrollSpy();
 setupTelemetryInteractions();
+
+/* Animate Capability Ecosystem SVG edges on first scroll into view */
+(function setupEcosystemReveal() {
+  const svg = document.getElementById("ecosystem-svg");
+  if (!svg || !("IntersectionObserver" in window)) return;
+  let drawn = false;
+  const obs = new IntersectionObserver(
+    (entries) => {
+      if (!drawn && entries.some((e) => e.isIntersecting)) {
+        drawn = true;
+        renderEcosystem(true);
+        obs.disconnect();
+      }
+    },
+    { threshold: 0.2 }
+  );
+  obs.observe(svg);
+})();

@@ -2675,6 +2675,216 @@ button,
   letter-spacing: 0.01em;
 }
 
+/* Bklit-style Interactive Gantt Hover Tooltip */
+.gantt-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  width: min(310px, calc(100vw - 24px));
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0) scale(0.98);
+  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gantt-tooltip.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.gantt-tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gantt-tooltip-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.gantt-tooltip-tenure {
+  flex-shrink: 0;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.gantt-tooltip-meta {
+  margin-top: 0.22rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.gantt-tooltip-impact {
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-hairline);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+/* Kokonut-style Grounded Source Chips (CV Assistant) */
+.assistant-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.assistant-source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+.assistant-source-chip .source-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--status-live);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .assistant-source-chip:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: var(--accent-primary-soft);
+  }
+}
+
+.assistant-source-chip:active {
+  transform: scale(0.97);
+}
+
+/* Kokonut-style Morphing Promise Toast States */
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.toast-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent-primary);
+  animation: toastSpin 0.7s linear infinite;
+}
+
+@keyframes toastSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toast.is-loading {
+  border-color: var(--accent-primary);
+}
+
+.toast.is-success {
+  border-color: var(--status-live);
+}
+
+.toast.is-success .toast-icon {
+  color: var(--status-live);
+}
+
+.toast.is-error {
+  border-color: var(--status-fail);
+}
+
+.toast.is-error .toast-icon {
+  color: var(--status-fail);
+}
+
+/* Command Palette Keyboard Hint Footer */
+.search-item-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  background: transparent;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.search-item-row.is-selected {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.search-item-badge {
+  flex-shrink: 0;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+}
+
+.search-item-row.is-selected .search-item-badge {
+  border-color: rgba(229, 169, 60, 0.35);
+  color: var(--accent-primary);
+}
+
+.search-hints-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-recessed);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
 /* Print Styles for Full CV */
 @media print {
   .site-header,

@@ -50,15 +50,33 @@
     };
   }
 
-  function showToast(msg) {
+  function showToast(msg, variant = "default") {
     const el = document.getElementById("toast");
     if (!el) return;
-    el.textContent = msg;
-    el.classList.add("is-visible");
+    el.classList.remove("is-loading", "is-success", "is-error");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => {
-      el.classList.remove("is-visible");
-    }, 2100);
+
+    let iconHtml = "";
+    if (variant === "loading") {
+      el.classList.add("is-loading");
+      iconHtml = `<span class="toast-icon" aria-hidden="true"><span class="toast-spinner"></span></span>`;
+    } else if (variant === "success") {
+      el.classList.add("is-success");
+      iconHtml = `<span class="toast-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>`;
+    } else if (variant === "error") {
+      el.classList.add("is-error");
+      iconHtml = `<span class="toast-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>`;
+    }
+
+    el.innerHTML = `${iconHtml}<span>${escapeHtml(msg)}</span>`;
+    el.classList.add("is-visible");
+
+    if (variant !== "loading") {
+      const duration = variant === "error" ? 3200 : variant === "success" ? 2600 : 2100;
+      showToast._t = setTimeout(() => {
+        el.classList.remove("is-visible");
+      }, duration);
+    }
   }
 
   function copyText(text) {
@@ -218,19 +236,28 @@
     if (!container) return;
     const matches = getFilteredSearch(query);
     if (searchIndexActive >= matches.length) searchIndexActive = 0;
-    container.innerHTML = matches.length
+
+    const listHtml = matches.length
       ? matches
           .map(
             (item, idx) => `
-          <a href="${item.href}" data-search-href="${item.href}" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:0.7rem 1rem;border-bottom:1px solid var(--border-hairline);text-align:left;font-size:0.82rem;background:${
-              idx === searchIndexActive ? "var(--accent-primary-soft)" : "transparent"
-            };color:${idx === searchIndexActive ? "var(--accent-primary)" : "var(--ink-primary)"};">
-            <span>${item.label}</span>
-            <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);">${item.type}</span>
+          <a href="${item.href}" data-search-href="${item.href}" data-search-idx="${idx}" class="search-item-row${
+              idx === searchIndexActive ? " is-selected" : ""
+            }">
+            <span>${escapeHtml(item.label)}</span>
+            <span class="search-item-badge">${escapeHtml(item.type)}</span>
           </a>`
           )
           .join("")
       : `<div style="padding:1rem;font-size:0.82rem;color:var(--ink-muted);">${t("search.empty", "No matching items found.")}</div>`;
+
+    const footerHtml = `<div class="search-hints-footer"><span>${matches.length} ${t("search.resultsLabel", "results")}</span><span>&uarr;&darr; ${t("search.navHint", "Navigate")} &middot; &crarr; ${t("search.openHint", "Open")} &middot; Esc</span></div>`;
+    container.innerHTML = listHtml + footerHtml;
+
+    const activeRow = container.querySelector(".search-item-row.is-selected");
+    if (activeRow && typeof activeRow.scrollIntoView === "function") {
+      activeRow.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function openSearchModal() {
@@ -448,6 +475,7 @@
         box.style.display = "none";
         box.classList.remove("is-success", "is-error");
       }
+      showToast(t("drawer.sending", "Sending..."), "loading");
 
       try {
         const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -465,7 +493,7 @@
               t("drawer.sentBody", "Thanks — your message was delivered directly to Federico. Expect a reply at")
             )} <strong>${escapeHtml(email)}</strong>.</div>`;
           }
-          showToast(t("toast.messageSent", "Message sent successfully"));
+          showToast(t("toast.messageSent", "Message sent successfully"), "success");
         } else {
           let errMsg = t("drawer.errorBody", "Something went wrong while sending. Please try again or email directly:");
           try {
@@ -489,7 +517,7 @@
             t("drawer.fallbackBtn", "Email taxus91@gmail.com directly")
           )}</a>`;
         }
-        showToast(t("toast.messageError", "Could not send — please try again"));
+        showToast(t("toast.messageError", "Could not send — please try again"), "error");
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
