@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://federicotassinari.dev/built.html" />
   <meta property="og:image" content="https://federicotassinari.dev/assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <title>What I've Built — Federico Tassinari | Atlassian Apps &amp; Automations</title>
+  <title>What I've Built: Federico Tassinari | Atlassian Apps &amp; Automations</title>
   <meta name="description"
     content="Complete portfolio catalog of Jira Cloud and Confluence Cloud Forge apps and local Python automation pipelines built by Federico Tassinari." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270101a" />
+  <link rel="stylesheet" href="styles.css?v=20270101b" />
 </head>
 
 <body>
@@ -220,17 +220,17 @@
       </div>
 
       <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
-        Sends directly to Federico — no email client required.
+        Sends directly to Federico: no email client required.
       </p>
     </aside>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20270101a"></script>
-  <script src="case-studies-data.js?v=20270101a"></script>
-  <script src="i18n.js?v=20270101a"></script>
-  <script src="shared-ui.js?v=20270101a"></script>
+  <script src="projects-data.js?v=20270101b"></script>
+  <script src="case-studies-data.js?v=20270101b"></script>
+  <script src="i18n.js?v=20270101b"></script>
+  <script src="shared-ui.js?v=20270101b"></script>
   <script>
     let activeFilter = "all";
 
@@ -341,7 +341,7 @@
             title: t("catalog.groupJiraAuto", "Jira Automation · Rule Architecture & Interactive Showcases (1)"),
             subtitle: t(
               "catalog.groupJiraAutoSub",
-              "Dedicated section for enterprise Jira Automation case studies, guardrails, and interactive design simulators (conceptual demos using synthetic data)."
+              "Dedicated section for enterprise Jira Automation case studies, safeguards, and interactive design simulators (conceptual demos using synthetic data)."
             ),
             html: JIRA_AUTOMATION_SHOWCASES.map(jiraAutomationCardMarkup).join("")
           },
@@ -372,7 +372,7 @@
         container.innerHTML = `
           <div id="section-jira-automation">
             <p class="section-subtitle" style="margin:0 0 1rem;font-size:0.86rem;">
-              ${t("catalog.groupJiraAutoSub", "Dedicated section for enterprise Jira Automation case studies, guardrails, and interactive design simulators (conceptual demos using synthetic data).")}
+              ${t("catalog.groupJiraAutoSub", "Dedicated section for enterprise Jira Automation case studies, safeguards, and interactive design simulators (conceptual demos using synthetic data).")}
             </p>
             <div class="cards-grid-2">
               ${JIRA_AUTOMATION_SHOWCASES.map(jiraAutomationCardMarkup).join("")}

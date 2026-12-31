@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://federicotassinari.dev/case-studies.html" />
   <meta property="og:image" content="https://federicotassinari.dev/assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <title>Case Studies — Federico Tassinari | Product &amp; Atlassian Deep Dives</title>
+  <title>Case Studies: Federico Tassinari | Product &amp; Atlassian Deep Dives</title>
   <meta name="description"
     content="End-to-end product management, UX, and Atlassian Forge engineering case studies by Federico Tassinari." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270101a" />
+  <link rel="stylesheet" href="styles.css?v=20270101b" />
 </head>
 
 <body>
@@ -212,17 +212,17 @@
       </div>
 
       <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
-        Sends directly to Federico — no email client required.
+        Sends directly to Federico: no email client required.
       </p>
     </aside>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20270101a"></script>
-  <script src="case-studies-data.js?v=20270101a"></script>
-  <script src="i18n.js?v=20270101a"></script>
-  <script src="shared-ui.js?v=20270101a"></script>
+  <script src="projects-data.js?v=20270101b"></script>
+  <script src="case-studies-data.js?v=20270101b"></script>
+  <script src="i18n.js?v=20270101b"></script>
+  <script src="shared-ui.js?v=20270101b"></script>
   <script>
     function csCardMarkup(cs, t) {
       const thumbHtml = cs.screenshot
@@ -267,7 +267,7 @@
 
     function renderCaseStudiesCatalog() {
       const t = window.SharedUI.t;
-      document.title = t("title.caseStudies", "Case Studies — Federico Tassinari | Product & Atlassian Deep Dives");
+      document.title = t("title.caseStudies", "Case Studies: Federico Tassinari | Product & Atlassian Deep Dives");
       const container = document.getElementById("case-studies-content");
       const list = (window.CASE_STUDIES_DATA || []).map((raw) => window.SharedUI.localizeCaseStudy(raw));
       const flagships = list.filter((c) => c.flagship);

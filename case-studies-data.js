@@ -19,9 +19,9 @@ window.CASE_STUDIES_DATA = [
     badgeClass: "tag-atlassian",
     title: "App Command Center for Confluence Cloud",
     shortDesc:
-      "Owning a FinOps product end-to-end—from renewal blind spots and persona pain points to MVP prioritisation, zero-egress Forge architecture, and honest validation.",
+      "Owning a FinOps product end-to-end, from renewal blind spots and persona pain points to MVP prioritisation, zero-egress Forge architecture, and honest validation.",
     tagline:
-      "Turning fragmented Marketplace billing spreadsheets into a governed, zero-egress FinOps workbench natively inside Confluence Cloud.",
+      "Turning fragmented Marketplace billing spreadsheets into a governed, zero-egress FinOps dashboard natively inside Confluence Cloud.",
     readingTime: "9 min read",
     role: "Product Owner, UX & Forge Developer",
     timeline: "Discovery → Sandbox Production (forgeshowcase.atlassian.net)",
@@ -60,7 +60,7 @@ window.CASE_STUDIES_DATA = [
         title: "The Original Problem",
         subtitle: "Why Marketplace app governance breaks down at 25–50+ apps",
         lead:
-          "As organizations scale on Atlassian Cloud, Marketplace apps multiply across teams. Finance holds invoices, IT admins manage renewals in ad-hoc spreadsheets, and technical owners track Connect-to-Forge deprecations separately—creating costly blind spots.",
+          "As organizations scale on Atlassian Cloud, Marketplace apps multiply across teams. Finance holds invoices, IT admins manage renewals in ad-hoc spreadsheets, and technical owners track Connect-to-Forge deprecations separately, creating costly blind spots.",
         blocks: [
           {
             label: "Fragmented Source of Truth",
@@ -86,7 +86,7 @@ window.CASE_STUDIES_DATA = [
         title: "The Target Users",
         subtitle: "Four enterprise personas with distinct access boundaries",
         lead:
-          "Discovery revealed that 'Atlassian app tracking' is not a single-user admin tool—it sits at the intersection of four personas who need different slices of the same data under strict read/write separation.",
+          "Discovery revealed that 'Atlassian app tracking' is not a single-user admin tool, it sits at the intersection of four personas who need different slices of the same data under strict read/write separation.",
         personas: [
           {
             role: "Confluence & Jira Administrators",
@@ -140,7 +140,7 @@ window.CASE_STUDIES_DATA = [
         num: "04",
         id: "product-requirements",
         title: "Product Requirements",
-        subtitle: "Functional scope and non-functional security guardrails",
+        subtitle: "Functional scope and non-functional security safeguards",
         lead:
           "Requirements balanced immediate FinOps clarity with enterprise InfoSec expectations so the app could pass internal Atlassian Cloud due diligence.",
         functional: [
@@ -155,7 +155,7 @@ window.CASE_STUDIES_DATA = [
           "Zero External Egress: 100% Atlassian Forge (Node.js 22) + Forge KVS (`storage:app`) with no external backend servers.",
           "Server-Side RBAC in Every Resolver: Enforces Confluence `administer` / admin-group checks or explicit user/group allowlists (`asUser`).",
           "Rename-Resilient Access Rules: Group allowlists store immutable Confluence group IDs in `settings:access` (preserved even across data resets).",
-          "Deterministic Financial Math: Pure TypeScript forecast and Sydney-rollover helpers unit-tested independently of the React UI."
+          "Repeatable Financial Math: Pure TypeScript forecast and Sydney-rollover helpers unit-tested independently of the React UI."
         ]
       },
       {
@@ -169,10 +169,10 @@ window.CASE_STUDIES_DATA = [
           {
             tier: "P0 · MVP Core (Implemented)",
             items: [
-              "Non-destructive CSV upsert — chosen over waiting for a non-existent customer Marketplace billing API.",
+              "Non-destructive CSV upsert: chosen over waiting for a non-existent customer Marketplace billing API.",
               "Australia/Sydney rollover countdowns + daily `scheduledTrigger` (`daily-renewal-check`).",
               "12-month spend & tier-jump forecast dashboard with Recharts visualizations.",
-              "Server-side RBAC (Confluence Admin + User/Group ID allowlist) — treated as P0 because Finance blocks open cost tools.",
+              "Server-side RBAC (Confluence Admin + User/Group ID allowlist): treated as P0 because Finance blocks open cost tools.",
               "First-install 30-app sample dataset (`avi:forge:installed:app`) for zero-friction evaluation."
             ]
           },
@@ -211,7 +211,7 @@ window.CASE_STUDIES_DATA = [
           },
           {
             label: "Isolated Admin Control Surface",
-            body: "CSV Import, Access Control (user & group picker), Table Columns, and History/Reset live under an admin-only tab—keeping viewer screens calm and read-focused."
+            body: "CSV Import, Access Control (user & group picker), Table Columns, and History/Reset live under an admin-only tab, keeping viewer screens calm and read-focused."
           },
           {
             label: "In-Context Consumption & Zero-Leak Denial",
@@ -322,7 +322,7 @@ window.CASE_STUDIES_DATA = [
         badge: "FLAGSHIP 01 · PRODUKTMANAGEMENT & UX",
         title: "App Command Center für Confluence Cloud",
         shortDesc:
-          "End-to-End-Produktverantwortung für eine FinOps-App – von Problem Discovery und Nutzer-Pain-Points bis MVP-Priorisierung, Zero-Egress-Architektur und ehrlicher Validierung.",
+          "End-to-End-Produktverantwortung für eine FinOps-App, von Problem Discovery und Nutzer-Pain-Points bis MVP-Priorisierung, Zero-Egress-Architektur und ehrlicher Validierung.",
         tagline:
           "Verstreute Marketplace-Tabellen in eine rollenbasierte Zero-Egress-FinOps-Steuerzentrale nativ in Confluence Cloud verwandeln.",
         readingTime: "9 Min. Lesezeit",
@@ -359,7 +359,7 @@ window.CASE_STUDIES_DATA = [
         badge: "FLAGSHIP 01 · PRODUCT MANAGEMENT & UX",
         title: "App Command Center per Confluence Cloud",
         shortDesc:
-          "Ownership end-to-end di un prodotto FinOps — da problem discovery e pain point utenti a prioritizzazione MVP, architettura Forge zero-egress e validazione trasparente.",
+          "Ownership end-to-end di un prodotto FinOps: da problem discovery e pain point utenti a prioritizzazione MVP, architettura Forge zero-egress e validazione trasparente.",
         tagline:
           "Trasformare fogli di calcolo sparsi in un centro di controllo FinOps zero-egress nativamente dentro Confluence Cloud.",
         readingTime: "9 min di lettura",
@@ -410,7 +410,7 @@ window.CASE_STUDIES_DATA = [
     shortDesc:
       "Designing a 7-module Jira Cloud governance platform that turns silent configuration drift, custom field sprawl, and permission risks into scored, auditable remediation.",
     tagline:
-      "Know your configuration. Own your governance—natively inside Jira Cloud with zero external data egress.",
+      "Know your configuration. Own your governance, natively inside Jira Cloud with zero external data egress.",
     readingTime: "8 min read",
     role: "Platform Architect, Product Owner & Forge Developer",
     timeline: "Governance Architecture → 7-Module Forge Showcase",
@@ -447,7 +447,7 @@ window.CASE_STUDIES_DATA = [
         title: "The Original Problem",
         subtitle: "Why enterprise Jira instances degrade over time",
         lead:
-          "Without continuous governance, enterprise Jira instances accumulate hundreds of duplicate custom fields, overly broad default permission schemes, and fragmented workflows—degrading search performance, creating security exposure, and stalling Cloud migrations.",
+          "Without continuous governance, enterprise Jira instances accumulate hundreds of duplicate custom fields, overly broad default permission schemes, and fragmented workflows, degrading search performance, creating security exposure, and stalling Cloud migrations.",
         blocks: [
           {
             label: "Silent Configuration Drift",
@@ -455,7 +455,7 @@ window.CASE_STUDIES_DATA = [
           },
           {
             label: "Unsafe Cleanup Recommendations",
-            body: "Naive cleanup scripts flag fields as 'unused' without checking JQL filters, automations, or third-party integrations—making admins rightfully afraid to act."
+            body: "Naive cleanup scripts flag fields as 'unused' without checking JQL filters, automations, or third-party integrations, making admins rightfully afraid to act."
           },
           {
             label: "Security Blind Spots",
@@ -496,24 +496,24 @@ window.CASE_STUDIES_DATA = [
         num: "03",
         id: "governance-architecture",
         title: "Modular Governance Architecture (A–G)",
-        subtitle: "Seven cohesive modules built on deterministic Forge scans",
+        subtitle: "Seven cohesive modules built on repeatable Forge scans",
         lead:
-          "Instead of one monolithic dashboard, JiraGuard separates discovery, policy definition, remediation, and executive reporting into 7 focused modules.",
+          "JiraGuard separates discovery, policy definition, remediation, and executive reporting into 7 focused modules.",
         blocks: [
           {
-            label: "Modules A & B — Scoring & Project Audit",
+            label: "Modules A & B: Scoring & Project Audit",
             body: "Normalised instance governance score, project health distribution, and 6-tab drill-down across both company-managed (`classic`) and team-managed (`next-gen`) projects."
           },
           {
-            label: "Module C — Custom Field Intelligence",
-            body: "Screen counts, context scope analysis, duplicate/similar-name clustering, and explicit evidence caveats—never claiming deletion is safe without human validation."
+            label: "Module C: Custom Field Intelligence",
+            body: "Screen counts, context scope analysis, duplicate/similar-name clustering, and explicit evidence caveats, never claiming deletion is safe without human validation."
           },
           {
-            label: "Modules D & E — Security Audit, Policies & Exceptions",
+            label: "Modules D & E: Security Audit, Policies & Exceptions",
             body: "Audits anonymous access, broad role grants, and empty Admin roles while separating potential risk from confirmed exposure; supports an Approved Exceptions register with review dates."
           },
           {
-            label: "Modules F & G — Remediation Centre & Reports",
+            label: "Modules F & G: Remediation Centre & Reports",
             body: "Assigns findings to Jira users, creates linked Jira remediation issues, re-runs checks to verify fixes, and exports 7 interactive/CSV/PDF executive and technical reports."
           }
         ]
@@ -529,7 +529,7 @@ window.CASE_STUDIES_DATA = [
           {
             tier: "P0 · Explainable Audit Core (Implemented)",
             items: [
-              "Read-only deterministic scanning across classic and next-gen projects.",
+              "Read-only repeatable scanning across classic and next-gen projects.",
               "Evidence caveats on custom field clusters and potential vs. confirmed security risk labels.",
               "100% Forge KVS storage with zero external data egress."
             ]
@@ -577,7 +577,7 @@ window.CASE_STUDIES_DATA = [
         title: "Validation & Measurable Outcomes",
         subtitle: "Verified today vs. enterprise rollout KPIs",
         lead:
-          "JiraGuard's architecture is documented with ADRs, governance rules reference, and verified in sandbox—paired with clear metrics for enterprise adoption.",
+          "JiraGuard's architecture is documented with ADRs, governance rules reference, and verified in sandbox, paired with clear metrics for enterprise adoption.",
         verifiedOutcomes: [
           "All 7 modules (A–G), daily `scheduledTrigger`, and Forge KVS repository built and verified via `npm run verify` on `forgeshowcase.atlassian.net`.",
           "Full documentation shipped alongside code: Architecture & ADRs, Governance Rules Reference, Installation Guide, and Administrator User Guide."
@@ -601,7 +601,7 @@ window.CASE_STUDIES_DATA = [
           {
             category: "Auditability",
             metric: "100% Documented Exceptions",
-            target: "Zero undocumented policy overrides—every approved exception carries owner, rationale, and review date."
+            target: "Zero undocumented policy overrides, every approved exception carries owner, rationale, and review date."
           }
         ]
       }
@@ -614,7 +614,7 @@ window.CASE_STUDIES_DATA = [
         shortDesc:
           "Konzeption einer 7-Modul-Jira-Cloud-Governance-Plattform, die Konfigurationsdrift, Custom-Field-Wildwuchs und Berechtigungsrisiken in bewertete, prüfbare Behebung überführt.",
         tagline:
-          "Konfiguration verstehen. Governance steuern – nativ in Jira Cloud ohne externen Datenabfluss.",
+          "Konfiguration verstehen. Governance steuern, nativ in Jira Cloud ohne externen Datenabfluss.",
         readingTime: "8 Min. Lesezeit",
         role: "Platform Architect, Product Owner & Forge-Entwickler",
         timeline: "Governance-Architektur → 7-Modul-Forge-Showcase",
@@ -647,7 +647,7 @@ window.CASE_STUDIES_DATA = [
         shortDesc:
           "Progettazione di una piattaforma di governance Jira Cloud in 7 moduli che trasforma deriva di configurazione, custom field duplicati e rischi permessi in rimediazione tracciabile.",
         tagline:
-          "Conosci la tua configurazione. Governa la piattaforma — nativamente in Jira Cloud a zero egress.",
+          "Conosci la tua configurazione. Governa la piattaforma: nativamente in Jira Cloud a zero egress.",
         readingTime: "8 min di lettura",
         role: "Platform Architect, Product Owner & Sviluppatore Forge",
         timeline: "Architettura Governance → Showcase Forge in 7 Moduli",
@@ -690,12 +690,12 @@ window.CASE_STUDIES_DATA = [
     badgeClass: "tag-live",
     title: "Enterprise Jira & Confluence Platform Management",
     shortDesc:
-      "Operating enterprise Jira Cloud, Jira Data Center, and Confluence Cloud at Scientific Games—co-leading the DC-to-Cloud migration, sandbox releases, and cross-functional stakeholder alignment.",
+      "Operating enterprise Jira Cloud, Jira Data Center, and Confluence Cloud at Scientific Games, co-leading the DC-to-Cloud migration, sandbox releases, and cross-functional stakeholder alignment.",
     tagline:
       "Balancing platform stability, legal/regulatory compliance, and business velocity across enterprise Atlassian operations in Vienna.",
     readingTime: "7 min read",
     role: "Application Manager & Cloud Migration Co-Lead",
-    timeline: "August 2025 – Present (Scientific Games, Vienna)",
+    timeline: "August 2025, Present (Scientific Games, Vienna)",
     relatedAppSlug: "jira-migration-toolkit",
     screenshot: "",
     screenshotCaption: "",
@@ -726,7 +726,7 @@ window.CASE_STUDIES_DATA = [
         num: "01",
         id: "operational-context",
         title: "Operational Context & Challenge",
-        subtitle: "Running mission-critical Atlassian platforms in a regulated enterprise",
+        subtitle: "Running core Atlassian platforms in a regulated enterprise",
         lead:
           "Managing Jira and Confluence at enterprise scale is a product-ownership discipline as much as a technical one: engineering teams want fast customizations, legal/InfoSec demand strict compliance, and leadership expects uninterrupted delivery during a major Data Center → Cloud transition.",
         blocks: [
@@ -736,7 +736,7 @@ window.CASE_STUDIES_DATA = [
           },
           {
             label: "Technical, Legal & Regulatory Due Diligence",
-            body: "Every Cloud change, marketplace add-on, and external integration requires structured architectural review and legal/regulatory sign-off—not ad-hoc installation."
+            body: "Every Cloud change, marketplace add-on, and external integration requires structured architectural review and legal/regulatory sign-off, not ad-hoc installation."
           },
           {
             label: "Competing Stakeholder Priorities",
@@ -754,7 +754,7 @@ window.CASE_STUDIES_DATA = [
         title: "Stakeholder Ecosystem",
         subtitle: "Aligning technical constraints with business goals",
         lead:
-          "Effective platform ownership depends on translating business requests into maintainable platform capabilities—and saying 'not this way' with clear alternatives.",
+          "Effective platform ownership depends on translating business requests into maintainable platform capabilities, and saying 'not this way' with clear alternatives.",
         personas: [
           {
             role: "Engineering & Delivery Teams",
@@ -784,7 +784,7 @@ window.CASE_STUDIES_DATA = [
         title: "Operating Model & Governance Decisions",
         subtitle: "How platform decisions are made and delivered safely",
         lead:
-          "Rather than reacting ticket-by-ticket, operations are anchored on four repeatable delivery principles.",
+          "Day-to-day operations follow four simple rules.",
         highlights: [
           "Governance Before Customization: Exhaust native Jira & Confluence workflows, permissions, and automation before introducing custom scripts or paid Marketplace add-ons.",
           "Sandbox-First Release Discipline: Configure, tailor, and maintain dedicated Jira and Confluence sandbox environments so every schema change, ScriptRunner rule, and add-on upgrade is validated before touching production.",
@@ -814,7 +814,7 @@ window.CASE_STUDIES_DATA = [
           },
           {
             label: "Post-Migration Cloud Operations",
-            body: "Transitioned seamlessly into ongoing enterprise Jira Cloud and Confluence Cloud management—stabilizing day-two operations and retiring legacy DC workarounds."
+            body: "Moved into ongoing enterprise Jira Cloud and Confluence Cloud management, stabilizing day-two operations and retiring legacy DC workarounds."
           }
         ]
       },
@@ -824,11 +824,11 @@ window.CASE_STUDIES_DATA = [
         title: "From Operations to Product Thinking",
         subtitle: "How daily platform pain inspired the portfolio prototypes",
         lead:
-          "Operating an enterprise Atlassian estate firsthand exposed recurring manual bottlenecks—which directly shaped the product vision behind the personal Forge prototypes in this portfolio.",
+          "Operating an enterprise Atlassian estate firsthand exposed recurring manual bottlenecks, which directly shaped the product vision behind the personal Forge prototypes in this portfolio.",
         blocks: [
           {
             label: "Marketplace Renewals → App Command Center",
-            body: "Tracking renewals, tier jumps, and Connect-to-Forge status across dozens of apps inspired a zero-egress Confluence FinOps workbench."
+            body: "Tracking renewals, tier jumps, and Connect-to-Forge status across dozens of apps inspired a zero-egress Confluence FinOps dashboard."
           },
           {
             label: "Schema & Permission Drift → JiraGuard",
@@ -840,7 +840,7 @@ window.CASE_STUDIES_DATA = [
           },
           {
             label: "Migration Assessment → Migration Toolkit",
-            body: "Organizing readiness checks, risk registers, and Wave 0–3 runbooks inspired a read-only DC-to-Cloud planning workbench."
+            body: "Organizing readiness checks, risk registers, and Wave 0–3 runbooks inspired a read-only DC-to-Cloud planning dashboard."
           }
         ]
       },
@@ -848,14 +848,14 @@ window.CASE_STUDIES_DATA = [
         num: "06",
         id: "outcomes-lessons",
         title: "Verified Outcomes & Leadership Lessons",
-        subtitle: "Grounded operational results without fabricated vanity numbers",
+        subtitle: "Verified outcomes in practice",
         lead:
           "In enterprise platform management, credibility comes from sustained reliability, clean governance, and trust earned across engineering, legal, and leadership.",
         verifiedOutcomes: [
           "Operate enterprise Jira (1,400 users) and Confluence Cloud (1,600 users) across a ~$700k–$800k/yr Atlassian licensing footprint (before savings) at Scientific Games Vienna after co-leading the Jira Data Center → Cloud migration.",
           "Avoided recurring Marketplace add-on licensing at the 1,400–1,600 user tier by developing targeted in-house apps instead of purchasing paid third-party add-ons.",
           "Reduced repetitive administrative hours across platform operations (~€80k/yr admin cost baseline) through sandbox-validated automation and custom tooling.",
-          "Built on 10+ years of prior tech delivery and leadership—including scaling a $1M consulting division at Pivot88 (>97% CSAT, >95% retention, 50% YoY upsell) and leading a 50-person multicultural service delivery org at TCS Budapest."
+          "Built on 10+ years of prior tech delivery and leadership, including scaling a $1M consulting division at Pivot88 (>97% CSAT, >95% retention, 50% YoY upsell) and leading a 50-person multicultural service delivery org at TCS Budapest."
         ],
         metrics: [
           {
@@ -864,7 +864,7 @@ window.CASE_STUDIES_DATA = [
             target: "Every schema change, add-on upgrade, and integration update validated in sandbox prior to production."
           },
           {
-            category: "Compliance Posture",
+            category: "Compliance",
             metric: "100% Reviewed Add-Ons",
             target: "Every new Marketplace app and integration passes technical, architectural, and legal due diligence."
           },
@@ -887,12 +887,12 @@ window.CASE_STUDIES_DATA = [
         badge: "FLAGSHIP 03 · OPERATIVES MANAGEMENT & DELIVERY",
         title: "Enterprise Jira- & Confluence-Plattformmanagement",
         shortDesc:
-          "Betrieb von Enterprise Jira Cloud, Jira Data Center und Confluence Cloud bei Scientific Games – Co-Leitung der DC-zu-Cloud-Migration, Sandbox-Releases und Stakeholder-Steuerung.",
+          "Betrieb von Enterprise Jira Cloud, Jira Data Center und Confluence Cloud bei Scientific Games, Co-Leitung der DC-zu-Cloud-Migration, Sandbox-Releases und Stakeholder-Steuerung.",
         tagline:
           "Plattformstabilität, Compliance und Delivery-Geschwindigkeit im Enterprise-Atlassian-Betrieb in Wien im Gleichgewicht halten.",
         readingTime: "7 Min. Lesezeit",
         role: "Application Manager & Cloud Migration Co-Lead",
-        timeline: "August 2025 – Aktuell (Scientific Games, Wien)",
+        timeline: "August 2025, Aktuell (Scientific Games, Wien)",
         telemetry: [
           { label: "Fokus", value: "Operatives Management · Stakeholder · Delivery" },
           { label: "Nutzerzahl", value: "1.400 Jira-Nutzer · 1.600 Confluence-Cloud-Nutzer" },
@@ -920,12 +920,12 @@ window.CASE_STUDIES_DATA = [
         badge: "FLAGSHIP 03 · GESTIONE OPERATIVA & DELIVERY",
         title: "Gestione Enterprise Jira & Confluence",
         shortDesc:
-          "Gestione di Jira Cloud, Jira Data Center e Confluence Cloud in Scientific Games — co-guida della migrazione DC→Cloud, rilasci sandbox-first e allineamento stakeholder.",
+          "Gestione di Jira Cloud, Jira Data Center e Confluence Cloud in Scientific Games: co-guida della migrazione DC→Cloud, rilasci sandbox-first e allineamento stakeholder.",
         tagline:
           "Bilanciare stabilità di piattaforma, conformità normativa e velocità di delivery nelle operazioni Atlassian enterprise a Vienna.",
         readingTime: "7 min di lettura",
         role: "Application Manager & Cloud Migration Co-Lead",
-        timeline: "Agosto 2025 – Attuale (Scientific Games, Vienna)",
+        timeline: "Agosto 2025, Attuale (Scientific Games, Vienna)",
         telemetry: [
           { label: "Focus", value: "Gestione Operativa · Stakeholder · Delivery" },
           { label: "Ambito", value: "Enterprise Jira Cloud, Jira DC & Confluence Cloud" },
@@ -967,7 +967,7 @@ window.CASE_STUDIES_DATA = [
     shortDesc:
       "Reproducing 8 core ScriptRunner patterns natively on Atlassian Forge with zero external egress.",
     tagline:
-      "Keeping mission-critical Jira automation, dynamic field behaviours, and workflow guardrails inside Atlassian's security boundary.",
+      "Keeping core Jira automation, dynamic field behaviours, and workflow safeguards inside Atlassian's security boundary.",
     readingTime: "8 min read",
     role: "Solution Architect & Forge Developer",
     timeline: "Migration Discovery → Sandbox Showcase (forgeshowcase.atlassian.net)",
@@ -1020,7 +1020,7 @@ window.CASE_STUDIES_DATA = [
         title: "Architecture & Prioritisation",
         subtitle: "Unified showcase.meta contract and 8 native Forge primitives",
         lead:
-          "Every module shares a single Jira issue entity property (`properties/showcase.meta`) plus encrypted `@forge/kvs` storage—delivering 0ms Jira Expression validators, idempotent listeners, UI Modifications, 4 JQL functions, and a dry-run Playbook DSL.",
+          "Every module shares a single Jira issue entity property (`properties/showcase.meta`) plus encrypted `@forge/kvs` storage, delivering 0ms Jira Expression validators, idempotent listeners, UI Modifications, 4 JQL functions, and a dry-run Playbook DSL.",
         constraints: [
           {
             constraint: "At-Least-Once Async Triggers & Non-Blocking Post-Functions",
@@ -1047,7 +1047,7 @@ window.CASE_STUDIES_DATA = [
         ],
         metrics: [
           {
-            category: "Security Posture",
+            category: "Security",
             metric: "0 External Egress Calls",
             target: "100% native Forge execution with write-only encrypted `@forge/kvs` secrets."
           },
@@ -1075,7 +1075,7 @@ window.CASE_STUDIES_DATA = [
     badgeClass: "tag-atlassian",
     title: "Jira Direct Email with Real Attachments",
     shortDesc:
-      "Solving a client-side automated ticketing integration where Jira's attachment links failed—by building a Forge app and hardened SMTP relay for real MIME attachments.",
+      "Solving a client-side automated ticketing integration where Jira's attachment links failed, by building a Forge app and hardened SMTP relay for real MIME attachments.",
     tagline:
       "Bridging Jira Cloud with an automated client ticketing tool by sending real MIME file attachments instead of authenticated Jira links.",
     readingTime: "7 min read",
@@ -1113,7 +1113,7 @@ window.CASE_STUDIES_DATA = [
         title: "Problem Discovery",
         subtitle: "Why Jira's native attachment links break automated client ticketing",
         lead:
-          "An external client's automated email-to-ticket parser ingested MIME attachments natively—but had no Jira Cloud login, making Jira's authenticated attachment URLs completely unusable and forcing manual Outlook workarounds.",
+          "An external client's automated email-to-ticket parser ingested MIME attachments natively, but had no Jira Cloud login, making Jira's authenticated attachment URLs completely unusable and forcing manual Outlook workarounds.",
         blocks: [
           {
             label: "Headless Client Mail Parsers",

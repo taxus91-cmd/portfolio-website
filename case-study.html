@@ -8,7 +8,7 @@
   <meta name="theme-color" id="theme-color-meta" content="#141518" />
   <meta property="og:image" content="https://federicotassinari.dev/assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <title>Case Study — Federico Tassinari</title>
+  <title>Case Study: Federico Tassinari</title>
   <meta name="description"
     content="In-depth product discovery, architecture, UX, and Forge engineering case study by Federico Tassinari." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270101a" />
+  <link rel="stylesheet" href="styles.css?v=20270101b" />
 </head>
 
 <body>
@@ -176,17 +176,17 @@
       </div>
 
       <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
-        Sends directly to Federico — no email client required.
+        Sends directly to Federico: no email client required.
       </p>
     </aside>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20270101a"></script>
-  <script src="case-studies-data.js?v=20270101a"></script>
-  <script src="i18n.js?v=20270101a"></script>
-  <script src="shared-ui.js?v=20270101a"></script>
+  <script src="projects-data.js?v=20270101b"></script>
+  <script src="case-studies-data.js?v=20270101b"></script>
+  <script src="i18n.js?v=20270101b"></script>
+  <script src="shared-ui.js?v=20270101b"></script>
   <script>
     (function () {
       const list = window.CASE_STUDIES_DATA || [];
@@ -333,7 +333,7 @@
         const cs = window.SharedUI.localizeCaseStudy(rawCs);
         currentCs = cs;
 
-        document.title = `${cs.title} — ${t("title.caseStudySuffix", "Case Study | Federico Tassinari")}`;
+        document.title = `${cs.title}: ${t("title.caseStudySuffix", "Case Study | Federico Tassinari")}`;
 
         const main = document.getElementById("case-study-main");
         main.innerHTML = `
