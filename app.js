@@ -539,7 +539,7 @@ function renderFeaturedAtlassianApps() {
       <a href="app.html?slug=${encodeURIComponent(p.slug)}" class="surface-card project-card project-card-link">
         <div>
           <div class="card-thumb">
-            <img src="${p.screenshot}" alt="${p.name}" loading="lazy" />
+            <img src="${p.screenshot}" alt="${p.name}" width="1280" height="820" loading="lazy" decoding="async" />
           </div>
           <h4 class="project-title">${p.shortTitle}</h4>
           <p class="project-desc">${p.shortDesc}</p>
@@ -1003,7 +1003,9 @@ window.renderEcosystem = renderEcosystem;
     if (!g) return;
     draggingId = g.dataset.nodeId;
     state.selectedNodeId = draggingId;
-    g.setPointerCapture(e.pointerId);
+    try {
+      svg.setPointerCapture(e.pointerId);
+    } catch (_) {}
     renderEcosystem();
   });
 
@@ -1018,9 +1020,12 @@ window.renderEcosystem = renderEcosystem;
     }
   });
 
-  svg.addEventListener("pointerup", () => {
+  const endDrag = () => {
     draggingId = null;
-  });
+  };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+  svg.addEventListener("lostpointercapture", endDrag);
 })();
 
 /* =========================================================================
@@ -1440,7 +1445,7 @@ function renderFeaturedCaseStudies() {
       <a href="case-study.html?slug=${encodeURIComponent(cs.slug)}" class="surface-card project-card project-card-link cs-card">
         <div>
           <div class="card-thumb">
-            <img src="${cs.screenshot}" alt="${cs.title}" loading="lazy" />
+            <img src="${cs.screenshot}" alt="${cs.title}" width="1280" height="820" loading="lazy" decoding="async" />
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
             <span class="mono" style="font-size:0.68rem;color:var(--accent-primary);font-weight:600;">${cs.focusArea || cs.platform}</span>

@@ -5,7 +5,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" id="theme-color-meta" content="#2e2e2e" />
+  <meta name="theme-color" id="theme-color-meta" content="#141518" />
+  <meta property="og:image" content="https://federicotassinari.dev/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>Case Study — Federico Tassinari</title>
   <meta name="description"
     content="In-depth product discovery, architecture, UX, and Forge engineering case study by Federico Tassinari." />
@@ -25,10 +27,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261231h" />
+  <link rel="stylesheet" href="styles.css?v=20270101a" />
 </head>
 
 <body>
+  <a href="#case-study-main" class="skip-link">Skip to main content</a>
   <!-- Sticky Top Header -->
   <header class="site-header">
     <div class="container header-inner">
@@ -180,10 +183,10 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261231h"></script>
-  <script src="case-studies-data.js?v=20261231d"></script>
-  <script src="i18n.js?v=20261231d"></script>
-  <script src="shared-ui.js?v=20261231h"></script>
+  <script src="projects-data.js?v=20270101a"></script>
+  <script src="case-studies-data.js?v=20270101a"></script>
+  <script src="i18n.js?v=20270101a"></script>
+  <script src="shared-ui.js?v=20270101a"></script>
   <script>
     (function () {
       const list = window.CASE_STUDIES_DATA || [];
@@ -430,7 +433,7 @@
 
             <div class="surface-card screenshot-stage">
               <div class="screenshot-frame" id="open-lightbox-trigger" role="button" tabindex="0" aria-label="${t("explainer.zoomBtn", "Zoom Screenshot")}">
-                <img src="${cs.screenshot}" alt="${cs.title}" />
+                <img src="${cs.screenshot}" alt="${cs.title}" width="1280" height="820" decoding="async" />
               </div>
               <div class="screenshot-toolbar">
                 <span style="font-size:0.84rem;color:var(--ink-secondary);max-width:74ch;">${cs.screenshotCaption}</span>

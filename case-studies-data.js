@@ -26,7 +26,7 @@ window.CASE_STUDIES_DATA = [
     role: "Product Owner, UX & Forge Developer",
     timeline: "Discovery → Sandbox Production (forgeshowcase.atlassian.net)",
     relatedAppSlug: "confluence-command-center",
-    screenshot: "assets/screenshots/confluence-command-center.png",
+    screenshot: "assets/screenshots/confluence-command-center.webp",
     screenshotCaption:
       "App Command Center Global Page showing FinOps KPI summary cards, 12-month spend forecast, category distribution, and upcoming Marketplace renewals (populated with a 30-app IT company sample dataset).",
     chips: ["Product Discovery", "MVP Prioritisation", "UX & RBAC", "Atlassian Forge"],
@@ -415,7 +415,7 @@ window.CASE_STUDIES_DATA = [
     role: "Platform Architect, Product Owner & Forge Developer",
     timeline: "Governance Architecture → 7-Module Forge Showcase",
     relatedAppSlug: "jira-guard",
-    screenshot: "assets/screenshots/jira-guard.png",
+    screenshot: "assets/screenshots/jira-guard.webp",
     screenshotCaption:
       "JiraGuard Overview dashboard showing overall instance health score, project health distribution, severity breakdown, and configuration insight metrics.",
     chips: ["Enterprise Governance", "Custom Field Intelligence", "Permission Audits", "Atlassian Forge"],
@@ -972,7 +972,7 @@ window.CASE_STUDIES_DATA = [
     role: "Solution Architect & Forge Developer",
     timeline: "Migration Discovery → Sandbox Showcase (forgeshowcase.atlassian.net)",
     relatedAppSlug: "scriptrunner-lite",
-    screenshot: "assets/screenshots/scriptrunner-lite.png",
+    screenshot: "assets/screenshots/scriptrunner-lite.webp",
     screenshotCaption:
       "ScriptRunner-Lite Admin Control & Status dashboard displaying live UIM registration scope, 8-module Forge capability inventory, and manual stale-check controls.",
     chips: ["DC → Cloud Migration", "Atlassian Forge", "Jira Expressions & UIM", "Encrypted KVS Vault"],
@@ -1082,7 +1082,7 @@ window.CASE_STUDIES_DATA = [
     role: "Integration Architect & Forge Developer",
     timeline: "Client Integration Discovery → Production Showcase",
     relatedAppSlug: "jira-email-attachments",
-    screenshot: "assets/screenshots/jira-email-attachments.png",
+    screenshot: "assets/screenshots/jira-email-attachments.webp",
     screenshotCaption:
       "Send Email with Attachments Custom UI modal on INC-4821 showing recipient fields, ADF audit comment toggle, 10 MB attachment budget meter, and existing Jira attachments selector.",
     chips: ["Client Ticketing Sync", "Atlassian Forge", "MIME Attachments", "SMTP Relay"],

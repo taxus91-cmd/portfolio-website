@@ -52,9 +52,9 @@
   --ink-secondary: #373737;
   --ink-muted: #5c5b55;
 
-  --accent-primary: #c48315;
-  --accent-primary-hover: #a96f0e;
-  --accent-primary-soft: rgba(229, 169, 60, 0.18);
+  --accent-primary: #9a6209;
+  --accent-primary-hover: #7c4e06;
+  --accent-primary-soft: rgba(154, 98, 9, 0.12);
   --accent-primary-ink: #ffffff;
 
   --accent-secondary: #36599c;
@@ -116,6 +116,27 @@ h2,
 .breakdown-val,
 .telemetry-cell-val {
   font-variant-numeric: tabular-nums;
+}
+
+/* Skip to main content (keyboard accessibility) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: top 160ms var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
 }
 
 .mono {
@@ -1330,12 +1351,14 @@ button,
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--ink-secondary);
-  transition: border-color 150ms ease, color 150ms ease;
+  transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
-.prompt-chip:hover {
-  border-color: var(--accent-primary);
-  color: var(--ink-primary);
+@media (hover: hover) and (pointer: fine) {
+  .prompt-chip:hover {
+    border-color: var(--accent-primary);
+    color: var(--ink-primary);
+  }
 }
 
 /* Modals & Drawer */
@@ -1542,6 +1565,15 @@ button,
     width: 1.35rem !important;
     transition: none !important;
   }
+  .bklit-drawer-wrap,
+  .gantt-tooltip,
+  .toast {
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+  }
+  .toast-spinner {
+    animation: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -1553,13 +1585,15 @@ button,
   cursor: pointer;
 }
 
-.project-card-link:hover .card-thumb img {
-  transform: scale(1.025);
-}
+@media (hover: hover) and (pointer: fine) {
+  .project-card-link:hover .card-thumb img {
+    transform: scale(1.025);
+  }
 
-.project-card-link:hover .card-cta-arrow {
-  transform: translateX(4px);
-  color: var(--accent-primary);
+  .project-card-link:hover .card-cta-arrow {
+    transform: translateX(4px);
+    color: var(--accent-primary);
+  }
 }
 
 .card-thumb {
@@ -1638,8 +1672,10 @@ button,
   margin-bottom: 1.1rem;
 }
 
-.breadcrumb a:hover {
-  color: var(--accent-primary);
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb a:hover {
+    color: var(--accent-primary);
+  }
 }
 
 .explainer-card {
@@ -2045,11 +2081,13 @@ button,
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 
-.sim-scenario-btn:hover {
-  border-color: var(--accent-primary);
+@media (hover: hover) and (pointer: fine) {
+  .sim-scenario-btn:hover {
+    border-color: var(--accent-primary);
+  }
 }
 
 .sim-scenario-btn.is-active {
@@ -2346,10 +2384,12 @@ button,
   font-weight: 700;
 }
 
-.cs-toc-pill:hover {
-  border-color: var(--accent-primary);
-  color: var(--ink-primary);
-  background: var(--accent-primary-soft);
+@media (hover: hover) and (pointer: fine) {
+  .cs-toc-pill:hover {
+    border-color: var(--accent-primary);
+    color: var(--ink-primary);
+    background: var(--accent-primary-soft);
+  }
 }
 
 .cs-section-card {
@@ -3419,6 +3459,31 @@ button,
 [data-theme="light"] .btn-primary {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
+  box-shadow: none;
+}
+
+[data-theme="light"] .btn-cta-featured {
+  background: rgba(154, 98, 9, 0.1);
+  border-color: rgba(154, 98, 9, 0.55);
+  color: var(--accent-primary);
+  box-shadow: none;
+}
+
+[data-theme="light"] .bklit-capsule.track-platform {
+  background: linear-gradient(90deg, rgba(154, 98, 9, 0.18), rgba(154, 98, 9, 0.34));
+  border-color: rgba(154, 98, 9, 0.72);
+  box-shadow: none;
+}
+
+[data-theme="light"] .bklit-capsule.track-product {
+  background: linear-gradient(90deg, rgba(54, 89, 156, 0.16), rgba(54, 89, 156, 0.32));
+  border-color: rgba(54, 89, 156, 0.7);
+  box-shadow: none;
+}
+
+[data-theme="light"] .bklit-capsule.track-delivery {
+  background: linear-gradient(90deg, rgba(21, 128, 61, 0.15), rgba(21, 128, 61, 0.3));
+  border-color: rgba(21, 128, 61, 0.68);
   box-shadow: none;
 }
 

@@ -17,7 +17,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Replaces manual Jira configuration audits with automated daily scans across projects, permissions, workflows, and custom fields to catch drift and exposure early.",
     chips: ["Atlassian Forge", "React + TypeScript", "Recharts", "Forge KVS"],
-    screenshot: "assets/screenshots/jira-guard.png",
+    screenshot: "assets/screenshots/jira-guard.webp",
     screenshotCaption:
       "JiraGuard Overview dashboard showing overall instance health score, project health distribution, severity breakdown, and configuration insight metrics.",
     telemetry: [
@@ -157,7 +157,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Replaces third-party scripting dependencies with native Forge automation across 8 core Jira patterns—reducing repetitive admin toil and external data-egress risk.",
     chips: ["Atlassian Forge", "UI Modifications", "Workflow Validators", "Encrypted KVS Vault"],
-    screenshot: "assets/screenshots/scriptrunner-lite.png",
+    screenshot: "assets/screenshots/scriptrunner-lite.webp",
     screenshotCaption:
       "ScriptRunner-Lite Admin Control & Status dashboard displaying UIM registration scope and the live 8-module Forge capability inventory.",
     telemetry: [
@@ -297,7 +297,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Self-contained Jira Cloud checklist suite with live issue panels, project auto-apply templates, mandatory transition validators, and 3 executive dashboard gadgets.",
     chips: ["Runs on Atlassian", "Dashboard Gadgets", "JQL Entity Props", "AST Markdown"],
-    screenshot: "assets/screenshots/jira-checklist.png",
+    screenshot: "assets/screenshots/jira-checklist.webp",
     screenshotCaption:
       "Global Hub dashboard aggregating tracked checklist issues, completion percentage, mandatory open items, status donut breakdown, and assigned items.",
     telemetry: [
@@ -437,7 +437,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Tracks purchased Atlassian Marketplace apps, license expiry rollovers, 12-month spend forecasts, and Connect-to-Forge migration status with CSV import/export.",
     chips: ["Confluence Cloud", "12-Mo Spend Forecast", "Snapshot Macro", "Daily Cron Trigger"],
-    screenshot: "assets/screenshots/confluence-command-center.png",
+    screenshot: "assets/screenshots/confluence-command-center.webp",
     screenshotCaption:
       "App Command Center overview displaying KPI summaries, 12-month license spend forecast, category distribution, and upcoming Marketplace renewals.",
     telemetry: [
@@ -577,7 +577,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Read-only assessment and planning workbench scoring Cloud migration readiness across 8 estate categories with explainable findings, Wave 0–3 runbooks, and executive PDF/CSV exports.",
     chips: ["DC → Cloud Assessment", "Readiness & Confidence", "Wave 0–3 Runbook", "Offline CSV/JSON Import"],
-    screenshot: "assets/screenshots/jira-migration-toolkit.png",
+    screenshot: "assets/screenshots/jira-migration-toolkit.webp",
     screenshotCaption:
       "Overview dashboard displaying distinct Readiness Score (/100), Evidence Coverage (%), Assessment Confidence, severity breakdown, and clickable drill-downs into the 8-category estate inventory.",
     telemetry: [
@@ -719,7 +719,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Enables unlicensed JSM portal customers to run JQL searches, save/share filters, and build chart dashboards—strictly scoped to their organization's issue security levels.",
     chips: ["JSM Customer Portal", "Scoped JQL Engine", "Custom Dashboards", "View-As & Publishing"],
-    screenshot: "assets/screenshots/jsm-portal-jql.png",
+    screenshot: "assets/screenshots/jsm-portal-jql.webp",
     screenshotCaption:
       "Fullscreen Reporting modal launched from the JSM portal user menu showing Quick Search JQL bar, saved filters, organization view-as selector, and Filter Results table.",
     telemetry: [
@@ -861,7 +861,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Displays targeted modal popups or bottom-left flags across Jira pages until confirmed, featuring a rich editor, CSV project import (up to 2,000 keys), and read reports.",
     chips: ["Global Background Script", "CSV 2,000 Projects", "Group/User Targeting", "Read Receipts"],
-    screenshot: "assets/screenshots/jira-announcer.png",
+    screenshot: "assets/screenshots/jira-announcer.webp",
     screenshotCaption:
       "Jira Announcer admin console listing active, scheduled, and draft announcements with project/group audience targeting and confirmation counts.",
     telemetry: [
@@ -1001,7 +1001,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Jira Cloud Forge app and hardened SMTP relay enabling direct outbound emails with real file attachments for client ticketing integrations, plus ADF audit comments.",
     chips: ["Atlassian Forge", "SMTP Relay", "Custom UI Modal", "Webtrigger & Post-Function"],
-    screenshot: "assets/screenshots/jira-email-attachments.png",
+    screenshot: "assets/screenshots/jira-email-attachments.webp",
     screenshotCaption:
       "Send Email with Attachments Custom UI modal on INC-4821 displaying recipient fields, ADF audit comment toggle, 10 MB attachment budget meter, and existing Jira attachments selector.",
     telemetry: [
@@ -1141,7 +1141,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Confluence Cloud announcer supporting space/group/domain targeting, mandatory non-snoozable popups, CSV space import (up to 2,000 spaces), and guest access.",
     chips: ["Confluence Cloud", "CSV 2,000 Spaces", "Guest / Unlicensed Access", "Mandatory Mode"],
-    screenshot: "assets/screenshots/confluence-announcer.png",
+    screenshot: "assets/screenshots/confluence-announcer.webp",
     screenshotCaption:
       "Confluence Announcer admin dashboard managing mandatory ISO policy popups, space-targeted flags, exclusion groups, and acknowledgement tracking.",
     telemetry: [
@@ -1281,7 +1281,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Daily 19:30 Vienna pipeline scraping LinkedIn, karriere.at, and Indeed, deduplicating into SQLite, scoring with targeting_rules.json, and emailing an HTML table digest.",
     chips: ["Python", "SQLite (jobs.db)", "Hermes Cron", "HTML Email Digest"],
-    screenshot: "assets/screenshots/job-collector.png",
+    screenshot: "assets/screenshots/job-collector.webp",
     screenshotCaption:
       "Daily job-collector digest summary showing scraped volume, SQLite deduplicated baseline across three job boards, and rule-scored matches.",
     telemetry: [
@@ -1423,7 +1423,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Monitors Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler with cross-portal deduplication, FastAPI control studio, and verified tests.",
     chips: ["FastAPI / Python", "5 Austrian Portals", "Cross-Portal Dedupe", "pytest (14/14)"],
-    screenshot: "assets/screenshots/real-estate-scraper.png",
+    screenshot: "assets/screenshots/real-estate-scraper.webp",
     screenshotCaption:
       "Immo Scraper Studio web interface showing live filter controls, portal runner status, and deduplicated Austrian property listings.",
     telemetry: [
@@ -1566,7 +1566,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Official brand storefront for Mr. Badger (Vienna) featuring the 4-color guideline palette, Gambarino & Be Vietnam Pro typography, EN/DE language switcher, Account login/register modal, and interactive bundles.",
     chips: ["Brand Guidelines UI", "EN/DE Switcher", "Account Modal & Cart", "GitHub Pages"],
-    screenshot: "assets/screenshots/mr-badger-website.png",
+    screenshot: "assets/screenshots/mr-badger-website.webp",
     screenshotCaption:
       "Mr. Badger hero and navigation bar featuring the EN/DE language switcher, Account modal trigger, Burgundy/Cream/Latte palette, arch-framed espresso photography, and batch availability bar.",
     telemetry: [
@@ -1708,7 +1708,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Privacy-first macOS & web app parsing utility, telecom, and insurance bills (Car, Life, House) locally via Docling + Ollama, comparing AT/IT/HU markets with dynamic EN/DE/IT/HU localization and WCAG AA Dark Mode.",
     chips: ["React + FastAPI", "Bills & Insurance", "Docling + Ollama", "macOS .app"],
-    screenshot: "assets/screenshots/bill-optimizer.png",
+    screenshot: "assets/screenshots/bill-optimizer.webp",
     screenshotCaption:
       "Bill Optimizer 2-pillar Bills & Insurance interface in WCAG AA Dark Mode showing the 3-country toggle (Austria, Italy, Hungary), country-reactive language switcher (EN/DE/IT/HU), local Ollama extraction, and Car/Life/House insurance comparison.",
     telemetry: [
