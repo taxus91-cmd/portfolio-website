@@ -1697,143 +1697,143 @@ window.PROJECTS_DATA = [
   },
   {
     slug: "bill-optimizer",
-    name: "Bill Optimizer — Local Utility & Telecom Analyzer",
-    shortTitle: "Bill Optimizer (Docling + Ollama + FastAPI)",
-    tagline: "Privacy-first local utility & telecom bill analyzer for Austria, Italy, and Hungary—with E-Control tariff comparison, Year-1 vs. Year-2 ranking, and trap-tariff detection.",
-    platform: "Python · FastAPI · Local AI",
+    name: "Bill Optimizer — Local Bills & Insurance Analyzer",
+    shortTitle: "Bill Optimizer (Bills & Insurance · Local AI)",
+    tagline: "Privacy-first local utility, telecom, and insurance analyzer for Austria, Italy, and Hungary—with a 2-pillar Bills & Insurance UI, dynamic EN/DE/IT/HU switcher, WCAG AA Dark Mode, and native macOS .app launcher.",
+    platform: "macOS App · React + FastAPI · Local AI",
     category: "automation",
-    badge: "100% LOCAL AI · DOCLING + OLLAMA",
+    badge: "100% LOCAL AI · BILLS & INSURANCE",
     badgeClass: "tag-live",
     featuredOnHome: false,
     shortDesc:
-      "Privacy-first local bill analyzer parsing PDFs and phone photos via Docling + Ollama (qwen2.5), comparing Austria/Italy/Hungary energy & telecom tariffs, and flagging Year-2 trap hikes.",
-    chips: ["React + FastAPI", "Docling + Ollama", "Pydantic v2", "E-Control API"],
+      "Privacy-first macOS & web app parsing utility, telecom, and insurance bills (Car, Life, House) locally via Docling + Ollama, comparing AT/IT/HU markets with dynamic EN/DE/IT/HU localization and WCAG AA Dark Mode.",
+    chips: ["React + FastAPI", "Bills & Insurance", "Docling + Ollama", "macOS .app"],
     screenshot: "assets/screenshots/bill-optimizer.png",
     screenshotCaption:
-      "Bill Optimizer React + FastAPI interface showing the 3-country toggle (Austria, Italy, Hungary), EN/DE switcher, local Ollama extraction dropzone, E-Control Tarifkalkulator integration, and sample bills.",
+      "Bill Optimizer 2-pillar Bills & Insurance interface in WCAG AA Dark Mode showing the 3-country toggle (Austria, Italy, Hungary), country-reactive language switcher (EN/DE/IT/HU), local Ollama extraction, and Car/Life/House insurance comparison.",
     telemetry: [
-      { label: "Platform", value: "React/TS + FastAPI Web App & Cron Watcher" },
-      { label: "Local AI Stack", value: "Docling + Ollama (qwen2.5:14b & qwen2.5vl:7b)" },
-      { label: "Markets", value: "Austria (E-Control), Italy & Hungary" },
-      { label: "Privacy", value: "100% Local Processing · Zero Cloud Uploads" }
+      { label: "Platform", value: "Native macOS .app · React/TS + FastAPI · WCAG AA Dark Mode" },
+      { label: "Local AI Stack", value: "Docling + pdfplumber/pypdf Fallback + Ollama Auto-Select" },
+      { label: "Coverage", value: "Utilities, Telecom & Insurance (Car, Life, House)" },
+      { label: "Markets & i18n", value: "AT, IT & HU · Dynamic EN/DE, EN/IT, EN/HU Switcher" }
     ],
     businessCase: {
-      headline: "Spot utility & telecom overpayments and trap tariffs without ever uploading IBANs or personal bills to the cloud.",
+      headline: "Spot overpayments across energy, telecom, and insurance policies without ever uploading IBANs or policy documents to the cloud.",
       problem:
-        "Household electricity, gas, internet, and mobile bills contain sensitive personal data (IBANs, addresses, meter IDs), while comparison portals often rank 'trap tariffs' with steep Year-2 price hikes artificially high.",
+        "Household utility bills and Car/Life/House insurance policies contain highly sensitive personal data (IBANs, addresses, meter IDs, VINs), while commercial comparison portals push 'trap tariffs' with steep Year-2 hikes and vary wildly across Austria, Italy, and Hungary.",
       solution:
-        "Bill Optimizer parses PDF invoices and phone photos 100% locally on Apple Silicon using Docling + Ollama + strict Pydantic v2 schemas, queries official tariff APIs (such as Austria's E-Control Tarifkalkulator), models Year-1 vs. Year-2 post-bonus costs, and alerts when net savings exceed €100/yr or contracts near expiry.",
+        "Bill Optimizer runs 100% locally on Apple Silicon via a one-click signed macOS app launcher (`Bill Optimizer.app`). It parses PDFs and photos using Docling (with `pdfplumber`/`pypdf` fallback) + auto-selected Ollama models under Pydantic v2 schemas, benchmarks Utilities/Telecom (E-Control API & scrapers) plus Car, Life, and House Insurance across AT/IT/HU, and flags Year-2 trap hikes or >€100/yr savings.",
       outcomes: [
-        "Zero cloud uploads—sensitive IBANs, addresses, and meter numbers never leave the local machine.",
-        "Flags trap tariffs with steep Year-2 renewals and runs arithmetic sanity checks on extracted totals.",
-        "Supports Austria, Italy, and Hungary with localized portals, VAT rates, postal codes, and automated inbox folder watching."
+        "Expanded into a unified 2-pillar Bills & Insurance workbench covering Electricity, Gas, Internet, Mobile, and Car/Life/House insurance across AT, IT, and HU.",
+        "Zero cloud uploads—IBANs, addresses, meter IDs, and insurance policies stay 100% local via a one-click macOS desktop app launcher.",
+        "Country-reactive 4-language UI (EN/DE, EN/IT, EN/HU) with WCAG AA Light/Dark theme, Year-1 vs. Year-2 trap detection, and automated expiry alerts."
       ]
     },
     howItWorks: [
       {
         step: "01",
-        title: "Local PDF & Vision Extraction",
-        detail: "Converts PDFs to Markdown via Docling and extracts structured JSON with Ollama (qwen2.5:14b) or parses phone photos via qwen2.5vl:7b under strict Pydantic v2 schemas."
+        title: "One-Click Local Launch & PDF/Vision Extraction",
+        detail: "The signed macOS `Bill Optimizer.app` auto-starts Ollama and the local FastAPI + React server. Documents parse via Docling (with `pdfplumber`/`pypdf` fallback) into strict Pydantic v2 JSON using auto-selected local Ollama models."
       },
       {
         step: "02",
-        title: "Arithmetic Sanity Check",
-        detail: "Validates calculated unit energy/telecom cost against printed invoice totals, flagging >35% discrepancies (such as grid fees or VAT) before ranking."
+        title: "Arithmetic Sanity Check & Editor",
+        detail: "Validates extracted unit rates against printed invoice/policy totals, flagging >35% discrepancies before ranking, with an interactive editor for both utility bills and insurance policies."
       },
       {
         step: "03",
-        title: "3-Country Tariff Benchmarking",
-        detail: "Queries Austria's E-Control Tarifkalkulator REST API, Playwright telecom scrapers, and localized Italy/Hungary market data across electricity, gas, internet, and mobile."
+        title: "2-Pillar, 3-Country Benchmarking (AT / IT / HU)",
+        detail: "Queries Austria's E-Control Tarifkalkulator REST API, Playwright telecom scrapers, and the dedicated Insurance client (`insurance_client.py`) across Car, Life, and House coverage with localized portals and VAT."
       },
       {
         step: "04",
-        title: "Trap-Tariff Ranking & Expiry Alerts",
-        detail: "Compares Year-1 (with switching bonus) vs. Year-2 post-bonus totals, flags trap tariffs, and fires alerts for >€100/yr savings or contracts ending within 60 days."
+        title: "Trap-Tariff Ranking, Charts & Expiry Alerts",
+        detail: "Compares Year-1 (with switching bonus) vs. Year-2 post-bonus costs in grouped charts, flags trap tariffs, and fires alerts for >€100/yr savings or contracts/policies ending within 60 days."
       }
     ],
     modules: [
-      { key: "api.py + frontend/", type: "React + FastAPI", role: "Interactive Upload & Analyze, Market Search, and Saved & Alerts UI" },
-      { key: "src/extractor.py", type: "Docling + Ollama", role: "100% local PDF/image extraction with Pydantic v2 schema validation" },
-      { key: "src/tariffs/", type: "E-Control & Playwright", role: "Austrian E-Control REST client, telecom scraper & 3-country market profiles" },
-      { key: "src/ranker.py + watcher.py", type: "Ranking & Cron", role: "Year-1/Year-2 trap-tariff detector, €100 savings alerts & inbox watcher" }
+      { key: "api.py + frontend/", type: "React + FastAPI", role: "2-pillar Bills & Insurance UI with WCAG AA Dark Mode & dynamic EN/DE/IT/HU i18n" },
+      { key: "src/extractor.py", type: "Docling + Ollama", role: "100% local PDF/image extraction with pdfplumber/pypdf fallback & Ollama auto-select" },
+      { key: "src/tariffs/insurance_client.py", type: "Insurance & Tariffs", role: "Car, Life & House insurance benchmarks alongside E-Control & Playwright telecom scrapers" },
+      { key: "Bill Optimizer.app", type: "macOS Launcher", role: "Compiled Mach-O desktop applet (osacompile) auto-starting Ollama + local server" }
     ],
     securityPosture:
-      "100% local execution on Apple Silicon via Docling and Ollama. Personal bills, IBANs, and meter IDs are never transmitted to any third-party LLM or cloud OCR provider.",
+      "100% local execution on Apple Silicon via Docling, pdfplumber/pypdf, and Ollama—launched locally via `Bill Optimizer.app`. Personal bills, insurance policies, IBANs, and meter IDs never leave the user's machine.",
     contactTopic: "Automation / Scraping Pipeline",
     i18n: {
       de: {
-        shortTitle: "Bill Optimizer (Docling + Ollama + FastAPI)",
-        tagline: "Datenschutzfreundlicher lokaler Energie- & Telekom-Rechnungsprüfer für Österreich, Italien und Ungarn – mit E-Control-Tarifvergleich, Jahr-1/Jahr-2-Ranking und Lockangebot-Erkennung.",
-        platform: "Python · FastAPI · Lokale KI",
-        badge: "100 % LOKALE KI · DOCLING + OLLAMA",
-        shortDesc: "Lokaler Rechnungsprüfer mit Docling + Ollama (qwen2.5) für PDFs und Fotos, 3-Länder-Tarifvergleich (AT/IT/HU) und Warnung vor teuren Jahr-2-Lockangeboten.",
-        screenshotCaption: "Bill Optimizer React + FastAPI Oberfläche mit 3-Länder-Umschalter (Österreich, Italien, Ungarn), EN/DE-Wechsel, lokalem Ollama-Upload und E-Control-Tarifkalkulator.",
+        shortTitle: "Bill Optimizer (Rechnungen & Versicherungen · Lokale KI)",
+        tagline: "Datenschutzfreundlicher lokaler Energie-, Telekom- & Versicherungsprüfer für Österreich, Italien und Ungarn – mit 2-Säulen-UI, EN/DE/IT/HU-Umschalter, WCAG-AA-Dark-Mode und macOS-.app.",
+        platform: "macOS App · React + FastAPI · Lokale KI",
+        badge: "100 % LOKALE KI · RECHNUNGEN & VERSICHERUNGEN",
+        shortDesc: "Lokale macOS- & Web-App für Energie-, Telekom- und Versicherungsrechnungen (KFZ, Leben, Haushalt) via Docling + Ollama mit AT/IT/HU-Vergleich, EN/DE/IT/HU und WCAG-AA-Dark-Mode.",
+        screenshotCaption: "Bill Optimizer 2-Säulen-Oberfläche (Rechnungen & Versicherungen) im WCAG-AA-Dark-Mode mit 3-Länder-Umschalter (AT/IT/HU), dynamischer Sprachwahl und lokalem Ollama-Upload.",
         telemetry: [
-          { label: "Plattform", value: "React/TS + FastAPI Web-App & Cron-Watcher" },
-          { label: "Lokaler KI-Stack", value: "Docling + Ollama (qwen2.5:14b & qwen2.5vl:7b)" },
-          { label: "Märkte", value: "Österreich (E-Control), Italien & Ungarn" },
-          { label: "Datenschutz", value: "100 % lokal · Keine Cloud-Uploads" }
+          { label: "Plattform", value: "Native macOS .app · React/TS + FastAPI · WCAG AA Dark Mode" },
+          { label: "Lokaler KI-Stack", value: "Docling + pdfplumber/pypdf-Fallback + Ollama Auto-Select" },
+          { label: "Abdeckung", value: "Strom, Gas, Telekom & Versicherungen (KFZ, Leben, Haushalt)" },
+          { label: "Märkte & i18n", value: "AT, IT & HU · Dynamisch EN/DE, EN/IT, EN/HU" }
         ],
         businessCase: {
-          headline: "Überzahlte Strom-, Gas- & Telekomtarife erkennen, ohne IBANs oder Rechnungen in die Cloud zu laden.",
-          problem: "Energie- und Mobilfunkrechnungen enthalten sensible Daten (IBAN, Zählernummer, Adresse), während Vergleichsportale oft Lockangebote mit hohen Jahr-2-Preissprüngen zu hoch ranken.",
-          solution: "Bill Optimizer extrahiert PDFs und Fotos zu 100 % lokal per Docling + Ollama + Pydantic v2, vergleicht gegen offizielle Tarif-APIs (z. B. E-Control), berechnet Jahr-1 vs. Jahr-2-Kosten und warnt bei >100 €/Jahr Ersparnis oder Vertragsende.",
+          headline: "Überzahlte Energie-, Telekom- & Versicherungstarife erkennen, ohne IBANs oder Polizzen in die Cloud zu laden.",
+          problem: "Haushaltsrechnungen und KFZ-/Lebens-/Haushaltsversicherungen enthalten hochsensible Daten, während Vergleichsportale Lockangebote mit steilen Jahr-2-Erhöhungen pushen.",
+          solution: "Bill Optimizer läuft über den nativen macOS-Launcher (`Bill Optimizer.app`) zu 100 % lokal auf Apple Silicon, extrahiert PDFs/Fotos via Docling + `pdfplumber`/`pypdf`-Fallback + Ollama, vergleicht Tarife & Versicherungen in AT/IT/HU und warnt bei Lockangeboten oder >100 €/Jahr Ersparnis.",
           outcomes: [
-            "Keine Cloud-Uploads – IBANs, Adressen und Zählernummern verlassen niemals den eigenen Rechner.",
-            "Markiert Lockangebote mit steilen Jahr-2-Erhöhungen und führt rechnerische Plausibilitätschecks durch.",
-            "Unterstützt Österreich, Italien und Ungarn inklusive lokalem Ordner-Watcher für automatische Verarbeitung."
+            "Ausgebaut zur 2-Säulen-App für Energie, Telekom sowie KFZ-, Lebens- und Haushaltsversicherungen in Österreich, Italien und Ungarn.",
+            "Kein Cloud-Upload – IBANs, Adressen, Zählernummern und Polizzen bleiben zu 100 % lokal per Ein-Klick-macOS-App.",
+            "Länderabhängige 4-Sprachen-UI (EN/DE, EN/IT, EN/HU), WCAG-AA-Light/Dark-Mode, Jahr-1/Jahr-2-Vergleich und Ablauf-Alerts."
           ]
         },
         howItWorks: [
-          { step: "01", title: "Lokale PDF- & Foto-Extraktion", detail: "Wandelt PDFs per Docling in Markdown um und extrahiert strukturierte Daten lokal via Ollama (qwen2.5:14b / qwen2.5vl:7b) und Pydantic v2." },
-          { step: "02", title: "Rechnerische Plausibilitätsprüfung", detail: "Prüft berechnete Verbrauchskosten gegen den Rechnungsbetrag und markiert Abweichungen >35 % (z. B. Netzgebühren oder MwSt.)." },
-          { step: "03", title: "3-Länder-Tarifvergleich", detail: "Fragt die E-Control Tarifkalkulator-API, Playwright-Telekom-Scraper sowie lokale Profile für Österreich, Italien und Ungarn ab." },
-          { step: "04", title: "Lockangebot-Ranking & Alerts", detail: "Vergleicht Jahr-1- (inkl. Wechselbonus) vs. Jahr-2-Kosten und alarmiert bei >100 €/Jahr Ersparnis oder <60 Tagen Restlaufzeit." }
+          { step: "01", title: "Ein-Klick-Start & Lokale Extraktion", detail: "Die signierte `Bill Optimizer.app` startet Ollama und FastAPI + React automatisch. PDFs und Fotos werden lokal per Docling (`pdfplumber`/`pypdf`-Fallback) und automatisch gewähltem Ollama-Modell extrahiert." },
+          { step: "02", title: "Plausibilitätsprüfung & Editor", detail: "Prüft berechnete Kosten gegen Rechnungs- und Polizzensummen (>35 %-Abweichungswarnung) mit interaktivem Editor für Rechnungen und Versicherungen." },
+          { step: "03", title: "2-Säulen-, 3-Länder-Benchmark (AT/IT/HU)", detail: "Nutzt die E-Control-API, Playwright-Telekom-Scraper und den neuen `insurance_client.py` für KFZ-, Lebens- und Haushaltsversicherungen." },
+          { step: "04", title: "Lockangebot-Ranking & Alerts", detail: "Vergleicht Jahr-1- vs. Jahr-2-Kosten in gruppierten Charts und alarmiert bei >100 €/Jahr Ersparnis oder Vertragsende in <60 Tagen." }
         ],
         modules: [
-          { key: "api.py + frontend/", type: "React + FastAPI", role: "Oberfläche für Upload & Analyse, Marktsuche und gespeicherte Alerts" },
-          { key: "src/extractor.py", type: "Docling + Ollama", role: "100 % lokale PDF-/Bild-Extraktion mit Pydantic-v2-Validierung" },
-          { key: "src/tariffs/", type: "E-Control & Playwright", role: "Österreichischer E-Control-Client, Telekom-Scraper & 3-Länder-Profile" },
-          { key: "src/ranker.py + watcher.py", type: "Ranking & Cron", role: "Jahr-1/Jahr-2-Lockangebot-Erkennung, 100-€-Alerts & Inbox-Watcher" }
+          { key: "api.py + frontend/", type: "React + FastAPI", role: "2-Säulen-UI für Rechnungen & Versicherungen mit WCAG-AA-Dark-Mode & EN/DE/IT/HU" },
+          { key: "src/extractor.py", type: "Docling + Ollama", role: "100 % lokale Extraktion mit pdfplumber/pypdf-Fallback & Ollama-Auto-Select" },
+          { key: "src/tariffs/insurance_client.py", type: "Versicherungen & Tarife", role: "KFZ-, Lebens- & Haushaltsversicherungen neben E-Control & Telekom-Scrapern" },
+          { key: "Bill Optimizer.app", type: "macOS Launcher", role: "Kompiliertes Mach-O-Applet (osacompile) für Ein-Klick-Start von Ollama & Server" }
         ],
-        securityPosture: "100 % lokale Ausführung auf Apple Silicon via Docling und Ollama. Persönliche Rechnungen, IBANs und Zählernummern werden niemals an Cloud-LLMs gesendet."
+        securityPosture: "100 % lokale Ausführung auf Apple Silicon via Docling, pdfplumber/pypdf und Ollama über `Bill Optimizer.app`. Rechnungen, Polizzen und IBANs verlassen niemals den eigenen Rechner."
       },
       it: {
-        shortTitle: "Bill Optimizer (Docling + Ollama + FastAPI)",
-        tagline: "Analizzatore locale privacy-first per bollette luce, gas e telecom in Austria, Italia e Ungheria — con confronto E-Control, costi Anno 1 vs Anno 2 e rilevamento tariffe trappola.",
-        platform: "Python · FastAPI · AI Locale",
-        badge: "100% AI LOCALE · DOCLING + OLLAMA",
-        shortDesc: "Analizzatore bollette 100% locale con Docling + Ollama (qwen2.5) per PDF e foto, confronto tariffe Austria/Italia/Ungheria e avvisi su rincari al secondo anno.",
-        screenshotCaption: "Interfaccia React + FastAPI di Bill Optimizer con selettore 3 paesi (Austria, Italia, Ungheria), lingua EN/DE, caricamento Ollama locale e integrazione E-Control.",
+        shortTitle: "Bill Optimizer (Bollette & Assicurazioni · AI Locale)",
+        tagline: "Analizzatore locale privacy-first per bollette luce, gas, telecom e assicurazioni (Auto, Vita, Casa) in Austria, Italia e Ungheria — con UI a 2 pilastri, switcher EN/DE/IT/HU, Dark Mode WCAG AA e app macOS nativa.",
+        platform: "App macOS · React + FastAPI · AI Locale",
+        badge: "100% AI LOCALE · BOLLETTE & ASSICURAZIONI",
+        shortDesc: "App macOS & web 100% locale che analizza bollette e polizze assicurative (Auto, Vita, Casa) via Docling + Ollama con confronto AT/IT/HU, lingue EN/DE/IT/HU e Dark Mode WCAG AA.",
+        screenshotCaption: "Interfaccia a 2 pilastri (Bollette & Assicurazioni) di Bill Optimizer in Dark Mode WCAG AA con selettore 3 paesi (AT/IT/HU), lingua reattiva al paese e caricamento Ollama locale.",
         telemetry: [
-          { label: "Piattaforma", value: "Web App React/TS + FastAPI & Cron Watcher" },
-          { label: "Stack AI Locale", value: "Docling + Ollama (qwen2.5:14b & qwen2.5vl:7b)" },
-          { label: "Mercati", value: "Austria (E-Control), Italia e Ungheria" },
-          { label: "Privacy", value: "100% Locale · Zero Upload in Cloud" }
+          { label: "Piattaforma", value: "App macOS nativa · React/TS + FastAPI · Dark Mode WCAG AA" },
+          { label: "Stack AI Locale", value: "Docling + Fallback pdfplumber/pypdf + Ollama Auto-Select" },
+          { label: "Copertura", value: "Utenze, Telecom & Assicurazioni (Auto, Vita, Casa)" },
+          { label: "Mercati & i18n", value: "AT, IT & HU · Switcher dinamico EN/DE, EN/IT, EN/HU" }
         ],
         businessCase: {
-          headline: "Individuare rincari e tariffe trappola su utenze e telecom senza mai caricare IBAN o bollette nel cloud.",
-          problem: "Le bollette di luce, gas, internet e mobile contengono dati sensibili (IBAN, indirizzi, POD/PDR), mentre molti comparatori spingono offerte civetta con forti rincari al secondo anno.",
-          solution: "Bill Optimizer estrae PDF e foto 100% in locale su Apple Silicon con Docling + Ollama + Pydantic v2, interroga le API tariffarie ufficiali (es. E-Control Austria), confronta Anno 1 vs Anno 2 e segnala risparmi >100 €/anno o scadenze imminenti.",
+          headline: "Individuare rincari su utenze, telecom e polizze assicurative senza mai caricare IBAN o documenti nel cloud.",
+          problem: "Bollette domestiche e polizze Auto/Vita/Casa contengono dati altamente sensibili, mentre i comparatori commerciali spingono tariffe civetta con forti rincari al secondo anno.",
+          solution: "Bill Optimizer gira 100% in locale su Apple Silicon tramite launcher desktop macOS firmato (`Bill Optimizer.app`), estrae PDF e foto con Docling (più fallback `pdfplumber`/`pypdf`) + modelli Ollama selezionati automaticamente, confronta utenze e assicurazioni Auto/Vita/Casa in AT/IT/HU e segnala rincari o risparmi >100 €/anno.",
           outcomes: [
-            "Zero upload in cloud: IBAN, indirizzi e codici contatore non lasciano mai il computer locale.",
-            "Segnala le tariffe trappola con rincari al secondo anno ed esegue verifiche aritmetiche sugli importi.",
-            "Supporta Austria, Italia e Ungheria con portali localizzati, aliquote IVA e monitoraggio automatico della cartella inbox."
+            "Evoluto in piattaforma a 2 pilastri per Utenze/Telecom e Assicurazioni (Auto, Vita, Casa) su Austria, Italia e Ungheria.",
+            "Zero upload in cloud: IBAN, indirizzi, contatori e polizze restano 100% locali tramite app desktop macOS con avvio in un clic.",
+            "Interfaccia in 4 lingue reattiva al paese (EN/DE, EN/IT, EN/HU), tema Chiaro/Scuro WCAG AA, rilevamento tariffe trappola e alert scadenze."
           ]
         },
         howItWorks: [
-          { step: "01", title: "Estrazione Locale PDF & Foto", detail: "Converte PDF in Markdown con Docling ed estrae JSON strutturato via Ollama (qwen2.5:14b / qwen2.5vl:7b) con validazione Pydantic v2." },
-          { step: "02", title: "Verifica Aritmetica Automatica", detail: "Confronta il costo calcolato con il totale in bolletta, segnalando scostamenti >35% (oneri di rete o IVA)." },
-          { step: "03", title: "Benchmark Tariffe su 3 Paesi", detail: "Interroga l'API E-Control Tarifkalkulator, scraper Playwright telecom e profili dedicati per Austria, Italia e Ungheria." },
-          { step: "04", title: "Ranking Anti-Trappola & Alert", detail: "Confronta Anno 1 (con bonus) vs Anno 2 post-bonus e genera alert per risparmi >100 €/anno o contratti in scadenza entro 60 giorni." }
+          { step: "01", title: "Avvio 1-Click & Estrazione Locale", detail: "L'app macOS firmata `Bill Optimizer.app` avvia Ollama e il server FastAPI + React. I documenti vengono estratti in JSON Pydantic v2 via Docling (con fallback `pdfplumber`/`pypdf`) e Ollama." },
+          { step: "02", title: "Verifica Aritmetica & Editor", detail: "Confronta i costi calcolati con i totali di bolletta/polizza (>35% di scostamento) con editor interattivo sia per utenze sia per assicurazioni." },
+          { step: "03", title: "Benchmark 2 Pilastri su 3 Paesi (AT/IT/HU)", detail: "Interroga E-Control Austria, scraper telecom Playwright e il nuovo client assicurativo (`insurance_client.py`) per Auto, Vita e Casa." },
+          { step: "04", title: "Ranking Anti-Trappola & Alert", detail: "Confronta Anno 1 vs Anno 2 con grafici raggruppati e segnala risparmi >100 €/anno o scadenze entro 60 giorni." }
         ],
         modules: [
-          { key: "api.py + frontend/", type: "React + FastAPI", role: "Interfaccia per Upload & Analisi, Ricerca Mercato e Alert salvati" },
-          { key: "src/extractor.py", type: "Docling + Ollama", role: "Estrazione locale 100% di PDF/immagini con schema Pydantic v2" },
-          { key: "src/tariffs/", type: "E-Control & Playwright", role: "Client REST E-Control Austria, scraper telecom e profili 3 paesi" },
-          { key: "src/ranker.py + watcher.py", type: "Ranking & Cron", role: "Rilevamento tariffe trappola Anno 1/2, alert 100 € e watcher inbox" }
+          { key: "api.py + frontend/", type: "React + FastAPI", role: "UI a 2 pilastri Bollette & Assicurazioni con Dark Mode WCAG AA e i18n EN/DE/IT/HU" },
+          { key: "src/extractor.py", type: "Docling + Ollama", role: "Estrazione locale 100% con fallback pdfplumber/pypdf e selezione automatica Ollama" },
+          { key: "src/tariffs/insurance_client.py", type: "Assicurazioni & Tariffe", role: "Benchmark polizze Auto, Vita e Casa insieme a E-Control e scraper telecom" },
+          { key: "Bill Optimizer.app", type: "Launcher macOS", role: "Applet Mach-O compilata (osacompile) che avvia automaticamente Ollama e il server locale" }
         ],
-        securityPosture: "Esecuzione 100% locale su Apple Silicon tramite Docling e Ollama. Bollette personali, IBAN e numeri contatore non vengono mai inviati a LLM esterni o servizi cloud."
+        securityPosture: "Esecuzione 100% locale su Apple Silicon tramite Docling, pdfplumber/pypdf e Ollama via `Bill Optimizer.app`. Bollette, polizze e IBAN non lasciano mai il computer."
       }
     }
   }

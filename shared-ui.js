@@ -52,23 +52,14 @@
       buf32 = new Uint32Array(imgData.data.buffer);
     }
 
-    /* RGB tuples for direct little-endian ABGR Uint32 packing */
+    /* Pure white stardust in dark mode; deep charcoal in light mode */
     function getPaletteRGB() {
       const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
       return isDark
-        ? [
-            [229, 169, 60],  /* Amber */
-            [243, 201, 107], /* Light gold */
-            [126, 156, 216], /* Slate blue */
-            [95, 211, 141],  /* Emerald */
-            [255, 254, 242]  /* Warm white */
-          ]
+        ? [[255, 255, 255]]
         : [
-            [184, 118, 20],
-            [212, 148, 40],
-            [54, 89, 156],
-            [21, 128, 61],
-            [42, 42, 46]
+            [42, 42, 46],
+            [72, 72, 78]
           ];
     }
 
@@ -97,7 +88,8 @@
       const isMobile = window.innerWidth < 700;
       const paletteRGB = getPaletteRGB();
       const now = performance.now();
-      const duration = mode === "dissolve" ? 465 : isInitial ? 990 : 835;
+      /* Slowed down another ~10% */
+      const duration = mode === "dissolve" ? 515 : isInitial ? 1090 : 920;
 
       /* Another 10x particle density via direct Uint32Array pixel buffer */
       const areaRatio = Math.min(1.4, Math.max(0.55, (rect.width * rect.height) / 95000));

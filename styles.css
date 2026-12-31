@@ -1581,16 +1581,34 @@ button,
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card-footer-row {
+.card-footer-row,
+.card-footer-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  margin-top: 0.85rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-hairline);
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;
   color: var(--ink-muted);
+}
+
+.card-cta-arrow {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out), color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card-link:hover .card-cta-arrow {
+    transform: translateX(3px);
+  }
 }
 
 .card-cta-arrow {
