@@ -11,9 +11,10 @@
   let initialParticleLoadRan = false;
 
   /* =========================================================================
-     BKLIT-STYLE SWEEPING STARDUST SOLIDIFICATION ENGINE (Single 2D Canvas)
-     Synchronizes a crisp clip-path solidification wave with hundreds of 1px
-     micro-dust grains swarming into the moving leading edge.
+     TRUE PARTICLE-MERGE MATERIALIZATION ENGINE (Single Idle-Free 2D Canvas)
+     No wipe or clip-path: fine stardust grains swirl inward from a scattered
+     cloud to form the element's silhouette, then the element materializes
+     directly out of the merged particles (and scatters back on exit).
      ========================================================================= */
   const ParticleEngine = (function () {
     let canvas = null;
@@ -62,8 +63,9 @@
         activeElMap.delete(el);
       }
       if (el) {
-        el.style.clipPath = "";
-        el.style.webkitClipPath = "";
+        el.style.opacity = "";
+        el.style.transform = "";
+        el.style.transition = "";
       }
     }
 
@@ -79,57 +81,62 @@
       const isMobile = window.innerWidth < 700;
       const palette = getPalette();
       const now = performance.now();
+      const duration = mode === "dissolve" ? 420 : isInitial ? 900 : 760;
 
-      /* Axis: horizontal left->right sweep on initial load; vertical sweep on scroll */
-      const axis = isInitial ? "x" : "y";
-      const reverse = !isInitial && dir === "up";
-      const duration = mode === "dissolve" ? 360 : isInitial ? 860 : 680;
-
-      /* High-density 1.25px stardust grains (fast fillRect) */
-      const areaRatio = Math.min(1.5, Math.max(0.55, (rect.width * rect.height) / 95000));
+      /* Dense fine stardust forming the card's silhouette (55% perimeter, 45% interior) */
+      const areaRatio = Math.min(1.55, Math.max(0.55, (rect.width * rect.height) / 90000));
       const baseCount =
         mode === "dissolve"
-          ? isMobile ? 55 : 110
+          ? isMobile ? 75 : 150
           : isInitial
-          ? isMobile ? 160 : 340
-          : isMobile ? 120 : 240;
+          ? isMobile ? 190 : 420
+          : isMobile ? 140 : 300;
       const count = Math.round(baseCount * areaRatio);
 
       const grains = new Array(count);
+      const yBias = dir === "up" ? -26 : 26;
+
       for (let i = 0; i < count; i++) {
-        /* Position along the sweep axis (0..1) and cross-axis (0..1) */
-        const u = Math.random();
-        const v = Math.random();
-        /* Subtle radial/swirl scatter offset ahead of the wave front */
+        let u, v;
+        if (Math.random() < 0.55) {
+          /* Crisp perimeter density so the card's silhouette emerges clearly */
+          const side = Math.floor(Math.random() * 4);
+          const jitter = (Math.random() - 0.5) * 0.04;
+          if (side === 0) { u = Math.random(); v = Math.max(0, Math.min(1, jitter)); }
+          else if (side === 1) { u = Math.max(0, Math.min(1, 1 + jitter)); v = Math.random(); }
+          else if (side === 2) { u = Math.random(); v = Math.max(0, Math.min(1, 1 + jitter)); }
+          else { u = Math.max(0, Math.min(1, jitter)); v = Math.random(); }
+        } else {
+          u = Math.random();
+          v = Math.random();
+        }
+
         const angle = Math.random() * Math.PI * 2;
-        const radius = (mode === "dissolve" ? 18 : isInitial ? 36 : 28) * (0.25 + Math.random() * 0.85);
+        const dist = (mode === "dissolve" ? 28 : isInitial ? 58 : 44) + Math.random() * (isInitial ? 64 : 46);
+        const swirl = (Math.random() - 0.5) * 1.1;
+
         grains[i] = {
           u,
           v,
-          ox: Math.cos(angle) * radius,
-          oy: Math.sin(angle) * radius,
+          ox: Math.cos(angle) * dist,
+          oy: Math.sin(angle) * dist + (mode === "coalesce" ? yBias : -yBias),
+          swirl,
+          delay: Math.random() * 0.16,
           size: Math.random() < 0.72 ? 1.35 : 2.0,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          band: 0.14 + Math.random() * 0.14
+          color: palette[Math.floor(Math.random() * palette.length)]
         };
       }
 
       if (mode === "coalesce") {
-        const initClip =
-          axis === "x"
-            ? "inset(0 100% 0 0 round 16px)"
-            : reverse
-            ? "inset(100% 0 0 0 round 16px)"
-            : "inset(0 0 100% 0 round 16px)";
-        el.style.clipPath = initClip;
-        el.style.webkitClipPath = initClip;
+        /* Hold element invisible while particles merge, then crossfade cleanly in tick() */
+        el.style.transition = "none";
+        el.style.opacity = "0";
+        el.style.transform = "scale(0.988)";
       }
 
       const wave = {
         el,
         mode,
-        axis,
-        reverse,
         start: now,
         duration,
         grains,
@@ -139,13 +146,13 @@
       activeElMap.set(el, wave);
       waves.push(wave);
 
-      /* Keep active wave count bounded for 60fps during rapid scrolling */
       if (waves.length > 10) {
         const dropped = waves.shift();
         if (dropped && dropped.el) {
           dropped.cancelled = true;
-          dropped.el.style.clipPath = "";
-          dropped.el.style.webkitClipPath = "";
+          dropped.el.style.opacity = "";
+          dropped.el.style.transform = "";
+          dropped.el.style.transition = "";
         }
       }
 
@@ -169,74 +176,69 @@
         const rawT = (now - w.start) / w.duration;
         if (rawT >= 1) {
           if (w.el) {
-            w.el.style.clipPath = "";
-            w.el.style.webkitClipPath = "";
+            w.el.style.opacity = "";
+            w.el.style.transform = "";
+            w.el.style.transition = "";
             activeElMap.delete(w.el);
           }
           continue;
         }
 
-        /* Smooth cubic ease-out wave front */
-        const progress = 1 - Math.pow(1 - Math.max(0, rawT), 2.6);
         const rect = w.el.getBoundingClientRect();
 
         if (w.mode === "coalesce") {
-          const remainPct = Math.max(0, (1 - progress) * 100).toFixed(2);
-          const clip =
-            w.axis === "x"
-              ? `inset(0 ${remainPct}% 0 0 round 16px)`
-              : w.reverse
-              ? `inset(${remainPct}% 0 0 0 round 16px)`
-              : `inset(0 0 ${remainPct}% 0 round 16px)`;
-          w.el.style.clipPath = clip;
-          w.el.style.webkitClipPath = clip;
+          /* Element stays hidden during 0..0.40 while particles swarm & merge,
+             then smoothly materializes from 0.40..0.82 right out of the merged cloud */
+          if (rawT >= 0.4) {
+            const matT = Math.min(1, (rawT - 0.4) / 0.42);
+            const matEase = 1 - Math.pow(1 - matT, 2.4);
+            w.el.style.opacity = matEase.toFixed(3);
+            const sc = 0.988 + 0.012 * matEase;
+            w.el.style.transform = `scale(${sc.toFixed(4)})`;
+          }
         }
 
-        /* Draw micro-dust grains around the live solidification front */
         const grains = w.grains;
         for (let i = 0; i < grains.length; i++) {
           const g = grains[i];
+          const localT = Math.max(0, Math.min(1, (rawT - g.delay) / (1 - g.delay)));
+          if (localT <= 0) continue;
+
+          const tx = rect.left + g.u * rect.width;
+          const ty = rect.top + g.v * rect.height;
 
           if (w.mode === "coalesce") {
-            /* Grain activates as the wave front approaches g.u and locks in once passed */
-            const dist = g.u - progress;
-            if (dist < -0.04 || dist > g.band + 0.14) continue;
+            /* Converge inward from 0..0.72, then lock into the card & dissolve into solid UI */
+            const moveT = Math.min(1, localT / 0.72);
+            const remain = Math.pow(1 - moveT, 2.6);
+            /* Subtle curved orbital swirl as grains merge */
+            const rot = g.swirl * remain;
+            const cosR = Math.cos(rot);
+            const sinR = Math.sin(rot);
+            const rx = g.ox * cosR - g.oy * sinR;
+            const ry = g.ox * sinR + g.oy * cosR;
 
-            /* Local convergence 0 (scattered ahead of wave) -> 1 (snapped into solid edge) */
-            const local = Math.max(0, Math.min(1, 1 - dist / (g.band + 0.14)));
-            const scatter = Math.pow(1 - local, 1.8);
+            const x = tx + rx * remain;
+            const y = ty + ry * remain;
 
-            let tx, ty;
-            if (w.axis === "x") {
-              tx = rect.left + g.u * rect.width;
-              ty = rect.top + g.v * rect.height;
-            } else {
-              tx = rect.left + g.v * rect.width;
-              ty = w.reverse
-                ? rect.bottom - g.u * rect.height
-                : rect.top + g.u * rect.height;
-            }
+            /* Brighten as cloud merges (0..0.55), then fade out into the solid card (0.55..1) */
+            const alpha =
+              localT < 0.2
+                ? (localT / 0.2) * 0.9
+                : localT < 0.58
+                ? 0.9
+                : (1 - (localT - 0.58) / 0.42) * 0.9;
 
-            /* Bias scatter slightly ahead of the moving wave front */
-            const leadX = w.axis === "x" ? scatter * 22 : 0;
-            const leadY = w.axis === "y" ? (w.reverse ? -scatter * 22 : scatter * 22) : 0;
-            const x = tx + g.ox * scatter + leadX;
-            const y = ty + g.oy * scatter + leadY;
-
-            const alpha = local < 0.25 ? (local / 0.25) * 0.92 : (1 - Math.max(0, (local - 0.72) / 0.28)) * 0.92;
             if (alpha <= 0.02) continue;
-
             ctx.globalAlpha = alpha;
             ctx.fillStyle = g.color;
             ctx.fillRect(x, y, g.size, g.size);
           } else {
-            /* Dissolve-out: edge turns into fine scattering stardust */
-            const scatter = progress;
-            const tx = rect.left + g.v * rect.width;
-            const ty = w.reverse ? rect.bottom - g.u * Math.min(rect.height, 90) : rect.top + g.u * Math.min(rect.height, 90);
-            const x = tx + g.ox * scatter * 1.4;
-            const y = ty + g.oy * scatter * 1.4 + (w.reverse ? 16 * scatter : -16 * scatter);
-            const alpha = (1 - progress) * 0.78;
+            /* Dissolve-out: card's silhouette scatters outward into stardust */
+            const spread = Math.pow(localT, 0.85);
+            const x = tx + g.ox * spread * 1.15;
+            const y = ty + g.oy * spread * 1.15;
+            const alpha = (1 - localT) * 0.82;
             if (alpha <= 0.02) continue;
 
             ctx.globalAlpha = alpha;
