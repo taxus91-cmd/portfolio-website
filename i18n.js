@@ -123,6 +123,10 @@ window.I18N_DICT = {
     "trajectory.windowStart": "Window start",
     "trajectory.rolesShown": "role(s) shown",
     "trajectory.current": "Current (Dec 2026)",
+    "trajectory.trackPlatform": "Platform & Cloud",
+    "trajectory.trackProduct": "Consulting & Product",
+    "trajectory.trackDelivery": "Agile & Delivery",
+    "trajectory.clickHint": "Click any timeline bar to inspect role details & business impact",
 
     "ecosystem.heading": "Interactive Capability Ecosystem",
     "ecosystem.subtitle": "Drag nodes or click to inspect.",
@@ -426,6 +430,10 @@ window.I18N_DICT = {
     "trajectory.windowStart": "Zeitfenster ab",
     "trajectory.rolesShown": "Rolle(n) angezeigt",
     "trajectory.current": "Aktuell (Dez 2026)",
+    "trajectory.trackPlatform": "Plattform & Cloud",
+    "trajectory.trackProduct": "Consulting & Produkt",
+    "trajectory.trackDelivery": "Agile & Delivery",
+    "trajectory.clickHint": "Auf einen Zeitbalken klicken, um Details & Business Impact anzuzeigen",
 
     "ecosystem.heading": "Interaktives Kompetenz-Ökosystem",
     "ecosystem.subtitle": "Knoten verschieben oder anklicken.",
@@ -729,6 +737,10 @@ window.I18N_DICT = {
     "trajectory.windowStart": "Inizio finestra",
     "trajectory.rolesShown": "ruoli mostrati",
     "trajectory.current": "Attuale (Dic 2026)",
+    "trajectory.trackPlatform": "Piattaforma & Cloud",
+    "trajectory.trackProduct": "Consulting & Prodotto",
+    "trajectory.trackDelivery": "Agile & Delivery",
+    "trajectory.clickHint": "Clicca su una barra della timeline per vedere dettagli e impatto di business",
 
     "ecosystem.heading": "Ecosistema interattivo delle competenze",
     "ecosystem.subtitle": "Trascina i nodi o clicca per esplorare.",

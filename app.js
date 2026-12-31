@@ -9,6 +9,7 @@
 const ROLES = [
   {
     id: "sg",
+    track: "platform",
     title: {
       en: "Application Manager",
       de: "Application Manager",
@@ -56,6 +57,7 @@ const ROLES = [
   },
   {
     id: "pivot-dir",
+    track: "product",
     title: {
       en: "Director - Consulting Services (Contractor)",
       de: "Director - Consulting Services (Contractor)",
@@ -94,6 +96,7 @@ const ROLES = [
   },
   {
     id: "pivot-po",
+    track: "product",
     title: {
       en: "Product Owner – Training Suite",
       de: "Product Owner – Training Suite",
@@ -129,6 +132,7 @@ const ROLES = [
   },
   {
     id: "tricentis",
+    track: "delivery",
     title: {
       en: "Lead Instructional Designer",
       de: "Lead Instructional Designer",
@@ -164,6 +168,7 @@ const ROLES = [
   },
   {
     id: "tcs",
+    track: "delivery",
     title: {
       en: "Service Delivery Manager",
       de: "Service Delivery Manager",
@@ -554,9 +559,103 @@ function renderFeaturedAtlassianApps() {
 }
 
 /* =========================================================================
-   3. TRAJECTORY GANTT + EXPANDABLE ROLE CARDS
+   3. BKLIT-STYLE INTERACTIVE TELEMETRY CAREER CHART + ROLE DETAIL DRAWER
    ========================================================================= */
-function renderTrajectory() {
+function formatRoleTenure(startYear, endYear, lang) {
+  const totalMonths = Math.max(1, Math.round((endYear - startYear) * 12));
+  const yrs = Math.floor(totalMonths / 12);
+  const mos = totalMonths % 12;
+  if (lang === "de") {
+    return [yrs ? `${yrs} J.` : "", mos ? `${mos} Mon.` : ""].filter(Boolean).join(" ");
+  }
+  if (lang === "it") {
+    return [yrs ? `${yrs} ${yrs === 1 ? "anno" : "anni"}` : "", mos ? `${mos} ${mos === 1 ? "mese" : "mesi"}` : ""].filter(Boolean).join(" ");
+  }
+  return [yrs ? `${yrs} ${yrs === 1 ? "yr" : "yrs"}` : "", mos ? `${mos} ${mos === 1 ? "mo" : "mos"}` : ""].filter(Boolean).join(" ");
+}
+
+function formatYearFraction(yrFrac, lang) {
+  const y = Math.floor(yrFrac);
+  const mIdx = Math.max(0, Math.min(11, Math.round((yrFrac - y) * 12)));
+  const months = {
+    en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    de: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+    it: ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"]
+  };
+  const list = months[lang] || months.en;
+  return `${list[mIdx]} ${y}`;
+}
+
+function renderRoleDetailDrawer(animateSwap = false) {
+  const drawerWrap = document.getElementById("bklit-drawer-wrap");
+  const drawerContent = document.getElementById("bklit-drawer-content");
+  const hintEl = document.getElementById("bklit-drawer-hint");
+  if (!drawerWrap || !drawerContent || !window.SharedUI) return;
+
+  const lang = window.SharedUI.getLang();
+  const t = window.SharedUI.t;
+  const role = ROLES.find((r) => r.id === state.expandedRoleId);
+
+  document.querySelectorAll(".bklit-lane[data-role-toggle]").forEach((btn) => {
+    const active = btn.dataset.roleToggle === state.expandedRoleId;
+    btn.classList.toggle("is-selected", active);
+    btn.setAttribute("aria-expanded", active ? "true" : "false");
+  });
+
+  if (!role) {
+    drawerWrap.classList.remove("is-open");
+    if (hintEl) hintEl.classList.remove("is-hidden");
+    return;
+  }
+
+  const title = role.title[lang] || role.title.en;
+  const city = role.city[lang] || role.city.en;
+  const period = role.period[lang] || role.period.en;
+  const impact = role.impact ? (role.impact[lang] || role.impact.en) : "";
+  const bullets = role.bullets[lang] || role.bullets.en;
+  const tenure = formatRoleTenure(role.startYear, role.endYear, lang);
+  const trackLabelMap = {
+    platform: t("trajectory.trackPlatform", "Platform & Cloud"),
+    product: t("trajectory.trackProduct", "Consulting & Product"),
+    delivery: t("trajectory.trackDelivery", "Agile & Delivery")
+  };
+
+  drawerContent.innerHTML = `
+    <div class="bklit-drawer-card track-${role.track || "platform"}">
+      <div class="bklit-drawer-head">
+        <div>
+          <div class="bklit-drawer-badges">
+            <span class="bklit-track-pill track-${role.track || "platform"}">${trackLabelMap[role.track] || ""}</span>
+            <span class="bklit-tenure-pill">${tenure}</span>
+          </div>
+          <h4 class="bklit-drawer-title">${title}</h4>
+          <div class="bklit-drawer-meta">${role.company}, ${city} &middot; <span class="mono">${period}</span></div>
+        </div>
+        <button type="button" id="bklit-drawer-close" class="btn-ghost bklit-close-btn" aria-label="${t("drawer.close", "Close")}">&times;</button>
+      </div>
+      ${impact ? `<div class="bklit-drawer-impact">${impact}</div>` : ""}
+      <ul class="bklit-drawer-bullets">
+        ${bullets.map((b) => `<li>${b}</li>`).join("")}
+      </ul>
+    </div>`;
+
+  drawerWrap.classList.add("is-open");
+  if (hintEl) hintEl.classList.add("is-hidden");
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animateSwap && !reduceMotion && window.anime && typeof window.anime.animate === "function") {
+    try {
+      window.anime.animate("#bklit-drawer-content .bklit-drawer-card", {
+        opacity: [0.45, 1],
+        translateY: [6, 0],
+        duration: 240,
+        ease: "outCubic"
+      });
+    } catch (_) {}
+  }
+}
+
+function renderTrajectory(animateBars = false) {
   const container = document.getElementById("trajectory-container");
   if (!container || !window.SharedUI) return;
   const lang = window.SharedUI.getLang();
@@ -578,63 +677,152 @@ function renderTrajectory() {
   });
 
   const visibleRoles = ROLES.filter((r) => r.endYear >= minYear);
+  if (state.expandedRoleId && !visibleRoles.some((r) => r.id === state.expandedRoleId)) {
+    state.expandedRoleId = "";
+  }
 
-  const ganttRows = visibleRoles
+  /* Compute clean vertical year gridlines */
+  const startInt = Math.ceil(minYear);
+  const endInt = Math.floor(currentYear);
+  const step = span > 7 ? 2 : 1;
+  const ticks = [];
+  for (let y = startInt; y <= endInt; y += step) {
+    const pct = ((y - minYear) / span) * 100;
+    if (pct >= 2 && pct <= 98) ticks.push({ year: y, pct });
+  }
+  if (!ticks.length || ticks[ticks.length - 1].year < 2026) {
+    ticks.push({ year: 2026, pct: Math.min(99, ((2026 - minYear) / span) * 100) });
+  }
+
+  const gridLinesHtml = ticks
+    .map(
+      (tk) =>
+        `<div class="bklit-gridline" style="left:${tk.pct.toFixed(2)}%;"></div>`
+    )
+    .join("");
+
+  const axisLabelsHtml = ticks
+    .map(
+      (tk) =>
+        `<span class="bklit-axis-tick mono" style="left:${tk.pct.toFixed(2)}%;">${tk.year}</span>`
+    )
+    .join("");
+
+  const lanesHtml = visibleRoles
     .map((r) => {
       const clampedStart = Math.max(minYear, r.startYear);
       const clampedEnd = Math.min(currentYear, r.endYear);
       const leftPct = ((clampedStart - minYear) / span) * 100;
-      const widthPct = Math.max(4, ((clampedEnd - clampedStart) / span) * 100);
-      const isOpen = state.expandedRoleId === r.id;
+      const widthPct = Math.max(5.5, ((clampedEnd - clampedStart) / span) * 100);
+      const isSelected = state.expandedRoleId === r.id;
       const title = r.title[lang] || r.title.en;
-      const city = r.city[lang] || r.city.en;
-      const period = r.period[lang] || r.period.en;
-      const impact = r.impact ? (r.impact[lang] || r.impact.en) : "";
-      const bullets = r.bullets[lang] || r.bullets.en;
+      const tenure = formatRoleTenure(r.startYear, r.endYear, lang);
+      const track = r.track || "platform";
 
       return `
-        <div class="role-row${isOpen ? " is-expanded" : ""}" data-role-row="${r.id}">
-          <button type="button" data-role-toggle="${r.id}" data-gantt-role="${r.id}" class="role-trigger" aria-expanded="${isOpen ? "true" : "false"}">
-            <div>
-              <div style="font-size:0.92rem;font-weight:700;color:var(--ink-primary);">${title}</div>
-              <div style="font-size:0.78rem;color:var(--ink-muted);">${r.company}, ${city} &middot; <span class="mono" style="font-size:0.72rem;">${period}</span></div>
-              ${impact ? `<div class="role-impact-line">${impact}</div>` : ""}
-            </div>
-            <div>
-              <div class="gantt-track" data-gantt-role="${r.id}">
-                <div class="gantt-bar" style="margin-left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></div>
-              </div>
-            </div>
-            <div class="role-chevron" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </div>
-          </button>
-          <div class="role-details-wrap">
-            <div class="role-details-inner">
-              <ul class="role-bullets">
-                ${bullets.map((b) => `<li>${b}</li>`).join("")}
-              </ul>
+        <button type="button" class="bklit-lane track-${track}${isSelected ? " is-selected" : ""}" data-role-toggle="${r.id}" data-track="${track}" aria-expanded="${isSelected ? "true" : "false"}">
+          <div class="bklit-lane-label">
+            <div class="bklit-lane-role">${title}</div>
+            <div class="bklit-lane-company">${r.company} <span class="bklit-lane-tenure mono">&middot; ${tenure}</span></div>
+          </div>
+          <div class="bklit-lane-plot" data-gantt-role="${r.id}">
+            <div class="bklit-capsule track-${track}" style="left:${leftPct.toFixed(2)}%; width:${widthPct.toFixed(2)}%;">
+              <span class="bklit-cap-dot is-start" aria-hidden="true"></span>
+              <span class="bklit-cap-dot is-end" aria-hidden="true"></span>
             </div>
           </div>
-        </div>`;
+        </button>`;
     })
     .join("");
 
   container.innerHTML = `
-    <div class="mono" style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--ink-muted);margin-bottom:0.5rem;">
-      <span>${t("trajectory.windowStart", "Window start")}: ${Math.floor(minYear)}</span>
-      <span>${visibleRoles.length} ${t("trajectory.rolesShown", "role(s) shown")}</span>
-      <span>${t("trajectory.current", "Current (Dec 2026)")}</span>
-    </div>
-    <div>${ganttRows}</div>`;
+    <div class="bklit-chart-shell" data-min-year="${minYear}" data-max-year="${currentYear}">
+      <div class="bklit-topbar">
+        <div class="bklit-legend" role="group" aria-label="Career tracks">
+          <button type="button" class="bklit-legend-btn" data-track-filter="platform"><span class="bklit-dot dot-platform"></span>${t("trajectory.trackPlatform", "Platform & Cloud")}</button>
+          <button type="button" class="bklit-legend-btn" data-track-filter="product"><span class="bklit-dot dot-product"></span>${t("trajectory.trackProduct", "Consulting & Product")}</button>
+          <button type="button" class="bklit-legend-btn" data-track-filter="delivery"><span class="bklit-dot dot-delivery"></span>${t("trajectory.trackDelivery", "Agile & Delivery")}</button>
+        </div>
+        <div class="mono bklit-range-meta">
+          <span>${Math.floor(minYear)} &ndash; 2026</span>
+          <span>&middot;</span>
+          <span>${visibleRoles.length} ${t("trajectory.rolesShown", "role(s) shown")}</span>
+        </div>
+      </div>
+
+      <div class="bklit-canvas">
+        <div class="bklit-grid-overlay" aria-hidden="true">
+          ${gridLinesHtml}
+          <div class="bklit-crosshair" id="bklit-crosshair">
+            <span class="bklit-crosshair-pill mono" id="bklit-crosshair-pill"></span>
+          </div>
+        </div>
+        <div class="bklit-lanes">${lanesHtml}</div>
+        <div class="bklit-axis-row" aria-hidden="true">
+          <div class="bklit-axis-spacer"></div>
+          <div class="bklit-axis-track">${axisLabelsHtml}</div>
+        </div>
+      </div>
+
+      <div id="bklit-drawer-hint" class="bklit-drawer-hint mono${state.expandedRoleId ? " is-hidden" : ""}">
+        ${t("trajectory.clickHint", "Click any timeline bar to inspect role details & business impact")}
+      </div>
+      <div id="bklit-drawer-wrap" class="bklit-drawer-wrap${state.expandedRoleId ? " is-open" : ""}">
+        <div class="bklit-drawer-inner">
+          <div id="bklit-drawer-content"></div>
+        </div>
+      </div>
+    </div>`;
+
+  renderRoleDetailDrawer(false);
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animateBars && !reduceMotion && window.anime && typeof window.anime.animate === "function") {
+    try {
+      window.anime.animate("#trajectory-container .bklit-capsule", {
+        scaleX: [0, 1],
+        opacity: [0.35, 1],
+        duration: 520,
+        delay: window.anime.stagger(65),
+        ease: "outCubic"
+      });
+    } catch (_) {}
+  }
 }
 
-/* Bklit-style Interactive Gantt Hover Tooltip */
-(function setupGanttTooltip() {
+/* Bklit-style Interactive Crosshair, Track Highlight & Floating Role Tooltip */
+(function setupBklitChartInteractions() {
   const container = document.getElementById("trajectory-container");
   if (!container) return;
+
+  let activeTrack = null;
+
+  container.addEventListener("click", (e) => {
+    const closeBtn = e.target.closest("#bklit-drawer-close");
+    if (closeBtn) {
+      state.expandedRoleId = "";
+      renderRoleDetailDrawer(false);
+      return;
+    }
+
+    const trackBtn = e.target.closest("[data-track-filter]");
+    if (trackBtn) {
+      const clicked = trackBtn.dataset.trackFilter;
+      activeTrack = activeTrack === clicked ? null : clicked;
+      const shell = container.querySelector(".bklit-chart-shell");
+      if (shell) {
+        shell.classList.toggle("has-track-filter", Boolean(activeTrack));
+        shell.querySelectorAll("[data-track-filter]").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.trackFilter === activeTrack);
+        });
+        shell.querySelectorAll(".bklit-lane[data-track]").forEach((lane) => {
+          lane.classList.toggle("is-track-match", !activeTrack || lane.dataset.track === activeTrack);
+        });
+      }
+      return;
+    }
+  });
+
   if (window.matchMedia && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   let tip = document.getElementById("gantt-tooltip");
@@ -644,19 +832,6 @@ function renderTrajectory() {
     tip.className = "gantt-tooltip";
     tip.setAttribute("role", "tooltip");
     document.body.appendChild(tip);
-  }
-
-  function formatTenure(startYear, endYear, lang) {
-    const totalMonths = Math.max(1, Math.round((endYear - startYear) * 12));
-    const yrs = Math.floor(totalMonths / 12);
-    const mos = totalMonths % 12;
-    if (lang === "de") {
-      return [yrs ? `${yrs} J.` : "", mos ? `${mos} Mon.` : ""].filter(Boolean).join(" ");
-    }
-    if (lang === "it") {
-      return [yrs ? `${yrs} ${yrs === 1 ? "anno" : "anni"}` : "", mos ? `${mos} ${mos === 1 ? "mese" : "mesi"}` : ""].filter(Boolean).join(" ");
-    }
-    return [yrs ? `${yrs} ${yrs === 1 ? "yr" : "yrs"}` : "", mos ? `${mos} ${mos === 1 ? "mo" : "mos"}` : ""].filter(Boolean).join(" ");
   }
 
   function positionTip(clientX, clientY) {
@@ -677,40 +852,59 @@ function renderTrajectory() {
   let activeRoleId = null;
 
   container.addEventListener("pointermove", (e) => {
-    const track = e.target.closest(".gantt-track[data-gantt-role]");
-    if (!track) {
+    const shell = container.querySelector(".bklit-chart-shell");
+    const gridOverlay = container.querySelector(".bklit-grid-overlay");
+    const crosshair = document.getElementById("bklit-crosshair");
+    const pill = document.getElementById("bklit-crosshair-pill");
+    const plot = e.target.closest(".bklit-lane-plot[data-gantt-role]");
+
+    if (plot && shell && gridOverlay && crosshair && pill) {
+      const rect = gridOverlay.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+      const pct = rect.width > 0 ? relX / rect.width : 0;
+      const minYr = Number(shell.dataset.minYear || 2016);
+      const maxYr = Number(shell.dataset.maxYear || 2026.9);
+      const yrVal = minYr + pct * (maxYr - minYr);
+      const lang = window.SharedUI ? window.SharedUI.getLang() : "en";
+
+      crosshair.style.left = `${(pct * 100).toFixed(2)}%`;
+      pill.textContent = formatYearFraction(yrVal, lang);
+      crosshair.classList.add("is-visible");
+
+      const roleId = plot.dataset.ganttRole;
+      if (roleId !== activeRoleId) {
+        activeRoleId = roleId;
+        const role = ROLES.find((r) => r.id === roleId);
+        if (role && window.SharedUI) {
+          const title = role.title[lang] || role.title.en;
+          const city = role.city[lang] || role.city.en;
+          const period = role.period[lang] || role.period.en;
+          const impact = role.impact ? (role.impact[lang] || role.impact.en) : "";
+          const tenure = formatRoleTenure(role.startYear, role.endYear, lang);
+
+          tip.innerHTML = `
+            <div class="gantt-tooltip-head">
+              <div class="gantt-tooltip-title">${title}</div>
+              <span class="gantt-tooltip-tenure">${tenure}</span>
+            </div>
+            <div class="gantt-tooltip-meta">${role.company}, ${city} &middot; ${period}</div>
+            ${impact ? `<div class="gantt-tooltip-impact">${impact}</div>` : ""}`;
+          tip.classList.add("is-visible");
+        }
+      }
+      positionTip(e.clientX, e.clientY);
+    } else {
+      if (crosshair) crosshair.classList.remove("is-visible");
       if (activeRoleId) {
         activeRoleId = null;
         tip.classList.remove("is-visible");
       }
-      return;
     }
-
-    const roleId = track.dataset.ganttRole;
-    if (roleId !== activeRoleId) {
-      activeRoleId = roleId;
-      const role = ROLES.find((r) => r.id === roleId);
-      if (!role || !window.SharedUI) return;
-      const lang = window.SharedUI.getLang();
-      const title = role.title[lang] || role.title.en;
-      const city = role.city[lang] || role.city.en;
-      const period = role.period[lang] || role.period.en;
-      const impact = role.impact ? (role.impact[lang] || role.impact.en) : "";
-      const tenure = formatTenure(role.startYear, role.endYear, lang);
-
-      tip.innerHTML = `
-        <div class="gantt-tooltip-head">
-          <div class="gantt-tooltip-title">${title}</div>
-          <span class="gantt-tooltip-tenure">${tenure}</span>
-        </div>
-        <div class="gantt-tooltip-meta">${role.company}, ${city} &middot; ${period}</div>
-        ${impact ? `<div class="gantt-tooltip-impact">${impact}</div>` : ""}`;
-      tip.classList.add("is-visible");
-    }
-    positionTip(e.clientX, e.clientY);
   });
 
   container.addEventListener("pointerleave", () => {
+    const crosshair = document.getElementById("bklit-crosshair");
+    if (crosshair) crosshair.classList.remove("is-visible");
     activeRoleId = null;
     tip.classList.remove("is-visible");
   });
@@ -1104,20 +1298,16 @@ document.addEventListener("click", (e) => {
   const rangeBtn = e.target.closest("[data-range]");
   if (rangeBtn) {
     state.range = rangeBtn.dataset.range;
-    renderTrajectory();
+    renderTrajectory(true);
     return;
   }
 
   const roleBtn = e.target.closest("[data-role-toggle]");
   if (roleBtn) {
     const id = roleBtn.dataset.roleToggle;
+    const wasOpen = Boolean(state.expandedRoleId);
     state.expandedRoleId = state.expandedRoleId === id ? "" : id;
-    document.querySelectorAll("[data-role-row]").forEach((row) => {
-      const open = row.dataset.roleRow === state.expandedRoleId;
-      row.classList.toggle("is-expanded", open);
-      const trigger = row.querySelector("[data-role-toggle]");
-      if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    renderRoleDetailDrawer(wasOpen && Boolean(state.expandedRoleId));
     return;
   }
 
@@ -1294,6 +1484,24 @@ window.addEventListener("ft:langchange", refreshHomeDynamicSections);
 window.SharedUI.initSharedUI();
 setupHeaderScrollSpy();
 setupTelemetryInteractions();
+
+/* Animate Career Chart bars on first scroll into view */
+(function setupTrajectoryReveal() {
+  const el = document.getElementById("trajectory-container");
+  if (!el || !("IntersectionObserver" in window)) return;
+  let animated = false;
+  const obs = new IntersectionObserver(
+    (entries) => {
+      if (!animated && entries.some((e) => e.isIntersecting)) {
+        animated = true;
+        renderTrajectory(true);
+        obs.disconnect();
+      }
+    },
+    { threshold: 0.2 }
+  );
+  obs.observe(el);
+})();
 
 /* Animate Capability Ecosystem SVG edges on first scroll into view */
 (function setupEcosystemReveal() {
