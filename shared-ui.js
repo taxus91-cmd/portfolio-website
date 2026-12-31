@@ -81,50 +81,72 @@
       const isMobile = window.innerWidth < 700;
       const palette = getPalette();
       const now = performance.now();
-      const duration = mode === "dissolve" ? 420 : isInitial ? 900 : 760;
+      /* 10% slower overall timing */
+      const duration = mode === "dissolve" ? 465 : isInitial ? 990 : 835;
 
-      /* Dense fine stardust forming the card's silhouette (55% perimeter, 45% interior) */
-      const areaRatio = Math.min(1.55, Math.max(0.55, (rect.width * rect.height) / 90000));
+      /* 10x particle density (color-batched Float32Arrays for locked 60fps) */
+      const areaRatio = Math.min(1.45, Math.max(0.55, (rect.width * rect.height) / 95000));
       const baseCount =
         mode === "dissolve"
-          ? isMobile ? 75 : 150
+          ? isMobile ? 480 : 1450
           : isInitial
-          ? isMobile ? 190 : 420
-          : isMobile ? 140 : 300;
+          ? isMobile ? 1250 : 4200
+          : isMobile ? 950 : 3000;
       const count = Math.round(baseCount * areaRatio);
-
-      const grains = new Array(count);
       const yBias = dir === "up" ? -26 : 26;
 
-      for (let i = 0; i < count; i++) {
-        let u, v;
-        if (Math.random() < 0.55) {
-          /* Crisp perimeter density so the card's silhouette emerges clearly */
-          const side = Math.floor(Math.random() * 4);
-          const jitter = (Math.random() - 0.5) * 0.04;
-          if (side === 0) { u = Math.random(); v = Math.max(0, Math.min(1, jitter)); }
-          else if (side === 1) { u = Math.max(0, Math.min(1, 1 + jitter)); v = Math.random(); }
-          else if (side === 2) { u = Math.random(); v = Math.max(0, Math.min(1, 1 + jitter)); }
-          else { u = Math.max(0, Math.min(1, jitter)); v = Math.random(); }
-        } else {
-          u = Math.random();
-          v = Math.random();
+      /* Store particles grouped into color buckets so ctx.fillStyle switches only 5x/wave */
+      const numColors = palette.length;
+      const perColor = Math.ceil(count / numColors);
+      const buckets = [];
+
+      for (let c = 0; c < numColors; c++) {
+        const n = c === numColors - 1 ? Math.max(0, count - c * perColor) : perColor;
+        const uArr = new Float32Array(n);
+        const vArr = new Float32Array(n);
+        const oxArr = new Float32Array(n);
+        const oyArr = new Float32Array(n);
+        const swirlArr = new Float32Array(n);
+        const delayArr = new Float32Array(n);
+        const sizeArr = new Float32Array(n);
+
+        for (let i = 0; i < n; i++) {
+          let u, v;
+          if (Math.random() < 0.52) {
+            const side = Math.floor(Math.random() * 4);
+            const jitter = (Math.random() - 0.5) * 0.045;
+            if (side === 0) { u = Math.random(); v = Math.max(0, Math.min(1, jitter)); }
+            else if (side === 1) { u = Math.max(0, Math.min(1, 1 + jitter)); v = Math.random(); }
+            else if (side === 2) { u = Math.random(); v = Math.max(0, Math.min(1, 1 + jitter)); }
+            else { u = Math.max(0, Math.min(1, jitter)); v = Math.random(); }
+          } else {
+            u = Math.random();
+            v = Math.random();
+          }
+
+          const angle = Math.random() * Math.PI * 2;
+          const dist = (mode === "dissolve" ? 28 : isInitial ? 58 : 44) + Math.random() * (isInitial ? 68 : 48);
+
+          uArr[i] = u;
+          vArr[i] = v;
+          oxArr[i] = Math.cos(angle) * dist;
+          oyArr[i] = Math.sin(angle) * dist + (mode === "coalesce" ? yBias : -yBias);
+          swirlArr[i] = (Math.random() - 0.5) * 1.15;
+          delayArr[i] = Math.random() * 0.16;
+          sizeArr[i] = Math.random() < 0.78 ? 1.05 : 1.55;
         }
 
-        const angle = Math.random() * Math.PI * 2;
-        const dist = (mode === "dissolve" ? 28 : isInitial ? 58 : 44) + Math.random() * (isInitial ? 64 : 46);
-        const swirl = (Math.random() - 0.5) * 1.1;
-
-        grains[i] = {
-          u,
-          v,
-          ox: Math.cos(angle) * dist,
-          oy: Math.sin(angle) * dist + (mode === "coalesce" ? yBias : -yBias),
-          swirl,
-          delay: Math.random() * 0.16,
-          size: Math.random() < 0.72 ? 1.35 : 2.0,
-          color: palette[Math.floor(Math.random() * palette.length)]
-        };
+        buckets.push({
+          color: palette[c],
+          n,
+          uArr,
+          vArr,
+          oxArr,
+          oyArr,
+          swirlArr,
+          delayArr,
+          sizeArr
+        });
       }
 
       if (mode === "coalesce") {
@@ -139,14 +161,14 @@
         mode,
         start: now,
         duration,
-        grains,
+        buckets,
         cancelled: false
       };
 
       activeElMap.set(el, wave);
       waves.push(wave);
 
-      if (waves.length > 10) {
+      if (waves.length > 6) {
         const dropped = waves.shift();
         if (dropped && dropped.el) {
           dropped.cancelled = true;
@@ -185,6 +207,10 @@
         }
 
         const rect = w.el.getBoundingClientRect();
+        const rLeft = rect.left;
+        const rTop = rect.top;
+        const rW = rect.width;
+        const rH = rect.height;
 
         if (w.mode === "coalesce") {
           /* Element stays hidden during 0..0.40 while particles swarm & merge,
@@ -198,52 +224,63 @@
           }
         }
 
-        const grains = w.grains;
-        for (let i = 0; i < grains.length; i++) {
-          const g = grains[i];
-          const localT = Math.max(0, Math.min(1, (rawT - g.delay) / (1 - g.delay)));
-          if (localT <= 0) continue;
+        /* Wave-level alpha envelope (1 state change per wave instead of 4,000!) */
+        const waveAlpha =
+          w.mode === "coalesce"
+            ? rawT < 0.18
+              ? (rawT / 0.18) * 0.88
+              : rawT < 0.56
+              ? 0.88
+              : (1 - (rawT - 0.56) / 0.44) * 0.88
+            : (1 - rawT) * 0.8;
 
-          const tx = rect.left + g.u * rect.width;
-          const ty = rect.top + g.v * rect.height;
+        if (waveAlpha > 0.015) {
+          ctx.globalAlpha = waveAlpha;
+          const buckets = w.buckets;
 
-          if (w.mode === "coalesce") {
-            /* Converge inward from 0..0.72, then lock into the card & dissolve into solid UI */
-            const moveT = Math.min(1, localT / 0.72);
-            const remain = Math.pow(1 - moveT, 2.6);
-            /* Subtle curved orbital swirl as grains merge */
-            const rot = g.swirl * remain;
-            const cosR = Math.cos(rot);
-            const sinR = Math.sin(rot);
-            const rx = g.ox * cosR - g.oy * sinR;
-            const ry = g.ox * sinR + g.oy * cosR;
+          for (let b = 0; b < buckets.length; b++) {
+            const bk = buckets[b];
+            ctx.fillStyle = bk.color;
+            const n = bk.n;
+            const uArr = bk.uArr;
+            const vArr = bk.vArr;
+            const oxArr = bk.oxArr;
+            const oyArr = bk.oyArr;
+            const swirlArr = bk.swirlArr;
+            const delayArr = bk.delayArr;
+            const sizeArr = bk.sizeArr;
 
-            const x = tx + rx * remain;
-            const y = ty + ry * remain;
+            if (w.mode === "coalesce") {
+              for (let i = 0; i < n; i++) {
+                const d = delayArr[i];
+                const localT = (rawT - d) / (1 - d);
+                if (localT <= 0) continue;
+                const moveT = localT >= 0.72 ? 1 : localT / 0.72;
+                const inv = 1 - moveT;
+                const remain = inv * inv * Math.sqrt(inv);
 
-            /* Brighten as cloud merges (0..0.55), then fade out into the solid card (0.55..1) */
-            const alpha =
-              localT < 0.2
-                ? (localT / 0.2) * 0.9
-                : localT < 0.58
-                ? 0.9
-                : (1 - (localT - 0.58) / 0.42) * 0.9;
-
-            if (alpha <= 0.02) continue;
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = g.color;
-            ctx.fillRect(x, y, g.size, g.size);
-          } else {
-            /* Dissolve-out: card's silhouette scatters outward into stardust */
-            const spread = Math.pow(localT, 0.85);
-            const x = tx + g.ox * spread * 1.15;
-            const y = ty + g.oy * spread * 1.15;
-            const alpha = (1 - localT) * 0.82;
-            if (alpha <= 0.02) continue;
-
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = g.color;
-            ctx.fillRect(x, y, g.size, g.size);
+                const rot = swirlArr[i] * remain;
+                const cosR = Math.cos(rot);
+                const sinR = Math.sin(rot);
+                const ox = oxArr[i];
+                const oy = oyArr[i];
+                const x = rLeft + uArr[i] * rW + (ox * cosR - oy * sinR) * remain;
+                const y = rTop + vArr[i] * rH + (ox * sinR + oy * cosR) * remain;
+                const sz = sizeArr[i];
+                ctx.fillRect(x, y, sz, sz);
+              }
+            } else {
+              for (let i = 0; i < n; i++) {
+                const d = delayArr[i];
+                const localT = (rawT - d) / (1 - d);
+                if (localT <= 0) continue;
+                const spread = Math.pow(localT > 1 ? 1 : localT, 0.85) * 1.15;
+                const x = rLeft + uArr[i] * rW + oxArr[i] * spread;
+                const y = rTop + vArr[i] * rH + oyArr[i] * spread;
+                const sz = sizeArr[i];
+                ctx.fillRect(x, y, sz, sz);
+              }
+            }
           }
         }
 
