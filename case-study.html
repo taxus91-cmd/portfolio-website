@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270101b" />
+  <link rel="stylesheet" href="styles.css?v=20270101f" />
 </head>
 
 <body>
@@ -183,10 +183,13 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20270101b"></script>
-  <script src="case-studies-data.js?v=20270101b"></script>
-  <script src="i18n.js?v=20270101b"></script>
-  <script src="shared-ui.js?v=20270101b"></script>
+  <script src="vendor/anime.min.js?v=20270101e"></script>
+  <script src="projects-data.js?v=20270101e"></script>
+  <script src="case-studies-data.js?v=20270101e"></script>
+  <script src="i18n.js?v=20270101e"></script>
+  <script src="shared-ui.js?v=20270101e"></script>
+  <script src="architecture-scroll.js?v=20270101e"></script>
+  <script src="gear-scroll.js?v=20270101e"></script>
   <script>
     (function () {
       const list = window.CASE_STUDIES_DATA || [];
@@ -198,6 +201,7 @@
       let currentCs = rawCs;
 
       function renderSectionBody(sec, t) {
+        const fmt = (s) => String(s || "").replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
         if (sec.blocks) {
           return `
             <div class="cs-grid-2">
@@ -205,8 +209,8 @@
                 .map(
                   (b) => `
                 <div class="recessed-box cs-subcard">
-                  <div class="cs-subcard-label">${b.label}</div>
-                  <p class="cs-subcard-body">${b.body}</p>
+                  <div class="cs-subcard-label">${fmt(b.label)}</div>
+                  <p class="cs-subcard-body">${fmt(b.body)}</p>
                 </div>`
                 )
                 .join("")}
@@ -385,6 +389,12 @@
           </section>
 
           ${
+            window.ArchitectureScroll && window.ArchitectureScroll.hasData(cs.slug)
+              ? window.ArchitectureScroll.render(cs.slug)
+              : ""
+          }
+
+          ${
             cs.statusMatrix
               ? `
           <!-- DELIVERY & MATURITY STATUS (CREDIBILITY BOUNDARY) -->
@@ -444,25 +454,49 @@
               : ""
           }
 
-          <!-- 10 STRUCTURED CASE STUDY CHAPTERS -->
-          ${cs.sections
-            .map(
-              (sec) => `
-            <section id="${sec.id}" class="section" aria-labelledby="heading-${sec.id}">
-              <div class="surface-card cs-section-card">
-                <div class="cs-chapter-head">
-                  <span class="mono cs-chapter-num">${sec.num}</span>
-                  <div>
-                    <h2 class="cs-chapter-title" id="heading-${sec.id}">${sec.title}</h2>
-                    <p class="cs-chapter-sub">${sec.subtitle}</p>
-                  </div>
-                </div>
-                <p class="cs-chapter-lead">${sec.lead}</p>
-                ${renderSectionBody(sec, t)}
-              </div>
-            </section>`
-            )
-            .join("")}
+          <!-- STRUCTURED CASE STUDY CHAPTERS -->
+          ${
+            window.GearScroll && window.GearScroll.isEnabled(cs.slug)
+              ? `${window.GearScroll.render(cs)}
+                 <div id="cs-plain-sections" class="gear-plain-sections">
+                   ${cs.sections
+                     .map(
+                       (sec) => `
+                     <section id="${sec.id}" class="section" aria-labelledby="heading-${sec.id}">
+                       <div class="surface-card cs-section-card">
+                         <div class="cs-chapter-head">
+                           <span class="mono cs-chapter-num">${sec.num}</span>
+                           <div>
+                             <h2 class="cs-chapter-title" id="heading-${sec.id}">${sec.title}</h2>
+                             <p class="cs-chapter-sub">${sec.subtitle}</p>
+                           </div>
+                         </div>
+                         <p class="cs-chapter-lead">${sec.lead}</p>
+                         ${renderSectionBody(sec, t)}
+                       </div>
+                     </section>`
+                     )
+                     .join("")}
+                 </div>`
+              : cs.sections
+                  .map(
+                    (sec) => `
+                  <section id="${sec.id}" class="section" aria-labelledby="heading-${sec.id}">
+                    <div class="surface-card cs-section-card">
+                      <div class="cs-chapter-head">
+                        <span class="mono cs-chapter-num">${sec.num}</span>
+                        <div>
+                          <h2 class="cs-chapter-title" id="heading-${sec.id}">${sec.title}</h2>
+                          <p class="cs-chapter-sub">${sec.subtitle}</p>
+                        </div>
+                      </div>
+                      <p class="cs-chapter-lead">${sec.lead}</p>
+                      ${renderSectionBody(sec, t)}
+                    </div>
+                  </section>`
+                  )
+                  .join("")
+          }
 
           <!-- BOTTOM CTA -->
           <section id="cs-footer-cta" class="section" aria-label="Next Steps">
@@ -481,6 +515,12 @@
         `;
 
         window.SharedUI.setupScrollAnimations();
+        if (window.ArchitectureScroll && window.ArchitectureScroll.hasData(cs.slug)) {
+          window.ArchitectureScroll.mount(cs.slug);
+        }
+        if (window.GearScroll && window.GearScroll.isEnabled(cs.slug)) {
+          window.GearScroll.mount(cs, renderSectionBody);
+        }
       }
 
       function openLightbox() {
