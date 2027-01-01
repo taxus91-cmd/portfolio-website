@@ -3587,7 +3587,6 @@ button,
   background: linear-gradient(180deg, transparent, rgba(229, 169, 60, 0.55) 25%, rgba(126, 156, 216, 0.55) 75%, transparent);
   filter: blur(0.5px);
   pointer-events: none;
-  transition: opacity 220ms var(--ease-out);
 }
 
 .arch-lock-ring {
@@ -3609,7 +3608,6 @@ button,
   height: 196px;
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 260ms var(--ease-out);
 }
 
 .arch-plate {
@@ -3624,7 +3622,8 @@ button,
   flex-direction: column;
   justify-content: space-between;
   backface-visibility: hidden;
-  transition: opacity 240ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  will-change: transform, opacity;
+  transition: border-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
 }
 
 [data-theme="light"] .arch-plate {

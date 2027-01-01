@@ -259,12 +259,12 @@
       .join("");
 
     const navSteps = [
-      { key: "overview", label: "00", targetP: 0.04 },
-      { key: "assembled", label: "FIT", targetP: 0.25 },
+      { key: "overview", label: "00", targetP: 0.02 },
+      { key: "assembled", label: "FIT", targetP: 0.30 },
       ...data.layers.map((l, i) => ({
         key: `layer-${i}`,
         label: l.num,
-        targetP: 0.38 + i * 0.136
+        targetP: 0.42 + i * 0.125
       }))
     ];
 
@@ -392,87 +392,125 @@
       }
     }
 
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / Math.max(0.0001, edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function bellCurve(center, halfWidth, x) {
+      const d = Math.abs(x - center);
+      if (d >= halfWidth) return 0;
+      const u = 1 - d / halfWidth;
+      /* Smooth cosine-like peak (C1 continuous at center and edges) */
+      return u * u * (3 - 2 * u);
+    }
+
     function applyProgress(p) {
       const clamped = Math.max(0, Math.min(1, p));
-      if (railFill) railFill.style.width = `${(clamped * 100).toFixed(1)}%`;
+      if (railFill) railFill.style.width = `${(clamped * 100).toFixed(2)}%`;
 
       const isMobile = window.innerWidth <= 860;
       const explodedGap = isMobile ? 42 : 66;
       const assembledGap = isMobile ? 10 : 14;
 
-      /* Determine discrete narrative step */
+      /* Layer focus centers across [0.30..0.98] */
+      const centers = [0.42, 0.545, 0.67, 0.795, 0.92];
+      const halfSpan = 0.115;
+
+      /* Continuous narrative step index (matches nearest peak) */
       let stepIdx = 0;
-      if (clamped < 0.16) {
+      if (clamped < 0.18) {
         stepIdx = 0;
-      } else if (clamped < 0.32) {
+      } else if (clamped < 0.34) {
         stepIdx = 1;
       } else {
-        const layerProgress = (clamped - 0.32) / 0.68;
-        stepIdx = 2 + Math.min(4, Math.floor(layerProgress * 5));
+        let best = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < centers.length; i++) {
+          const d = Math.abs(clamped - centers[i]);
+          if (d < bestDist) {
+            bestDist = d;
+            best = i;
+          }
+        }
+        stepIdx = 2 + best;
       }
       updateNarrative(stepIdx);
 
-      /* Phase 0 -> 1: Exploded -> Assembled */
-      if (clamped < 0.32) {
-        /* 0..0.12 stays wide exploded; 0.12..0.30 glides smoothly into locked assembly */
-        const assembleT = clamped <= 0.12 ? 0 : Math.min(1, (clamped - 0.12) / 0.18);
-        const ease = 1 - Math.pow(1 - assembleT, 3);
-        const gap = explodedGap + (assembledGap - explodedGap) * ease;
-        const rotX = 56 - ease * 6;
-        const rotZ = -34 + ease * 4;
+      /* Phase weights (100% continuous, zero cliff edges) */
+      const assembleT = smoothstep(0.06, 0.28, clamped);      /* 0 = exploded, 1 = assembled */
+      const inspectT = smoothstep(0.30, 0.40, clamped);       /* 0 = assembled stack, 1 = layer inspection mode */
 
-        stack.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg)`;
-        if (beam) beam.style.opacity = (1 - ease * 0.85).toFixed(2);
+      /* Camera glides smoothly from wide exploded isometric -> tighter assembled -> open inspection angle */
+      const rotX = lerp(lerp(56, 50, assembleT), 45, inspectT);
+      const rotZ = lerp(lerp(-34, -30, assembleT), -25, inspectT);
+      stack.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
 
-        /* Subtle lock pulse right when stack finishes assembling */
-        const lockPulse = assembleT > 0.82 ? Math.sin(((assembleT - 0.82) / 0.18) * Math.PI) : 0;
-        if (lockRing) {
-          lockRing.style.opacity = (lockPulse * 0.9).toFixed(2);
-          lockRing.style.transform = `translate(-50%, -50%) scale(${(0.85 + lockPulse * 0.35).toFixed(3)})`;
-        }
-
-        plates.forEach((plate, i) => {
-          const offsetIdx = 2 - i; /* Top layer (0) is +2, bottom (4) is -2 */
-          const z = offsetIdx * gap;
-          const fanX = (1 - ease) * (i - 2) * (isMobile ? 4 : 8);
-          plate.style.transform = `translate3d(${fanX.toFixed(1)}px, 0px, ${z.toFixed(1)}px) scale(1)`;
-          plate.style.opacity = "1";
-          plate.classList.remove("is-focused", "is-dimmed");
-        });
-      } else {
-        /* Phase 2: One layer at a time (0.32 -> 1.00) */
-        const activeLayer = stepIdx - 2;
-        if (beam) beam.style.opacity = "0.22";
-        if (lockRing) lockRing.style.opacity = "0";
-
-        /* Slight camera angle shift to showcase the isolated layer clearly */
-        stack.style.transform = `rotateX(46deg) rotateZ(-26deg)`;
-
-        plates.forEach((plate, i) => {
-          const delta = i - activeLayer;
-          if (i === activeLayer) {
-            const liftX = isMobile ? 16 : 36;
-            const liftZ = isMobile ? 34 : 52;
-            plate.style.transform = `translate3d(${liftX}px, 0px, ${liftZ}px) scale(1.06)`;
-            plate.style.opacity = "1";
-            plate.classList.add("is-focused");
-            plate.classList.remove("is-dimmed");
-          } else {
-            /* Part above active rises up; part below drops down, leaving clean space */
-            const dirSign = delta < 0 ? 1 : -1;
-            const z = dirSign * (isMobile ? 44 : 68) - delta * (isMobile ? 18 : 26);
-            plate.style.transform = `translate3d(${isMobile ? -8 : -16}px, 0px, ${z.toFixed(1)}px) scale(0.95)`;
-            plate.style.opacity = "0.18";
-            plate.classList.remove("is-focused");
-            plate.classList.add("is-dimmed");
-          }
-        });
+      if (beam) {
+        const beamOp = lerp(lerp(0.95, 0.18, assembleT), 0.14, inspectT);
+        beam.style.opacity = beamOp.toFixed(3);
       }
+
+      /* Soft lock pulse centered right around assembly completion (p = 0.28) */
+      if (lockRing) {
+        const pulse = bellCurve(0.28, 0.055, clamped);
+        lockRing.style.opacity = (pulse * 0.85).toFixed(3);
+        lockRing.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.18, pulse).toFixed(3)})`;
+      }
+
+      /* Compute continuous active layer center index for smooth parting */
+      const continuousIdx = Math.max(0, Math.min(4, (clamped - centers[0]) / (centers[1] - centers[0])));
+
+      plates.forEach((plate, i) => {
+        /* 1. Base exploded -> assembled pose */
+        const stackOffset = 2 - i; /* 0 (top) = +2, 4 (bottom) = -2 */
+        const baseGap = lerp(explodedGap, assembledGap, assembleT);
+        const baseX = (1 - assembleT) * (i - 2) * (isMobile ? 4 : 8);
+        const baseZ = stackOffset * baseGap;
+
+        /* 2. Continuous inspection pose */
+        const focus = inspectT * bellCurve(centers[i], halfSpan, clamped);
+        /* For the last layer, hold it elevated through p = 1.0 so it doesn't drop right before exiting */
+        const holdLast = i === 4 ? inspectT * smoothstep(centers[4] - 0.05, centers[4], clamped) : 0;
+        const w = Math.max(focus, holdLast);
+
+        const delta = i - continuousIdx;
+        /* Part non-focused plates smoothly above/below the sweeping focus plane */
+        const partSign = Math.tanh(delta * 2.2);
+        const dimZ = partSign * -(isMobile ? 54 : 84) - delta * (isMobile ? 10 : 14);
+        const dimX = isMobile ? -8 : -16;
+
+        const targetFocusX = isMobile ? 16 : 38;
+        const targetFocusZ = isMobile ? 32 : 52;
+
+        const inspectX = lerp(dimX, targetFocusX, w);
+        const inspectZ = lerp(dimZ, targetFocusZ, w);
+        const inspectScale = lerp(0.94, 1.065, w);
+        const inspectOp = lerp(0.18, 1.0, w);
+
+        /* Blend smoothly between base assembled stack and inspection mode */
+        const x = lerp(baseX, inspectX, inspectT);
+        const z = lerp(baseZ, inspectZ, inspectT);
+        const sc = lerp(1.0, inspectScale, inspectT);
+        const op = lerp(1.0, inspectOp, inspectT);
+
+        plate.style.transform = `translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) scale(${sc.toFixed(4)})`;
+        plate.style.opacity = op.toFixed(3);
+        plate.style.zIndex = String(Math.round(10 + w * 20 - Math.abs(delta)));
+
+        const focusedNow = w > 0.55;
+        plate.classList.toggle("is-focused", focusedNow);
+        plate.classList.toggle("is-dimmed", inspectT > 0.5 && w < 0.25);
+      });
     }
 
     if (reduceMotion) {
       section.classList.add("is-reduced-motion");
-      applyProgress(0.04);
+      applyProgress(0.02);
       const onClick = (e) => {
         const btn = e.target.closest("[data-arch-jump]");
         if (!btn) return;
@@ -483,10 +521,11 @@
       return;
     }
 
-    /* Smooth damped scroll-scrub loop (identical feel to animejs.com) */
+    /* Frame-rate-independent exponential smoothing (silky on 60Hz & 120Hz displays) */
     let targetP = 0;
     let smoothP = 0;
     let rafId = 0;
+    let lastTime = 0;
 
     function computeScrollProgress() {
       const rect = section.getBoundingClientRect();
@@ -495,22 +534,33 @@
       return Math.max(0, Math.min(1, scrolled / scrollRange));
     }
 
-    function loop() {
+    function loop(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.max(0.001, Math.min(0.05, (now - lastTime) / 1000));
+      lastTime = now;
+
       const diff = targetP - smoothP;
-      if (Math.abs(diff) < 0.0006) {
+      if (Math.abs(diff) < 0.0003) {
         smoothP = targetP;
         applyProgress(smoothP);
         rafId = 0;
+        lastTime = 0;
         return;
       }
-      smoothP += diff * 0.14;
+
+      /* Exponential damping k = 8.5 gives weighted, cinema-smooth glide */
+      const alpha = 1 - Math.exp(-8.5 * dt);
+      smoothP += diff * alpha;
       applyProgress(smoothP);
       rafId = requestAnimationFrame(loop);
     }
 
     function onScroll() {
       targetP = computeScrollProgress();
-      if (!rafId) rafId = requestAnimationFrame(loop);
+      if (!rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(loop);
+      }
     }
 
     function onClick(e) {
