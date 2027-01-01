@@ -5,8 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" id="theme-color-meta" content="#2e2e2e" />
-  <title>App Explainer — Federico Tassinari</title>
+  <meta name="theme-color" id="theme-color-meta" content="#141518" />
+  <meta property="og:image" content="https://federicotassinari.dev/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>App Explainer: Federico Tassinari</title>
   <meta name="description"
     content="One-page technical and business explainer for an Atlassian Forge app or local automation built by Federico Tassinari." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -25,10 +27,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261231h" />
+  <link rel="stylesheet" href="styles.css?v=20270101b" />
 </head>
 
 <body>
+  <a href="#explainer-main" class="skip-link">Skip to main content</a>
   <!-- Sticky Top Header -->
   <header class="site-header">
     <div class="container header-inner">
@@ -173,17 +176,17 @@
       </div>
 
       <p class="mono" style="margin:1.5rem 0 0;font-size:0.68rem;color:var(--ink-muted);" data-i18n="drawer.footerHint">
-        Sends directly to Federico — no email client required.
+        Sends directly to Federico: no email client required.
       </p>
     </aside>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <script src="projects-data.js?v=20261231h"></script>
-  <script src="case-studies-data.js?v=20261231d"></script>
-  <script src="i18n.js?v=20261231d"></script>
-  <script src="shared-ui.js?v=20261231h"></script>
+  <script src="projects-data.js?v=20270101b"></script>
+  <script src="case-studies-data.js?v=20270101b"></script>
+  <script src="i18n.js?v=20270101b"></script>
+  <script src="shared-ui.js?v=20270101b"></script>
   <script>
     (function () {
       const list = window.PROJECTS_DATA || [];
@@ -204,7 +207,7 @@
         const nextApp = window.SharedUI.localizeProject(rawNext);
         currentApp = app;
 
-        document.title = `${app.name} — ${t("title.appSuffix", "1-Pager Explainer | Federico Tassinari")}`;
+        document.title = `${app.name}: ${t("title.appSuffix", "1-Pager Explainer | Federico Tassinari")}`;
 
         const main = document.getElementById("explainer-main");
         main.innerHTML = `
@@ -256,7 +259,7 @@
 
             <div class="surface-card screenshot-stage">
               <div class="screenshot-frame" id="open-lightbox-trigger" role="button" tabindex="0" aria-label="${t("explainer.zoomBtn", "Zoom Screenshot")}">
-                <img src="${app.screenshot}" alt="${app.name}" />
+                <img src="${app.screenshot}" alt="${app.name}" width="1280" height="820" decoding="async" />
               </div>
               <div class="screenshot-toolbar">
                 <span style="font-size:0.84rem;color:var(--ink-secondary);max-width:74ch;">${app.screenshotCaption}</span>
@@ -276,7 +279,7 @@
 
             <div class="business-case-grid">
               <article class="surface-card biz-card">
-                <h3 style="margin:0;font-size:1.02rem;">${t("explainer.problemTitle", "Operational Friction")}</h3>
+                <h3 style="margin:0;font-size:1.02rem;">${t("explainer.problemTitle", "The Problem")}</h3>
                 <p style="margin:0.5rem 0 0;font-size:0.86rem;color:var(--ink-secondary);">${app.businessCase.problem}</p>
               </article>
 
@@ -338,7 +341,7 @@
 
               <div class="surface-card biz-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
                 <div>
-                  <div class="meta-label">${t("explainer.securityLabel", "Security & Data Residency Posture")}</div>
+                  <div class="meta-label">${t("explainer.securityLabel", "Security & Data Residency")}</div>
                   <h3 style="margin:0.55rem 0 0;font-size:1.05rem;">${t("explainer.securityTitle", "Built for Enterprise Review")}</h3>
                   <p style="margin:0.5rem 0 0;font-size:0.86rem;color:var(--ink-secondary);line-height:1.6;">${app.securityPosture}</p>
                 </div>
@@ -370,7 +373,7 @@
       function openLightbox() {
         const lb = document.getElementById("screenshot-lightbox");
         document.getElementById("lightbox-img").src = currentApp.screenshot;
-        document.getElementById("lightbox-caption").textContent = `${currentApp.name} — ${currentApp.platform}`;
+        document.getElementById("lightbox-caption").textContent = `${currentApp.name}: ${currentApp.platform}`;
         lb.classList.add("is-open");
       }
 

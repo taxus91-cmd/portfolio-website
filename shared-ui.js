@@ -437,7 +437,7 @@
     }
     const meta = document.getElementById("theme-color-meta");
     if (meta) {
-      meta.setAttribute("content", theme === "dark" ? "#2e2e2e" : "#eae7e1");
+      meta.setAttribute("content", theme === "dark" ? "#141518" : "#eae7e1");
     }
   }
 
@@ -480,11 +480,11 @@
 
     const base = [
       { label: `${t("nav.overview")} & ${t("telemetry.heading")}`, type: typeHome, href: "index.html#overview" },
-      { label: `${t("nav.built")} — ${t("catalog.title")}`, type: typeCatalog, href: "built.html" },
-      { label: "Advanced Jira Automation Showcase — Release Readiness Gate Simulator", type: typeCatalog, href: "jira-automation.html" },
+      { label: `${t("nav.built")}: ${t("catalog.title")}`, type: typeCatalog, href: "built.html" },
+      { label: "Advanced Jira Automation Showcase: Release Readiness Gate Simulator", type: typeCatalog, href: "jira-automation.html" },
       { label: t("focus.heading"), type: typeHome, href: "index.html#focus" },
       { label: t("trajectory.heading"), type: typeHome, href: "index.html#trajectory" },
-      { label: `${t("nav.caseStudies")} — ${t("csPage.title")}`, type: typeCatalog, href: "case-studies.html" },
+      { label: `${t("nav.caseStudies")}: ${t("csPage.title")}`, type: typeCatalog, href: "case-studies.html" },
       { label: t("ecosystem.heading"), type: typeHome, href: "index.html#ecosystem-svg" },
       { label: t("assistant.heading"), type: typeHome, href: "index.html#assistant" }
     ];
@@ -492,7 +492,7 @@
     const caseStudies = (window.CASE_STUDIES_DATA || []).map((raw) => {
       const c = localizeCaseStudy(raw);
       return {
-        label: `${c.title} — ${c.platform}`,
+        label: `${c.title}: ${c.platform}`,
         type: typeCaseStudy,
         href: `case-study.html?slug=${encodeURIComponent(c.slug)}`
       };
@@ -501,18 +501,18 @@
     const projects = (window.PROJECTS_DATA || []).map((raw) => {
       const p = localizeProject(raw);
       return {
-        label: `${p.name} — ${p.platform}`,
+        label: `${p.name}: ${p.platform}`,
         type: typePager,
         href: `app.html?slug=${encodeURIComponent(p.slug)}`
       };
     });
 
     const roles = [
-      { label: "Application Manager — Scientific Games, Vienna", type: typeRole, href: "index.html#trajectory" },
-      { label: "Director - Consulting Services — Pivot88, Vienna", type: typeRole, href: "index.html#trajectory" },
-      { label: "Product Owner - Training Suite — Pivot88, Vienna", type: typeRole, href: "index.html#trajectory" },
-      { label: "Lead Instructional Designer — Tricentis GmbH, Vienna", type: typeRole, href: "index.html#trajectory" },
-      { label: "Service Delivery Manager — TCS, Budapest", type: typeRole, href: "index.html#trajectory" }
+      { label: "Application Manager: Scientific Games, Vienna", type: typeRole, href: "index.html#trajectory" },
+      { label: "Director - Consulting Services: Pivot88, Vienna", type: typeRole, href: "index.html#trajectory" },
+      { label: "Product Owner - Training Suite: Pivot88, Vienna", type: typeRole, href: "index.html#trajectory" },
+      { label: "Lead Instructional Designer: Tricentis GmbH, Vienna", type: typeRole, href: "index.html#trajectory" },
+      { label: "Service Delivery Manager: TCS, Budapest", type: typeRole, href: "index.html#trajectory" }
     ];
 
     return [...caseStudies, ...projects, ...base, ...roles];
@@ -555,9 +555,30 @@
     }
   }
 
+  let lastFocusedBeforeOverlay = null;
+
+  function getActiveOverlay() {
+    const ids = ["search-modal", "cv-modal", "screenshot-lightbox", "contact-drawer"];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.classList.contains("is-open")) return el;
+    }
+    return null;
+  }
+
+  function restoreFocusAfterOverlay() {
+    if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
+      try {
+        lastFocusedBeforeOverlay.focus();
+      } catch (_) {}
+    }
+    lastFocusedBeforeOverlay = null;
+  }
+
   function openSearchModal() {
     const modal = document.getElementById("search-modal");
     if (!modal) return;
+    lastFocusedBeforeOverlay = document.activeElement;
     modal.classList.add("is-open");
     searchIndexActive = 0;
     const input = document.getElementById("search-input");
@@ -570,7 +591,10 @@
 
   function closeSearchModal() {
     const modal = document.getElementById("search-modal");
-    if (modal) modal.classList.remove("is-open");
+    if (modal && modal.classList.contains("is-open")) {
+      modal.classList.remove("is-open");
+      restoreFocusAfterOverlay();
+    }
   }
 
   function navigateToHref(href) {
@@ -782,7 +806,7 @@
       payload.append("name", name);
       payload.append("email", email);
       payload.append("message", msg);
-      payload.append("_subject", `[federicotassinari.dev] ${topic} — ${name}`);
+      payload.append("_subject", `[federicotassinari.dev] ${topic}: ${name}`);
       payload.append("_source", window.location.pathname || "/");
 
       const originalBtnText = submitBtn ? submitBtn.textContent : "";
@@ -809,7 +833,7 @@
             box.classList.add("is-success");
             box.style.display = "block";
             box.innerHTML = `<strong>${escapeHtml(t("drawer.sentTitle", "Message sent!"))}</strong><div style="margin-top:0.25rem;color:var(--ink-secondary);">${escapeHtml(
-              t("drawer.sentBody", "Thanks — your message was delivered directly to Federico. Expect a reply at")
+              t("drawer.sentBody", "Thanks: your message was delivered directly to Federico. Expect a reply at")
             )} <strong>${escapeHtml(email)}</strong>.</div>`;
           }
           showToast(t("toast.messageSent", "Message sent successfully"), "success");
@@ -836,7 +860,7 @@
             t("drawer.fallbackBtn", "Email taxus91@gmail.com directly")
           )}</a>`;
         }
-        showToast(t("toast.messageError", "Could not send — please try again"), "error");
+        showToast(t("toast.messageError", "Could not send: please try again"), "error");
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -923,8 +947,11 @@
             }
           }
         }
+        lastFocusedBeforeOverlay = document.activeElement;
         d.classList.add("is-open");
         d.setAttribute("aria-hidden", "false");
+        const focusable = d.querySelector("select, input, textarea, button");
+        if (focusable) setTimeout(() => focusable.focus(), 30);
       }
       return;
     }
@@ -934,6 +961,7 @@
       if (d) {
         d.classList.remove("is-open");
         d.setAttribute("aria-hidden", "true");
+        restoreFocusAfterOverlay();
       }
       return;
     }
@@ -974,12 +1002,34 @@
       openSearchModal();
       return;
     }
+    if (e.key === "Tab") {
+      const overlay = getActiveOverlay();
+      if (overlay) {
+        const focusables = Array.from(
+          overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      return;
+    }
+
     if (e.key === "Escape") {
       closeMobileMenu();
       const drawer = document.getElementById("contact-drawer");
       if (drawer && drawer.classList.contains("is-open")) {
         drawer.classList.remove("is-open");
         drawer.setAttribute("aria-hidden", "true");
+        restoreFocusAfterOverlay();
       }
     }
     if (!isOpen) return;

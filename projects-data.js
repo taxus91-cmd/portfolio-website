@@ -7,7 +7,7 @@ window.PROJECTS_DATA = [
   {
     slug: "jira-guard",
     name: "JiraGuard",
-    shortTitle: "JiraGuard — Governance & Config Manager",
+    shortTitle: "JiraGuard: Governance & Config Manager",
     tagline: "Continuous configuration auditing, custom field intelligence, permission risk analysis, and remediation tracking natively inside Jira Cloud.",
     platform: "Jira Cloud",
     category: "jira",
@@ -17,7 +17,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Replaces manual Jira configuration audits with automated daily scans across projects, permissions, workflows, and custom fields to catch drift and exposure early.",
     chips: ["Atlassian Forge", "React + TypeScript", "Recharts", "Forge KVS"],
-    screenshot: "assets/screenshots/jira-guard.png",
+    screenshot: "assets/screenshots/jira-guard.webp",
     screenshotCaption:
       "JiraGuard Overview dashboard showing overall instance health score, project health distribution, severity breakdown, and configuration insight metrics.",
     telemetry: [
@@ -29,13 +29,13 @@ window.PROJECTS_DATA = [
     businessCase: {
       headline: "Stop configuration drift before it breaks migrations, security, or reporting.",
       problem:
-        "Growing Jira instances accumulate hundreds of duplicate custom fields, overly permissive default schemes, and divergent project workflows—slowing indexing, exposing sensitive projects, and stalling Cloud migrations.",
+        "Growing Jira instances accumulate hundreds of duplicate custom fields, overly permissive default schemes, and divergent project workflows, slowing indexing, exposing sensitive projects, and stalling Cloud migrations.",
       solution:
-        "JiraGuard runs deterministic scans across company-managed and team-managed projects, calculates a transparent governance score, clusters similar custom fields with evidence caveats, and turns findings into tracked exceptions or Jira remediation issues.",
+        "JiraGuard runs automated scans across company-managed and team-managed projects, calculates a transparent governance score, clusters similar custom fields with evidence caveats, and turns findings into tracked exceptions or Jira remediation issues.",
       outcomes: [
         "Replaces ad-hoc spreadsheet audits with repeatable daily or manual governance scans.",
         "Pinpoints anonymous/broad permission grants and missing issue security coverage in seconds.",
-        "Provides defensible remediation effort estimates and full audit trails per finding."
+        "Provides clear remediation effort estimates and full audit trails per finding."
       ]
     },
     howItWorks: [
@@ -52,7 +52,7 @@ window.PROJECTS_DATA = [
       {
         step: "03",
         title: "Score & Cluster Custom Fields",
-        detail: "Scores instance and project health while clustering duplicate/global custom fields without ever blindly recommending unsafe deletions."
+        detail: "Scores instance and project health while clustering duplicate/global custom fields without recommending unsafe deletions."
       },
       {
         step: "04",
@@ -61,7 +61,7 @@ window.PROJECTS_DATA = [
       }
     ],
     modules: [
-      { key: "jiraguard-global-page", type: "jira:globalPage", role: "Full governance workbench for Jira admins & leads" },
+      { key: "jiraguard-global-page", type: "jira:globalPage", role: "Full governance dashboard for Jira admins & leads" },
       { key: "jiraguard-admin-page", type: "jira:adminPage", role: "Instance administration entry point" },
       { key: "scheduled-scan-fn", type: "scheduledTrigger", role: "Automated periodic configuration drift scans" },
       { key: "Forge KVS + Jira REST", type: "storage:app", role: "Stores scan snapshots, policies, exceptions & audit logs" }
@@ -71,7 +71,7 @@ window.PROJECTS_DATA = [
     contactTopic: "Atlassian Program / Application Manager Role",
     i18n: {
       de: {
-        shortTitle: "JiraGuard — Governance & Config Manager",
+        shortTitle: "JiraGuard: Governance & Config Manager",
         tagline: "Kontinuierliche Konfigurations-Audits, Custom-Field-Analyse, Berechtigungs-Risikoprüfung und Remediation-Tracking nativ in Jira Cloud.",
         badge: "JIRA CLOUD · FORGE · 7 MODULE",
         shortDesc: "Ersetzt manuelle Jira-Konfigurations-Audits durch tägliche automatische Scans über Projekte, Berechtigungen, Workflows und Custom Fields.",
@@ -84,7 +84,7 @@ window.PROJECTS_DATA = [
         ],
         businessCase: {
           headline: "Konfigurationsdrift stoppen, bevor Migrationen, Sicherheit oder Reports leiden.",
-          problem: "Wachsende Jira-Instanzen sammeln hunderte doppelte Custom Fields, zu offene Standard-Berechtigungsschemata und abweichende Workflows an – was Indizierung bremst, sensible Projekte gefährdet und Cloud-Migrationen verzögert.",
+          problem: "Wachsende Jira-Instanzen sammeln hunderte doppelte Custom Fields, zu offene Standard-Berechtigungsschemata und abweichende Workflows an, was Indizierung bremst, sensible Projekte gefährdet und Cloud-Migrationen verzögert.",
           solution: "JiraGuard führt deterministische Scans über unternehmens- und teamverwaltete Projekte aus, berechnet einen nachvollziehbaren Governance-Score, gruppiert ähnliche Custom Fields mit Evidenzhinweisen und überführt Befunde in Ausnahmen oder Jira-Tickets.",
           outcomes: [
             "Ersetzt Ad-hoc-Tabellen-Audits durch reproduzierbare tägliche oder manuelle Governance-Scans.",
@@ -99,7 +99,7 @@ window.PROJECTS_DATA = [
           { step: "04", title: "Ausnahmen & Behebung verfolgen", detail: "Speichert Befunde, Kommentare, genehmigte Ausnahmen und verknüpfte Jira-Tickets direkt im Forge Key-Value Store." }
         ],
         modules: [
-          { key: "jiraguard-global-page", type: "jira:globalPage", role: "Vollständige Governance-Workbench für Jira-Admins & Leads" },
+          { key: "jiraguard-global-page", type: "jira:globalPage", role: "Vollständige Governance-Dashboard für Jira-Admins & Leads" },
           { key: "jiraguard-admin-page", type: "jira:adminPage", role: "Einstiegspunkt in der Instanz-Administration" },
           { key: "scheduled-scan-fn", type: "scheduledTrigger", role: "Automatisierte periodische Konfigurations-Scans" },
           { key: "Forge KVS + Jira REST", type: "storage:app", role: "Speichert Scan-Snapshots, Richtlinien, Ausnahmen & Audit-Logs" }
@@ -107,7 +107,7 @@ window.PROJECTS_DATA = [
         securityPosture: "Läuft auf Atlassian Forge (Node.js 22) ohne externe Backend-Server. Nutzt granulare Jira-Berechtigungen und speichert alle Audit-Daten mandantenisoliert in Forge KVS."
       },
       it: {
-        shortTitle: "JiraGuard — Governance & Config Manager",
+        shortTitle: "JiraGuard: Governance & Config Manager",
         tagline: "Audit continui della configurazione, analisi dei Custom Field, verifica dei rischi sui permessi e tracciamento delle correzioni nativamente in Jira Cloud.",
         badge: "JIRA CLOUD · FORGE · 7 MODULI",
         shortDesc: "Sostituisce gli audit manuali di Jira con scansioni giornaliere automatiche su progetti, permessi, workflow e custom field per rilevare drift e rischi.",
@@ -135,7 +135,7 @@ window.PROJECTS_DATA = [
           { step: "04", title: "Tracciamento Eccezioni & Fix", detail: "Salva rilievi, commenti, eccezioni approvate e ticket Jira collegati direttamente nello storage Forge KVS." }
         ],
         modules: [
-          { key: "jiraguard-global-page", type: "jira:globalPage", role: "Workbench completa di governance per admin e lead Jira" },
+          { key: "jiraguard-global-page", type: "jira:globalPage", role: "Dashboard completa di governance per admin e lead Jira" },
           { key: "jiraguard-admin-page", type: "jira:adminPage", role: "Punto di accesso nell'amministrazione istanza" },
           { key: "scheduled-scan-fn", type: "scheduledTrigger", role: "Scansioni periodiche automatiche della configurazione" },
           { key: "Forge KVS + Jira REST", type: "storage:app", role: "Salva snapshot, policy, eccezioni e log di audit" }
@@ -147,7 +147,7 @@ window.PROJECTS_DATA = [
   {
     slug: "scriptrunner-lite",
     name: "ScriptRunner-Lite Showcase",
-    shortTitle: "ScriptRunner-Lite — Zero-Egress Forge Replacement",
+    shortTitle: "ScriptRunner-Lite: Zero-Egress Forge Replacement",
     tagline: "Reproducing 8 core ScriptRunner for Jira capabilities natively on Atlassian Forge with zero external egress.",
     platform: "Jira Cloud",
     category: "jira",
@@ -155,9 +155,9 @@ window.PROJECTS_DATA = [
     badgeClass: "tag-atlassian",
     featuredOnHome: true,
     shortDesc:
-      "Replaces third-party scripting dependencies with native Forge automation across 8 core Jira patterns—reducing repetitive admin toil and external data-egress risk.",
+      "Replaces third-party scripting dependencies with native Forge automation across 8 core Jira patterns, reducing manual admin work and external data-egress risk.",
     chips: ["Atlassian Forge", "UI Modifications", "Workflow Validators", "Encrypted KVS Vault"],
-    screenshot: "assets/screenshots/scriptrunner-lite.png",
+    screenshot: "assets/screenshots/scriptrunner-lite.webp",
     screenshotCaption:
       "ScriptRunner-Lite Admin Control & Status dashboard displaying UIM registration scope and the live 8-module Forge capability inventory.",
     telemetry: [
@@ -169,11 +169,11 @@ window.PROJECTS_DATA = [
     businessCase: {
       headline: "Keep core Jira automation and dynamic field behaviours inside Atlassian's security boundary.",
       problem:
-        "Teams migrating from Jira Data Center often rely heavily on ScriptRunner for dynamic field rules, workflow gates, JQL functions, and event listeners—creating licensing overhead and third-party data-egress reviews.",
+        "Teams migrating from Jira Data Center often rely heavily on ScriptRunner for dynamic field rules, workflow gates, JQL functions, and event listeners, creating licensing overhead and third-party data-egress reviews.",
       solution:
         "ScriptRunner-Lite demonstrates how all 8 core ScriptRunner patterns can be implemented cleanly on native Atlassian Forge primitives, unified through a shared Jira issue entity property and encrypted KVS secret vault.",
       outcomes: [
-        "Zero external servers or third-party webhooks required—all automation executes inside Forge.",
+        "Zero external servers or third-party webhooks required, all automation executes inside Forge.",
         "Combines Jira Expressions (0ms cold start validators) with async triggers and UI Modifications.",
         "Idempotent event handling prevents duplicate escalation comments or infinite update loops."
       ]
@@ -203,7 +203,7 @@ window.PROJECTS_DATA = [
     modules: [
       { key: "high-priority-listener", type: "trigger", role: "Idempotent escalation listener on issue update/create/comment" },
       { key: "bug-field-behaviour", type: "jira:uiModifications", role: "Dynamic required-field rules on Bug screens" },
-      { key: "require-resolution-note", type: "jira:workflowValidator", role: "0ms Jira Expression transition guardrail" },
+      { key: "require-resolution-note", type: "jira:workflowValidator", role: "0ms Jira Expression transition safeguard" },
       { key: "stale-issues-jql", type: "jira:jqlFunction", role: "Enhanced JQL queries over showcase.meta properties" }
     ],
     securityPosture:
@@ -211,10 +211,10 @@ window.PROJECTS_DATA = [
     contactTopic: "ScriptRunner, Backbone Sync & REST APIs",
     i18n: {
       de: {
-        shortTitle: "ScriptRunner-Lite — Zero-Egress Forge-Alternative",
-        tagline: "8 zentrale ScriptRunner-Funktionen nativ auf Atlassian Forge umgesetzt – komplett ohne externen Datenabfluss.",
+        shortTitle: "ScriptRunner-Lite: Zero-Egress Forge-Alternative",
+        tagline: "8 zentrale ScriptRunner-Funktionen nativ auf Atlassian Forge umgesetzt, komplett ohne externen Datenabfluss.",
         badge: "JIRA CLOUD · FORGE · 8 MODULE",
-        shortDesc: "Ersetzt Drittanbieter-Skripting durch native Forge-Automatisierung für 8 Jira-Kernmuster – weniger manueller Admin-Aufwand und kein externer Datenabfluss.",
+        shortDesc: "Ersetzt Drittanbieter-Skripting durch native Forge-Automatisierung für 8 Jira-Kernmuster, weniger manueller Admin-Aufwand und kein externer Datenabfluss.",
         screenshotCaption: "ScriptRunner-Lite Admin-Übersicht mit UIM-Registrierungsbereich und dem Live-Inventar aller 8 Forge-Module.",
         telemetry: [
           { label: "Plattform", value: "Jira Cloud (Admin, Issue Panel & UIM)" },
@@ -224,10 +224,10 @@ window.PROJECTS_DATA = [
         ],
         businessCase: {
           headline: "Zentrale Jira-Automatisierung und dynamische Feldregeln innerhalb von Atlassians Sicherheitsgrenze halten.",
-          problem: "Teams bei der Migration von Jira Data Center hängen oft stark an ScriptRunner für Feldregeln, Workflow-Gates, JQL-Funktionen und Listener – was Lizenzkosten und Drittanbieter-Sicherheitsprüfungen auslöst.",
-          solution: "ScriptRunner-Lite zeigt, wie sich alle 8 Kernmuster sauber auf nativen Atlassian-Forge-Bausteinen umsetzen lassen – verbunden über eine gemeinsame Issue-Entity-Property und einen verschlüsselten KVS-Secret-Vault.",
+          problem: "Teams bei der Migration von Jira Data Center hängen oft stark an ScriptRunner für Feldregeln, Workflow-Gates, JQL-Funktionen und Listener, was Lizenzkosten und Drittanbieter-Sicherheitsprüfungen auslöst.",
+          solution: "ScriptRunner-Lite zeigt, wie sich alle 8 Kernmuster sauber auf nativen Atlassian-Forge-Bausteinen umsetzen lassen, verbunden über eine gemeinsame Issue-Entity-Property und einen verschlüsselten KVS-Secret-Vault.",
           outcomes: [
-            "Keine externen Server oder Drittanbieter-Webhooks nötig – jede Automatisierung läuft in Forge.",
+            "Keine externen Server oder Drittanbieter-Webhooks nötig, jede Automatisierung läuft in Forge.",
             "Kombiniert Jira Expressions (0 ms Kaltstart) mit asynchronen Triggern und UI Modifications.",
             "Idempotente Ereignisverarbeitung verhindert doppelte Eskalationskommentare oder Endlosschleifen."
           ]
@@ -247,7 +247,7 @@ window.PROJECTS_DATA = [
         securityPosture: "100 % native Atlassian-Forge-Ausführung ohne externe Server. API-Zugangsdaten und Playbooks liegen verschlüsselt im @forge/kvs Secret-Speicher."
       },
       it: {
-        shortTitle: "ScriptRunner-Lite — Alternativa Forge Zero-Egress",
+        shortTitle: "ScriptRunner-Lite: Alternativa Forge Zero-Egress",
         tagline: "8 funzionalità chiave di ScriptRunner per Jira riprodotte nativamente su Atlassian Forge con zero egress esterno.",
         badge: "JIRA CLOUD · FORGE · 8 MODULI",
         shortDesc: "Alternativa nativa Forge per 8 pattern chiave di ScriptRunner: Listener, Behaviour, Validator, JQL, Cron e KVS Vault.",
@@ -288,7 +288,7 @@ window.PROJECTS_DATA = [
     slug: "jira-checklist",
     name: "Zero-Egress Issue Checklist",
     shortTitle: "Zero-Egress Issue Checklist (Forge)",
-    tagline: "Live issue checklists, reusable project templates, workflow guardrails, and JQL-indexed dashboard gadgets—100% Runs on Atlassian.",
+    tagline: "Live issue checklists, reusable project templates, workflow safeguards, and JQL-indexed dashboard gadgets, 100% Runs on Atlassian.",
     platform: "Jira Cloud",
     category: "jira",
     badge: "RUNS ON ATLASSIAN · ZERO EGRESS",
@@ -297,7 +297,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Self-contained Jira Cloud checklist suite with live issue panels, project auto-apply templates, mandatory transition validators, and 3 executive dashboard gadgets.",
     chips: ["Runs on Atlassian", "Dashboard Gadgets", "JQL Entity Props", "AST Markdown"],
-    screenshot: "assets/screenshots/jira-checklist.png",
+    screenshot: "assets/screenshots/jira-checklist.webp",
     screenshotCaption:
       "Global Hub dashboard aggregating tracked checklist issues, completion percentage, mandatory open items, status donut breakdown, and assigned items.",
     telemetry: [
@@ -309,7 +309,7 @@ window.PROJECTS_DATA = [
     businessCase: {
       headline: "Enforce Definition of Done and compliance checklists without sending issue data outside Atlassian.",
       problem:
-        "Regulated engineering and IT operations teams need repeatable QA, onboarding, and release checklists on Jira issues—but strict security reviews often block third-party marketplace apps that transmit data externally.",
+        "Regulated engineering and IT operations teams need repeatable QA, onboarding, and release checklists on Jira issues, but strict security reviews often block third-party marketplace apps that transmit data externally.",
       solution:
         "Zero-Egress Issue Checklist omits external permissions completely, storing checklists in Forge KVS, syncing JQL-searchable Jira issue entity properties, and blocking workflow transitions until mandatory items are complete.",
       outcomes: [
@@ -352,7 +352,7 @@ window.PROJECTS_DATA = [
     i18n: {
       de: {
         shortTitle: "Zero-Egress Issue Checklist (Forge)",
-        tagline: "Live-Checklisten in Vorgängen, wiederverwendbare Projektvorlagen, Workflow-Validatoren und JQL-indizierte Dashboard-Gadgets – 100 % Runs on Atlassian.",
+        tagline: "Live-Checklisten in Vorgängen, wiederverwendbare Projektvorlagen, Workflow-Validatoren und JQL-indizierte Dashboard-Gadgets, 100 % Runs on Atlassian.",
         badge: "RUNS ON ATLASSIAN · ZERO EGRESS",
         shortDesc: "Abgeschlossene Jira-Cloud-Checklisten-Suite mit Live-Issue-Panel, automatischen Projektvorlagen, Pflicht-Workflow-Validatoren und 3 Dashboard-Gadgets.",
         screenshotCaption: "Global-Hub-Dashboard mit verfolgten Checklisten-Issues, Abschlussquote, offenen Pflichtpunkten, Status-Donut und zugewiesenen Aufgaben.",
@@ -364,7 +364,7 @@ window.PROJECTS_DATA = [
         ],
         businessCase: {
           headline: "Definition of Done und Compliance-Checklisten durchsetzen, ohne Issue-Daten aus Atlassian zu senden.",
-          problem: "Regulierte Engineering- und IT-Teams brauchen standardisierte QA-, Onboarding- und Release-Checklisten in Jira – strenge Sicherheitsprüfungen blockieren jedoch oft Marketplace-Apps mit externem Datenabfluss.",
+          problem: "Regulierte Engineering- und IT-Teams brauchen standardisierte QA-, Onboarding- und Release-Checklisten in Jira, strenge Sicherheitsprüfungen blockieren jedoch oft Marketplace-Apps mit externem Datenabfluss.",
           solution: "Zero-Egress Issue Checklist verzichtet komplett auf externe Netzwerk-Berechtigungen, speichert Checklisten in Forge KVS, synchronisiert JQL-durchsuchbare Entity-Properties und blockiert Statusübergänge bei offenen Pflichtpunkten.",
           outcomes: [
             "Besteht strenge Security- und Legal-Due-Diligence ohne jeglichen externen Datenverkehr.",
@@ -388,7 +388,7 @@ window.PROJECTS_DATA = [
       },
       it: {
         shortTitle: "Zero-Egress Issue Checklist (Forge)",
-        tagline: "Checklist live nelle issue, template di progetto riutilizzabili, validatori di workflow e gadget JQL — 100% Runs on Atlassian.",
+        tagline: "Checklist live nelle issue, template di progetto riutilizzabili, validatori di workflow e gadget JQL: 100% Runs on Atlassian.",
         badge: "RUNS ON ATLASSIAN · ZERO EGRESS",
         shortDesc: "Suite completa per checklist su Jira Cloud con pannello issue live, applicazione automatica dei template, validatori obbligatori e 3 gadget dashboard.",
         screenshotCaption: "Dashboard Global Hub con issue monitorate, percentuale di completamento, voci obbligatorie aperte, grafico a ciambella e attività assegnate.",
@@ -437,7 +437,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Tracks purchased Atlassian Marketplace apps, license expiry rollovers, 12-month spend forecasts, and Connect-to-Forge migration status with CSV import/export.",
     chips: ["Confluence Cloud", "12-Mo Spend Forecast", "Snapshot Macro", "Daily Cron Trigger"],
-    screenshot: "assets/screenshots/confluence-command-center.png",
+    screenshot: "assets/screenshots/confluence-command-center.webp",
     screenshotCaption:
       "App Command Center overview displaying KPI summaries, 12-month license spend forecast, category distribution, and upcoming Marketplace renewals.",
     telemetry: [
@@ -575,23 +575,23 @@ window.PROJECTS_DATA = [
     badgeClass: "tag-atlassian",
     featuredOnHome: false,
     shortDesc:
-      "Read-only assessment and planning workbench scoring Cloud migration readiness across 8 estate categories with explainable findings, Wave 0–3 runbooks, and executive PDF/CSV exports.",
+      "Read-only assessment and planning dashboard scoring Cloud migration readiness across 8 estate categories with explainable findings, Wave 0–3 runbooks, and executive PDF/CSV exports.",
     chips: ["DC → Cloud Assessment", "Readiness & Confidence", "Wave 0–3 Runbook", "Offline CSV/JSON Import"],
-    screenshot: "assets/screenshots/jira-migration-toolkit.png",
+    screenshot: "assets/screenshots/jira-migration-toolkit.webp",
     screenshotCaption:
       "Overview dashboard displaying distinct Readiness Score (/100), Evidence Coverage (%), Assessment Confidence, severity breakdown, and clickable drill-downs into the 8-category estate inventory.",
     telemetry: [
       { label: "Platform", value: "Jira Cloud Forge App & Standalone Web App" },
       { label: "Runtime & UI", value: "React + TypeScript + Vite · Forge KVS" },
-      { label: "Safety Posture", value: "Strictly Read-Only · Zero Source Writes" },
+      { label: "Safety", value: "Strictly Read-Only · Zero Source Writes" },
       { label: "Scope", value: "8 Estate Categories · Wave 0–3 Runbook" }
     ],
     businessCase: {
       headline: "Replace guesswork and scattered spreadsheets with an explainable, evidence-backed Jira Cloud migration plan.",
       problem:
-        "Enterprise Jira Data Center to Cloud migrations stall when teams lack clear visibility into scripted workflows, Marketplace app gaps, custom field sprawl, and unassessed evidence—leading to risky cutover dates.",
+        "Enterprise Jira Data Center to Cloud migrations stall when teams lack clear visibility into scripted workflows, Marketplace app gaps, custom field sprawl, and unassessed evidence, leading to risky cutover dates.",
       solution:
-        "Jira Cloud Migration Toolkit separates deterministic Readiness Score, Evidence Coverage, and Confidence into transparent metrics, links every risk-register finding to affected inventory items, and organizes remediation into an editable Wave 0–3 runbook with Go/No-Go checklists.",
+        "Jira Cloud Migration Toolkit separates repeatable Readiness Score, Evidence Coverage, and Confidence into transparent metrics, links every risk-register finding to affected inventory items, and organizes remediation into an editable Wave 0–3 runbook with Go/No-Go checklists.",
       outcomes: [
         "Inventories 8 source estate dimensions (Projects, Apps, Workflows, Custom Fields, Schemes, Integrations, Users/Orgs, Attachments).",
         "Recalculates readiness live as owners triage findings, assign waves, and resolve blockers.",
@@ -606,7 +606,7 @@ window.PROJECTS_DATA = [
       },
       {
         step: "02",
-        title: "Deterministic Readiness & Confidence Engine",
+        title: "Repeatable Readiness & Confidence Engine",
         detail: "Evaluates weighted 5-dimension readiness separately from evidence coverage and confidence so missing data never masquerades as a green light."
       },
       {
@@ -621,7 +621,7 @@ window.PROJECTS_DATA = [
       }
     ],
     modules: [
-      { key: "src/shared/readiness.ts", type: "Scoring Engine", role: "Deterministic 5-dimension readiness, coverage & confidence calculations" },
+      { key: "src/shared/readiness.ts", type: "Scoring Engine", role: "Repeatable 5-dimension readiness, coverage & confidence calculations" },
       { key: "src/shared/types.ts", type: "Domain Model", role: "Strongly typed 8-category estate inventory, findings & runbook schema" },
       { key: "src/shared/exportImport.ts", type: "Import / Export", role: "Offline CSV/JSON importer & executive CSV/JSON snapshot builders" },
       { key: "jira:globalPage + adminPage", type: "Atlassian Forge", role: "Packages as a Jira Cloud Forge app with @forge/kvs persistence" }
@@ -635,7 +635,7 @@ window.PROJECTS_DATA = [
         tagline: "Read-only Jira Data Center → Cloud Readiness-Bewertung, nachvollziehbares Risikoregister, 8-Kategorien-Inventar und editierbares Wave-0–3-Runbook.",
         platform: "Jira Data Center → Cloud",
         badge: "JIRA-MIGRATION · FORGE & STANDALONE",
-        shortDesc: "Read-only Bewertungs- und Planungs-Workbench zur Messung der Cloud-Migrationsreife über 8 Kategorien mit erklärbaren Befunden, Wave-0–3-Runbooks und PDF-/CSV-Exporten.",
+        shortDesc: "Read-only Bewertungs- und Planungs-Dashboard zur Messung der Cloud-Migrationsreife über 8 Kategorien mit erklärbaren Befunden, Wave-0–3-Runbooks und PDF-/CSV-Exporten.",
         screenshotCaption: "Übersichts-Dashboard mit getrenntem Readiness Score (/100), Evidence Coverage (%), Konfidenz, Schweregrad-Übersicht und Drill-downs in das 8-Kategorien-Inventar.",
         telemetry: [
           { label: "Plattform", value: "Jira Cloud Forge-App & Standalone-Web-App" },
@@ -672,7 +672,7 @@ window.PROJECTS_DATA = [
         tagline: "Assessment read-only Jira Data Center → Cloud, registro rischi spiegabile, inventario in 8 categorie e runbook di migrazione Wave 0–3 modificabile.",
         platform: "Jira Data Center → Cloud",
         badge: "MIGRAZIONE JIRA · FORGE & STANDALONE",
-        shortDesc: "Workbench read-only di valutazione e pianificazione che misura la prontezza alla migrazione Cloud su 8 categorie con rilievi spiegabili, runbook Wave 0–3 ed export PDF/CSV.",
+        shortDesc: "Dashboard read-only di valutazione e pianificazione che misura la prontezza alla migrazione Cloud su 8 categorie con rilievi spiegabili, runbook Wave 0–3 ed export PDF/CSV.",
         screenshotCaption: "Dashboard Overview con Readiness Score (/100), Copertura Evidenze (%), Confidenza, gravità dei rilievi e drill-down cliccabili nell'inventario a 8 categorie.",
         telemetry: [
           { label: "Piattaforma", value: "App Forge Jira Cloud & Web App Standalone" },
@@ -717,9 +717,9 @@ window.PROJECTS_DATA = [
     badgeClass: "tag-atlassian",
     featuredOnHome: false,
     shortDesc:
-      "Enables unlicensed JSM portal customers to run JQL searches, save/share filters, and build chart dashboards—strictly scoped to their organization's issue security levels.",
+      "Enables unlicensed JSM portal customers to run JQL searches, save/share filters, and build chart dashboards, strictly scoped to their organization's issue security levels.",
     chips: ["JSM Customer Portal", "Scoped JQL Engine", "Custom Dashboards", "View-As & Publishing"],
-    screenshot: "assets/screenshots/jsm-portal-jql.png",
+    screenshot: "assets/screenshots/jsm-portal-jql.webp",
     screenshotCaption:
       "Fullscreen Reporting modal launched from the JSM portal user menu showing Quick Search JQL bar, saved filters, organization view-as selector, and Filter Results table.",
     telemetry: [
@@ -731,7 +731,7 @@ window.PROJECTS_DATA = [
     businessCase: {
       headline: "Give enterprise JSM portal customers real JQL search and dashboard reporting without buying Jira agent licenses.",
       problem:
-        "Portal-only customers in Jira Service Management cannot run JQL, build saved filters, or view multi-chart dashboards—forcing support teams to export spreadsheets manually for every client review.",
+        "Portal-only customers in Jira Service Management cannot run JQL, build saved filters, or view multi-chart dashboards, forcing support teams to export spreadsheets manually for every client review.",
       solution:
         "JSM Portal JQL Search adds a fullscreen Reporting hub to the portal user menu where customers run JQL, save or share filters, and create up to 12-gadget dashboards, while the backend strictly enforces organization-to-security-level isolation.",
       outcomes: [
@@ -777,7 +777,7 @@ window.PROJECTS_DATA = [
         tagline: "Ermöglicht JSM-Portalkunden ohne Jira-Lizenz sichere JQL-Abfragen, gespeicherte Filter und Multi-Gadget-Dashboards direkt im Kundenportal.",
         platform: "Jira Service Management",
         badge: "JSM PORTAL · FORGE · REPORTING",
-        shortDesc: "Ermöglicht unlizenzierten JSM-Portalkunden JQL-Suchen, geteilte Filter und Diagramm-Dashboards – strikt begrenzt auf die Issue-Security-Level ihrer Organisation.",
+        shortDesc: "Ermöglicht unlizenzierten JSM-Portalkunden JQL-Suchen, geteilte Filter und Diagramm-Dashboards, strikt begrenzt auf die Issue-Security-Level ihrer Organisation.",
         screenshotCaption: "Vollbild-Reporting-Modal aus dem JSM-Portal-Benutzermenü mit Quick-Search-JQL-Leiste, gespeicherten Filtern, View-as-Auswahl und Ergebnistabelle.",
         telemetry: [
           { label: "Plattform", value: "JSM Kundenportal & Jira Admin Page" },
@@ -786,8 +786,8 @@ window.PROJECTS_DATA = [
           { label: "Reporting", value: "Bis 12 Gadgets · Tabellen & 6 Diagrammtypen" }
         ],
         businessCase: {
-          headline: "Enterprise-JSM-Portalkunden echtes JQL-Reporting bieten – ganz ohne teure Jira-Agent-Lizenzen.",
-          problem: "Reine Portalkunden in Jira Service Management können weder JQL ausführen noch eigene Filter oder Diagramm-Dashboards bauen – Support-Teams müssen daher ständig manuell Tabellen exportieren.",
+          headline: "Enterprise-JSM-Portalkunden echtes JQL-Reporting bieten, ganz ohne teure Jira-Agent-Lizenzen.",
+          problem: "Reine Portalkunden in Jira Service Management können weder JQL ausführen noch eigene Filter oder Diagramm-Dashboards bauen, Support-Teams müssen daher ständig manuell Tabellen exportieren.",
           solution: "JSM Portal JQL Search ergänzt das Portal-Benutzermenü um ein Vollbild-Reporting-Hub für JQL, gespeicherte Filter und Dashboards (bis 12 Gadgets), während das Backend strikt nach Organisation und Security-Level filtert.",
           outcomes: [
             "Eliminiert manuelle CSV-/Excel-Report-Anfragen von Enterprise-Portalkunden.",
@@ -861,7 +861,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Displays targeted modal popups or bottom-left flags across Jira pages until confirmed, featuring a rich editor, CSV project import (up to 2,000 keys), and read reports.",
     chips: ["Global Background Script", "CSV 2,000 Projects", "Group/User Targeting", "Read Receipts"],
-    screenshot: "assets/screenshots/jira-announcer.png",
+    screenshot: "assets/screenshots/jira-announcer.webp",
     screenshotCaption:
       "Jira Announcer admin console listing active, scheduled, and draft announcements with project/group audience targeting and confirmation counts.",
     telemetry: [
@@ -873,7 +873,7 @@ window.PROJECTS_DATA = [
     businessCase: {
       headline: "Reach Jira users where they actually work during migrations, outages, and security rollouts.",
       problem:
-        "Critical notices about Jira Cloud cutovers, SSO deadlines, or maintenance windows get buried in email and Slack—leading to support spikes and missed compliance steps.",
+        "Critical notices about Jira Cloud cutovers, SSO deadlines, or maintenance windows get buried in email and Slack, leading to support spikes and missed compliance steps.",
       solution:
         "Jira Announcer adapts Announcer for Jira Data Center onto Forge Cloud using a lightweight global background script that evaluates audience, schedule, and acknowledgement state to display popups or flags directly inside Jira.",
       outcomes: [
@@ -918,7 +918,7 @@ window.PROJECTS_DATA = [
         shortTitle: "Jira Announcer (Forge)",
         tagline: "Zielgerichtete In-App-Popups und Flag-Hinweise für Jira-Cloud-Nutzer bis zur Bestätigung oder Wiedervorlage.",
         badge: "JIRA CLOUD · FORGE · PRODUKTION",
-        shortDesc: "Zeigt zielgerichtete Popups oder Flags auf Jira-Seiten bis zur Bestätigung an – mit Rich-Editor, CSV-Projektimport (bis 2.000 Keys) und Lesebestätigungen.",
+        shortDesc: "Zeigt zielgerichtete Popups oder Flags auf Jira-Seiten bis zur Bestätigung an, mit Rich-Editor, CSV-Projektimport (bis 2.000 Keys) und Lesebestätigungen.",
         screenshotCaption: "Jira Announcer Admin-Konsole mit aktiven, geplanten und deaktivierten Ankündigungen samt Zielgruppen-Targeting und Bestätigungszahlen.",
         telemetry: [
           { label: "Plattform", value: "Jira Cloud (Admin, Global Page & Background)" },
@@ -927,7 +927,7 @@ window.PROJECTS_DATA = [
           { label: "Umgebung", value: "In Produktion deployed · Runs on Atlassian" }
         ],
         businessCase: {
-          headline: "Jira-Nutzer genau dort erreichen, wo sie arbeiten – bei Migrationen, Wartungen und Security-Rollouts.",
+          headline: "Jira-Nutzer genau dort erreichen, wo sie arbeiten, bei Migrationen, Wartungen und Security-Rollouts.",
           problem: "Wichtige Hinweise zu Cloud-Cutovers, SSO-Fristen oder Wartungsfenstern gehen in E-Mails und Slack oft unter und führen zu Support-Anfragen.",
           solution: "Jira Announcer portiert das Data-Center-Konzept auf Forge Cloud: Ein leichtgewichtiges Background-Script prüft Zielgruppe, Zeitplan und Bestätigungsstatus und blendet Dialoge oder Flags direkt in Jira ein.",
           outcomes: [
@@ -992,7 +992,7 @@ window.PROJECTS_DATA = [
     slug: "jira-email-attachments",
     name: "Jira Direct Email with Attachments",
     shortTitle: "Direct Email with Attachments (Forge)",
-    tagline: "Send real file attachments directly from Jira Cloud issues and Automation rules via an authenticated SMTP relay—with full ADF audit comments.",
+    tagline: "Send real file attachments directly from Jira Cloud issues and Automation rules via an authenticated SMTP relay, with full ADF audit comments.",
     platform: "Jira Cloud",
     category: "jira",
     badge: "JIRA CLOUD · FORGE · SMTP RELAY",
@@ -1001,7 +1001,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Jira Cloud Forge app and hardened SMTP relay enabling direct outbound emails with real file attachments for client ticketing integrations, plus ADF audit comments.",
     chips: ["Atlassian Forge", "SMTP Relay", "Custom UI Modal", "Webtrigger & Post-Function"],
-    screenshot: "assets/screenshots/jira-email-attachments.png",
+    screenshot: "assets/screenshots/jira-email-attachments.webp",
     screenshotCaption:
       "Send Email with Attachments Custom UI modal on INC-4821 displaying recipient fields, ADF audit comment toggle, 10 MB attachment budget meter, and existing Jira attachments selector.",
     telemetry: [
@@ -1013,7 +1013,7 @@ window.PROJECTS_DATA = [
     businessCase: {
       headline: "Deliver real file attachments to external client ticketing systems without breaking Jira's audit trail.",
       problem:
-        "Jira Cloud's native notifications only include authenticated links to attachments—causing automated client-side ticketing parsers to drop diagnostic logs, invoices, and compliance PDFs that require real MIME file attachments.",
+        "Jira Cloud's native notifications only include authenticated links to attachments, causing automated client-side ticketing parsers to drop diagnostic logs, invoices, and compliance PDFs that require real MIME file attachments.",
       solution:
         "Combines a Jira Cloud Forge app (Custom UI Issue Action, Automation Webtrigger, and Workflow Post-Function) with a hardened Express/Nodemailer SMTP relay that streams Jira attachment binaries as real MIME attachments while logging an ADF audit comment on the issue.",
       outcomes: [
@@ -1035,7 +1035,7 @@ window.PROJECTS_DATA = [
       },
       {
         step: "03",
-        title: "Fetch Binaries & Enforce 10 MB Guardrails",
+        title: "Fetch Binaries & Enforce 10 MB Safeguards",
         detail: "The Forge backend downloads attachment binaries (following 303 CDN redirects), sanitizes filenames, blocks executable extensions, and enforces the 10 MB total payload budget."
       },
       {
@@ -1056,7 +1056,7 @@ window.PROJECTS_DATA = [
     i18n: {
       de: {
         shortTitle: "Direct Email with Attachments (Forge)",
-        tagline: "Echte Dateianhänge direkt aus Jira-Cloud-Vorgängen und Automation-Regeln über ein authentifiziertes SMTP-Relay versenden – inklusive ADF-Audit-Kommentar.",
+        tagline: "Echte Dateianhänge direkt aus Jira-Cloud-Vorgängen und Automation-Regeln über ein authentifiziertes SMTP-Relay versenden, inklusive ADF-Audit-Kommentar.",
         badge: "JIRA CLOUD · FORGE · SMTP-RELAY",
         shortDesc: "Jira-Cloud-Forge-App und gehärtetes SMTP-Relay für direkten E-Mail-Versand mit echten Dateianhängen an externe Client-Ticketing-Systeme samt ADF-Audit-Kommentar.",
         screenshotCaption: "Custom-UI-Modal 'Send Email with Attachments' auf INC-4821 mit Empfängern, ADF-Kommentar-Option, 10-MB-Budgetanzeige und Auswahl bestehender Jira-Anhänge.",
@@ -1068,7 +1068,7 @@ window.PROJECTS_DATA = [
         ],
         businessCase: {
           headline: "Echte Dateianhänge an automatisierte Client-Ticketing-Systeme liefern, ohne den Jira-Audit-Trail zu verlieren.",
-          problem: "Native Jira-Cloud-Benachrichtigungen senden nur geschützte Links statt echter Dateien – automatisierte Ticketing-Systeme auf Kundenseite verwerfen dadurch Logs, Rechnungen und PDFs.",
+          problem: "Native Jira-Cloud-Benachrichtigungen senden nur geschützte Links statt echter Dateien, automatisierte Ticketing-Systeme auf Kundenseite verwerfen dadurch Logs, Rechnungen und PDFs.",
           solution: "Verbindet eine Jira-Cloud-Forge-App (Custom UI Modal, Automation-Webtrigger und Workflow-Post-Function) mit einem gehärteten Express/Nodemailer-SMTP-Relay für echte MIME-Anhänge samt ADF-Audit-Kommentar.",
           outcomes: [
             "Ermöglicht externen Client-Ticketing-Tools die automatische Verarbeitung von Anhängen ohne Jira-Zugangsdaten.",
@@ -1132,7 +1132,7 @@ window.PROJECTS_DATA = [
     slug: "confluence-announcer",
     name: "Confluence Announcer",
     shortTitle: "SG Announcer for Confluence (Forge)",
-    tagline: "Space- and audience-targeted popups and mandatory compliance notices across Confluence Cloud—including guest users.",
+    tagline: "Space- and audience-targeted popups and mandatory compliance notices across Confluence Cloud, including guest users.",
     platform: "Confluence Cloud",
     category: "confluence",
     badge: "CONFLUENCE CLOUD · FORGE · GUEST ACCESS",
@@ -1141,7 +1141,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Confluence Cloud announcer supporting space/group/domain targeting, mandatory non-snoozable popups, CSV space import (up to 2,000 spaces), and guest access.",
     chips: ["Confluence Cloud", "CSV 2,000 Spaces", "Guest / Unlicensed Access", "Mandatory Mode"],
-    screenshot: "assets/screenshots/confluence-announcer.png",
+    screenshot: "assets/screenshots/confluence-announcer.webp",
     screenshotCaption:
       "Confluence Announcer admin dashboard managing mandatory ISO policy popups, space-targeted flags, exclusion groups, and acknowledgement tracking.",
     telemetry: [
@@ -1155,7 +1155,7 @@ window.PROJECTS_DATA = [
       problem:
         "Organizations migrating from Data Center need space-targeted Confluence announcements for compliance acknowledgements, archival schedules, and external guest portals without relying on third-party servers.",
       solution:
-        "Confluence Announcer brings full announcement lifecycle management to Confluence Cloud—supporting CSV space validation (including personal spaces), group & claimed-domain exclusions, custom logos, and unlicensed guest support.",
+        "Confluence Announcer brings full announcement lifecycle management to Confluence Cloud, supporting CSV space validation (including personal spaces), group & claimed-domain exclusions, custom logos, and unlicensed guest support.",
       outcomes: [
         "Enforces mandatory non-snoozable popups for critical ISO/security acknowledgements.",
         "Supports guests (unlicensedAccess) while safely excluding anonymous visitors.",
@@ -1196,7 +1196,7 @@ window.PROJECTS_DATA = [
     i18n: {
       de: {
         shortTitle: "SG Announcer für Confluence (Forge)",
-        tagline: "Bereichs- und zielgruppengenaue Popups sowie verpflichtende Compliance-Hinweise in Confluence Cloud – inklusive Gastzugang.",
+        tagline: "Bereichs- und zielgruppengenaue Popups sowie verpflichtende Compliance-Hinweise in Confluence Cloud, inklusive Gastzugang.",
         badge: "CONFLUENCE CLOUD · FORGE · GASTZUGANG",
         shortDesc: "Confluence-Cloud-Announcer mit Space-/Gruppen-/Domain-Targeting, verpflichtenden Popups ohne Snooze, CSV-Space-Import (bis 2.000 Spaces) und Gast-Unterstützung.",
         screenshotCaption: "Confluence Announcer Admin-Dashboard zur Verwaltung verpflichtender ISO-Richtlinien-Popups, bereichsbezogener Flags und Lesebestätigungen.",
@@ -1208,7 +1208,7 @@ window.PROJECTS_DATA = [
         ],
         businessCase: {
           headline: "Verpflichtende Richtlinien-Bestätigungen und bereichsspezifische Hinweise direkt in Confluence Cloud ausspielen.",
-          problem: "Bei der Migration von Data Center brauchen Unternehmen bereichsbezogene Confluence-Hinweise für Compliance, Archivierungen und Gast-Portale – ohne externe Drittanbieter-Server.",
+          problem: "Bei der Migration von Data Center brauchen Unternehmen bereichsbezogene Confluence-Hinweise für Compliance, Archivierungen und Gast-Portale, ohne externe Drittanbieter-Server.",
           solution: "Confluence Announcer bringt das komplette Lifecycle-Management nach Confluence Cloud: CSV-Validierung (inklusive persönlicher Spaces), Gruppen-/Domain-Ausschlüsse, eigene Logos und Support für unlizenzierte Gäste.",
           outcomes: [
             "Erzwingt verpflichtende Popups ohne Snooze-Option für kritische ISO-/Security-Hinweise.",
@@ -1232,7 +1232,7 @@ window.PROJECTS_DATA = [
       },
       it: {
         shortTitle: "SG Announcer per Confluence (Forge)",
-        tagline: "Popup mirati per spazio e audience e avvisi di conformità obbligatori in Confluence Cloud — inclusi gli utenti guest.",
+        tagline: "Popup mirati per spazio e audience e avvisi di conformità obbligatori in Confluence Cloud: inclusi gli utenti guest.",
         badge: "CONFLUENCE CLOUD · FORGE · ACCESSO GUEST",
         shortDesc: "Announcer per Confluence Cloud con targeting per spazio/gruppo/dominio, popup obbligatori non posticipabili, import CSV fino a 2.000 spazi e supporto guest.",
         screenshotCaption: "Dashboard admin di Confluence Announcer per gestire popup obbligatori su policy ISO, flag per spazio, gruppi esclusi e tracciamento conferme.",
@@ -1272,7 +1272,7 @@ window.PROJECTS_DATA = [
     slug: "job-collector",
     name: "Automated Job Searcher (job-collector)",
     shortTitle: "Automated Job Searcher Pipeline",
-    tagline: "Scheduled daily Hermes cron pipeline scraping LinkedIn, karriere.at, and Indeed into SQLite with deterministic scoring and HTML email digests.",
+    tagline: "Scheduled daily Hermes cron pipeline scraping LinkedIn, karriere.at, and Indeed into SQLite with repeatable scoring and HTML email digests.",
     platform: "Local Automation",
     category: "automation",
     badge: "LOCAL PYTHON · HERMES CRON · ZERO TOKEN COST",
@@ -1281,21 +1281,21 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Daily 19:30 Vienna pipeline scraping LinkedIn, karriere.at, and Indeed, deduplicating into SQLite, scoring with targeting_rules.json, and emailing an HTML table digest.",
     chips: ["Python", "SQLite (jobs.db)", "Hermes Cron", "HTML Email Digest"],
-    screenshot: "assets/screenshots/job-collector.png",
+    screenshot: "assets/screenshots/job-collector.webp",
     screenshotCaption:
       "Daily job-collector digest summary showing scraped volume, SQLite deduplicated baseline across three job boards, and rule-scored matches.",
     telemetry: [
       { label: "Schedule", value: "Daily 19:30 (Europe/Vienna) Hermes Cron" },
       { label: "Sources", value: "LinkedIn · karriere.at · Indeed" },
       { label: "Storage & Scoring", value: "SQLite (jobs.db) · targeting_rules.json" },
-      { label: "Runtime AI Cost", value: "100% Deterministic · 0 LLM Tokens/Run" }
+      { label: "Runtime AI Cost", value: "100% Repeatable · 0 LLM Tokens/Run" }
     ],
     businessCase: {
-      headline: "Never miss a senior Atlassian, Product Owner, or Application Manager role—without manual job-board scrolling.",
+      headline: "Never miss a senior Atlassian, Product Owner, or Application Manager role, without manual job-board scrolling.",
       problem:
         "Checking multiple Austrian and international job boards daily is repetitive, noisy, and full of reposted listings.",
       solution:
-        "job-collector runs on a deterministic daily schedule, collects new postings across three boards, deduplicates against a persistent SQLite baseline, scores fit via JSON rules, and emails one clean HTML summary table.",
+        "job-collector runs on a repeatable daily schedule, collects new postings across three boards, deduplicates against a persistent SQLite baseline, scores fit via JSON rules, and emails one clean HTML summary table.",
       outcomes: [
         "Processes ~190+ listings per run down to only brand-new, high-fit matches.",
         "Runs 100% locally with zero ongoing LLM token costs.",
@@ -1327,11 +1327,11 @@ window.PROJECTS_DATA = [
     modules: [
       { key: "collectors/*", type: "Python Scrapers", role: "Board adapters for LinkedIn, karriere.at & Indeed" },
       { key: "jobs.db", type: "SQLite Store", role: "Persistent deduplication & suggested job history" },
-      { key: "targeting_rules.json", type: "Scoring Config", role: "Deterministic keyword, location & seniority rules" },
+      { key: "targeting_rules.json", type: "Scoring Config", role: "Repeatable keyword, location & seniority rules" },
       { key: "Hermes Cron (19:30)", type: "Scheduler + SMTP", role: "Automated evening execution and HTML email delivery" }
     ],
     securityPosture:
-      "Runs entirely on local infrastructure using environment-isolated SMTP credentials and deterministic Python scripts with zero cloud telemetry.",
+      "Runs entirely on local infrastructure using environment-isolated SMTP credentials and repeatable Python scripts with zero cloud telemetry.",
     contactTopic: "Automation / Scraping Pipeline",
     i18n: {
       de: {
@@ -1348,7 +1348,7 @@ window.PROJECTS_DATA = [
           { label: "Laufzeit-KI-Kosten", value: "100 % Deterministisch · 0 Token/Lauf" }
         ],
         businessCase: {
-          headline: "Keine Senior-Atlassian-, Product-Owner- oder Application-Manager-Stelle verpassen – ohne manuelles Suchen.",
+          headline: "Keine Senior-Atlassian-, Product-Owner- oder Application-Manager-Stelle verpassen, ohne manuelles Suchen.",
           problem: "Tägliches Prüfen mehrerer österreichischer und internationaler Jobportale ist zeitraubend, unübersichtlich und voller wiederholter Anzeigen.",
           solution: "job-collector läuft deterministisch nach Zeitplan, sammelt neue Stellen auf drei Portalen, dedupliziert gegen eine SQLite-Datenbank, bewertet die Passung per JSON-Regeln und sendet eine übersichtliche HTML-Tabelle per E-Mail.",
           outcomes: [
@@ -1423,7 +1423,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Monitors Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler with cross-portal deduplication, FastAPI control studio, and verified tests.",
     chips: ["FastAPI / Python", "5 Austrian Portals", "Cross-Portal Dedupe", "pytest (14/14)"],
-    screenshot: "assets/screenshots/real-estate-scraper.png",
+    screenshot: "assets/screenshots/real-estate-scraper.webp",
     screenshotCaption:
       "Immo Scraper Studio web interface showing live filter controls, portal runner status, and deduplicated Austrian property listings.",
     telemetry: [
@@ -1490,7 +1490,7 @@ window.PROJECTS_DATA = [
           { label: "Zeitplan", value: "Hermes Cron + Manuelle Studio-Oberfläche" }
         ],
         businessCase: {
-          headline: "Echte Immobilienangebote in Österreich über fünf Portale hinweg zuerst entdecken – ohne Duplikat-Rauschen.",
+          headline: "Echte Immobilienangebote in Österreich über fünf Portale hinweg zuerst entdecken, ohne Duplikat-Rauschen.",
           problem: "Österreichische Immobilieninserate werden von Maklern parallel auf fünf Portalen geschaltet, was Preisänderungen schwer erkennbar und manuelle Filterung mühsam macht.",
           solution: "Immo Scraper Studio bündelt alle fünf Portale in einer lokalen FastAPI-Oberfläche mit SQLite-Datenbank, exakter sowie portalübergreifender Deduplizierung, Preis-Tracking und geplanten E-Mail-Digests.",
           outcomes: [
@@ -1554,8 +1554,8 @@ window.PROJECTS_DATA = [
   },
   {
     slug: "mr-badger-website",
-    name: "Mr. Badger — Italian Coffee Expert",
-    shortTitle: "Mr. Badger — Brand & E-Commerce Website",
+    name: "Mr. Badger: Italian Coffee Expert",
+    shortTitle: "Mr. Badger: Brand & E-Commerce Website",
     tagline: "Conversion-focused landing page and online shop for Vienna's Italian coffee brand Mr. Badger, crafted strictly to official brand guidelines.",
     platform: "Web & Brand Design",
     category: "automation",
@@ -1566,7 +1566,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Official brand storefront for Mr. Badger (Vienna) featuring the 4-color guideline palette, Gambarino & Be Vietnam Pro typography, EN/DE language switcher, Account login/register modal, and interactive bundles.",
     chips: ["Brand Guidelines UI", "EN/DE Switcher", "Account Modal & Cart", "GitHub Pages"],
-    screenshot: "assets/screenshots/mr-badger-website.png",
+    screenshot: "assets/screenshots/mr-badger-website.webp",
     screenshotCaption:
       "Mr. Badger hero and navigation bar featuring the EN/DE language switcher, Account modal trigger, Burgundy/Cream/Latte palette, arch-framed espresso photography, and batch availability bar.",
     telemetry: [
@@ -1578,7 +1578,7 @@ window.PROJECTS_DATA = [
     businessCase: {
       headline: "Translate a luxury Italian coffee brand booklet into a high-converting digital storefront.",
       problem:
-        "Early draft templates clashed with Mr. Badger's official Brand Guideline Booklet—using off-brand colors, generic fonts, and inconsistent logo placements that diluted the artisanal Vienna-meets-Italy positioning.",
+        "Early draft templates clashed with Mr. Badger's official Brand Guideline Booklet, using off-brand colors, generic fonts, and inconsistent logo placements that diluted the artisanal Vienna-meets-Italy positioning.",
       solution:
         "Rebuilt the storefront from the ground up using the exact four-color brand palette (Burgundy Brown, Coffee Bean Brown, Cream, Latte), locally bundled Gambarino & Be Vietnam Pro fonts, official SVG logo variants for light/dark surfaces, and a conversion-oriented layout with value-anchored coffee bundles and loyalty Stempelkarte.",
       outcomes: [
@@ -1620,8 +1620,8 @@ window.PROJECTS_DATA = [
     contactTopic: "Automation / Scraping Pipeline",
     i18n: {
       de: {
-        shortTitle: "Mr. Badger — Marken- & Shop-Website",
-        tagline: "Konversionsstarke Landingpage und Online-Shop für die Wiener Kaffee-Marke Mr. Badger – exakt nach dem offiziellen Brand Guideline Booklet umgesetzt.",
+        shortTitle: "Mr. Badger: Marken- & Shop-Website",
+        tagline: "Konversionsstarke Landingpage und Online-Shop für die Wiener Kaffee-Marke Mr. Badger, exakt nach dem offiziellen Brand Guideline Booklet umgesetzt.",
         platform: "Web- & Markendesign",
         badge: "MARKEN-WEBSITE · LIVE AUF GITHUB PAGES",
         shortDesc: "Offizielle Marken-Storefront für Mr. Badger (Wien) mit 4-Farben-Palette, Gambarino- & Be-Vietnam-Pro-Typografie, EN/DE-Sprachumschalter, Account-Login/Registrierung und Genuss-Paketen.",
@@ -1634,7 +1634,7 @@ window.PROJECTS_DATA = [
         ],
         businessCase: {
           headline: "Ein hochwertiges italienisches Kaffee-Markenhandbuch in einen konversionsstarken digitalen Auftritt übersetzen.",
-          problem: "Frühere Entwürfe wichen vom offiziellen Brand Guideline Booklet ab – mit falschen Farben, generischen Schriften und uneinheitlichen Logos, die die Markenidentität verwässerten.",
+          problem: "Frühere Entwürfe wichen vom offiziellen Brand Guideline Booklet ab, mit falschen Farben, generischen Schriften und uneinheitlichen Logos, die die Markenidentität verwässerten.",
           solution: "Kompletter Neuaufbau auf Basis der exakten Vier-Farben-Palette (Burgundy Brown, Coffee Bean Brown, Cream, Latte), lokal eingebundener Gambarino- & Be-Vietnam-Pro-Schriften, offizieller SVG-Logos und konversionsorientierter Genuss-Pakete inklusive Stempelkarte.",
           outcomes: [
             "100 % treu zum offiziellen Mr. Badger Brand Guideline Booklet bei Farben, Typografie, Logos und Keyvisuals.",
@@ -1657,7 +1657,7 @@ window.PROJECTS_DATA = [
         securityPosture: "Reine statische HTML/CSS/JS-Website mit lokal gebündelten Schriften und Assets, ohne Drittanbieter-Tracker und mit erzwungenem HTTPS über GitHub Pages."
       },
       it: {
-        shortTitle: "Mr. Badger — Sito Brand & E-Commerce",
+        shortTitle: "Mr. Badger: Sito Brand & E-Commerce",
         tagline: "Landing page e shop online orientati alla conversione per il brand di caffè italiano a Vienna Mr. Badger, fedele al 100% al Brand Guideline Booklet.",
         platform: "Web & Brand Design",
         badge: "SITO BRAND · LIVE SU GITHUB PAGES",
@@ -1697,9 +1697,9 @@ window.PROJECTS_DATA = [
   },
   {
     slug: "bill-optimizer",
-    name: "Bill Optimizer — Local Bills & Insurance Analyzer",
+    name: "Bill Optimizer: Local Bills & Insurance Analyzer",
     shortTitle: "Bill Optimizer (Bills & Insurance · Local AI)",
-    tagline: "Privacy-first local utility, telecom, and insurance analyzer for Austria, Italy, and Hungary—with a 2-pillar Bills & Insurance UI, dynamic EN/DE/IT/HU switcher, WCAG AA Dark Mode, and native macOS .app launcher.",
+    tagline: "Privacy-first local utility, telecom, and insurance analyzer for Austria, Italy, and Hungary, with a 2-pillar Bills & Insurance UI, dynamic EN/DE/IT/HU switcher, WCAG AA Dark Mode, and native macOS .app launcher.",
     platform: "macOS App · React + FastAPI · Local AI",
     category: "automation",
     badge: "100% LOCAL AI · BILLS & INSURANCE",
@@ -1708,7 +1708,7 @@ window.PROJECTS_DATA = [
     shortDesc:
       "Privacy-first macOS & web app parsing utility, telecom, and insurance bills (Car, Life, House) locally via Docling + Ollama, comparing AT/IT/HU markets with dynamic EN/DE/IT/HU localization and WCAG AA Dark Mode.",
     chips: ["React + FastAPI", "Bills & Insurance", "Docling + Ollama", "macOS .app"],
-    screenshot: "assets/screenshots/bill-optimizer.png",
+    screenshot: "assets/screenshots/bill-optimizer.webp",
     screenshotCaption:
       "Bill Optimizer 2-pillar Bills & Insurance interface in WCAG AA Dark Mode showing the 3-country toggle (Austria, Italy, Hungary), country-reactive language switcher (EN/DE/IT/HU), local Ollama extraction, and Car/Life/House insurance comparison.",
     telemetry: [
@@ -1718,14 +1718,14 @@ window.PROJECTS_DATA = [
       { label: "Markets & i18n", value: "AT, IT & HU · Dynamic EN/DE, EN/IT, EN/HU Switcher" }
     ],
     businessCase: {
-      headline: "Spot overpayments across energy, telecom, and insurance policies without ever uploading IBANs or policy documents to the cloud.",
+      headline: "Spot overpayments across energy, telecom, and insurance policies without uploading IBANs or policy documents to the cloud.",
       problem:
         "Household utility bills and Car/Life/House insurance policies contain highly sensitive personal data (IBANs, addresses, meter IDs, VINs), while commercial comparison portals push 'trap tariffs' with steep Year-2 hikes and vary wildly across Austria, Italy, and Hungary.",
       solution:
         "Bill Optimizer runs 100% locally on Apple Silicon via a one-click signed macOS app launcher (`Bill Optimizer.app`). It parses PDFs and photos using Docling (with `pdfplumber`/`pypdf` fallback) + auto-selected Ollama models under Pydantic v2 schemas, benchmarks Utilities/Telecom (E-Control API & scrapers) plus Car, Life, and House Insurance across AT/IT/HU, and flags Year-2 trap hikes or >€100/yr savings.",
       outcomes: [
-        "Expanded into a unified 2-pillar Bills & Insurance workbench covering Electricity, Gas, Internet, Mobile, and Car/Life/House insurance across AT, IT, and HU.",
-        "Zero cloud uploads—IBANs, addresses, meter IDs, and insurance policies stay 100% local via a one-click macOS desktop app launcher.",
+        "Expanded into a unified 2-pillar Bills & Insurance dashboard covering Electricity, Gas, Internet, Mobile, and Car/Life/House insurance across AT, IT, and HU.",
+        "Zero cloud uploads. IBANs, addresses, meter IDs, and insurance policies stay 100% local via a one-click macOS desktop app launcher.",
         "Country-reactive 4-language UI (EN/DE, EN/IT, EN/HU) with WCAG AA Light/Dark theme, Year-1 vs. Year-2 trap detection, and automated expiry alerts."
       ]
     },
@@ -1758,12 +1758,12 @@ window.PROJECTS_DATA = [
       { key: "Bill Optimizer.app", type: "macOS Launcher", role: "Compiled Mach-O desktop applet (osacompile) auto-starting Ollama + local server" }
     ],
     securityPosture:
-      "100% local execution on Apple Silicon via Docling, pdfplumber/pypdf, and Ollama—launched locally via `Bill Optimizer.app`. Personal bills, insurance policies, IBANs, and meter IDs never leave the user's machine.",
+      "100% local execution on Apple Silicon via Docling, pdfplumber/pypdf, and Ollama, launched locally via `Bill Optimizer.app`. Personal bills, insurance policies, IBANs, and meter IDs never leave the user's machine.",
     contactTopic: "Automation / Scraping Pipeline",
     i18n: {
       de: {
         shortTitle: "Bill Optimizer (Rechnungen & Versicherungen · Lokale KI)",
-        tagline: "Datenschutzfreundlicher lokaler Energie-, Telekom- & Versicherungsprüfer für Österreich, Italien und Ungarn – mit 2-Säulen-UI, EN/DE/IT/HU-Umschalter, WCAG-AA-Dark-Mode und macOS-.app.",
+        tagline: "Datenschutzfreundlicher lokaler Energie-, Telekom- & Versicherungsprüfer für Österreich, Italien und Ungarn, mit 2-Säulen-UI, EN/DE/IT/HU-Umschalter, WCAG-AA-Dark-Mode und macOS-.app.",
         platform: "macOS App · React + FastAPI · Lokale KI",
         badge: "100 % LOKALE KI · RECHNUNGEN & VERSICHERUNGEN",
         shortDesc: "Lokale macOS- & Web-App für Energie-, Telekom- und Versicherungsrechnungen (KFZ, Leben, Haushalt) via Docling + Ollama mit AT/IT/HU-Vergleich, EN/DE/IT/HU und WCAG-AA-Dark-Mode.",
@@ -1780,7 +1780,7 @@ window.PROJECTS_DATA = [
           solution: "Bill Optimizer läuft über den nativen macOS-Launcher (`Bill Optimizer.app`) zu 100 % lokal auf Apple Silicon, extrahiert PDFs/Fotos via Docling + `pdfplumber`/`pypdf`-Fallback + Ollama, vergleicht Tarife & Versicherungen in AT/IT/HU und warnt bei Lockangeboten oder >100 €/Jahr Ersparnis.",
           outcomes: [
             "Ausgebaut zur 2-Säulen-App für Energie, Telekom sowie KFZ-, Lebens- und Haushaltsversicherungen in Österreich, Italien und Ungarn.",
-            "Kein Cloud-Upload – IBANs, Adressen, Zählernummern und Polizzen bleiben zu 100 % lokal per Ein-Klick-macOS-App.",
+            "Kein Cloud-Upload, IBANs, Adressen, Zählernummern und Polizzen bleiben zu 100 % lokal per Ein-Klick-macOS-App.",
             "Länderabhängige 4-Sprachen-UI (EN/DE, EN/IT, EN/HU), WCAG-AA-Light/Dark-Mode, Jahr-1/Jahr-2-Vergleich und Ablauf-Alerts."
           ]
         },
@@ -1800,7 +1800,7 @@ window.PROJECTS_DATA = [
       },
       it: {
         shortTitle: "Bill Optimizer (Bollette & Assicurazioni · AI Locale)",
-        tagline: "Analizzatore locale privacy-first per bollette luce, gas, telecom e assicurazioni (Auto, Vita, Casa) in Austria, Italia e Ungheria — con UI a 2 pilastri, switcher EN/DE/IT/HU, Dark Mode WCAG AA e app macOS nativa.",
+        tagline: "Analizzatore locale privacy-first per bollette luce, gas, telecom e assicurazioni (Auto, Vita, Casa) in Austria, Italia e Ungheria: con UI a 2 pilastri, switcher EN/DE/IT/HU, Dark Mode WCAG AA e app macOS nativa.",
         platform: "App macOS · React + FastAPI · AI Locale",
         badge: "100% AI LOCALE · BOLLETTE & ASSICURAZIONI",
         shortDesc: "App macOS & web 100% locale che analizza bollette e polizze assicurative (Auto, Vita, Casa) via Docling + Ollama con confronto AT/IT/HU, lingue EN/DE/IT/HU e Dark Mode WCAG AA.",

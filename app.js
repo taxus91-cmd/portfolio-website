@@ -27,31 +27,31 @@ const ROLES = [
     endYear: 2026 + 11 / 12,
     bullets: {
       en: [
-        "Enterprise Platform Ownership: Own day-to-day administration and governance for 1,400 Jira users and 1,600 Confluence Cloud users, maintaining high service availability and consistent workflows.",
-        "Automation & System Integrations: Designed and maintained ScriptRunner, Backbone Sync, and mail integrations to eliminate repetitive administrative work, improve cross-system consistency, and reduce manual intervention.",
-        "Cloud Migration Co-Lead: Co-led the enterprise Jira Data Center to Cloud migration across 1,400 users, driving technical due diligence, architectural reviews, and legal/regulatory compliance to de-risk cutover.",
-        "Cost Avoidance & In-House Tooling: Managed an Atlassian licensing footprint of ~$700k–$800k/yr (before savings), avoiding recurring 1,400–1,600-user Marketplace add-on licenses and saving admin hours (~€80k/yr admin cost baseline) by developing targeted in-house apps.",
-        "Sandbox-First Release Discipline: Built and maintained dedicated Jira and Confluence sandbox environments so schema changes, scripts, and upgrades are validated before touching production.",
-        "Security & Incident Resolution: Directed architectural reviews and resolved complex platform defects to protect data integrity, security posture, and operational continuity.",
-        "Stakeholder & Vendor Alignment: Partnered with internal business teams and external vendors to translate operational requirements into maintainable platform solutions."
+        "Administer Jira (1,400 users) and Confluence Cloud (1,600 users) across a ~$700k-$800k/yr Atlassian estate.",
+        "Build and maintain ScriptRunner, Backbone Sync, and mail integrations to cut manual admin work and keep systems in sync.",
+        "Co-led the Jira Data Center to Cloud migration across 1,400 users, covering technical due diligence, architecture reviews, and compliance.",
+        "Avoided paid Marketplace add-ons at the 1,400-1,600 user tier and saved admin hours (~€80k/yr baseline) by building targeted in-house apps.",
+        "Maintain dedicated Jira and Confluence sandboxes so schema changes, scripts, and upgrades are tested before production.",
+        "Run architecture reviews and resolve complex defects to protect security and uptime.",
+        "Work with internal teams and external vendors to turn operational needs into maintainable platform changes."
       ],
       de: [
-        "Enterprise-Plattform-Verantwortung: Betrieb und Governance für 1.400 Jira-Nutzer und 1.600 Confluence-Cloud-Nutzer zur Sicherstellung hoher Verfügbarkeit und einheitlicher Workflows.",
-        "Automatisierung & Systemintegrationen: Konzeption und Betrieb von ScriptRunner-, Backbone-Sync- und Mail-Integrationen zur Reduzierung repetitiver Admin-Arbeit, höherer Konsistenz und weniger manuellen Eingriffen.",
-        "Cloud Migration Co-Lead: Co-Leitung der Enterprise-Migration von Jira Data Center in die Cloud für 1.400 Nutzer inklusive technischer Due Diligence, Architektur-Reviews und Compliance.",
-        "Lizenz- & Zeitersparnis durch Eigenentwicklungen: Verwaltung eines Atlassian-Lizenzvolumens von ~$700k–$800k/Jahr (vor Einsparungen); wiederkehrende Marketplace-Add-on-Lizenzen im 1.400–1.600-Nutzer-Tier vermieden und Admin-Stunden eingespart (~80.000 €/Jahr Admin-Kostenbasis) durch gezielte In-House-Apps.",
-        "Sandbox-First-Releases: Aufbau und Pflege dedizierter Jira- und Confluence-Sandboxes, damit Schemaänderungen, Skripte und Upgrades vor Produktion abgesichert werden.",
-        "Sicherheit & Störungsbehebung: Leitung von Architektur-Reviews und Behebung komplexer Störungen zum Schutz von Datenintegrität, Sicherheit und Betriebskontinuität.",
-        "Stakeholder- & Vendor-Steuerung: Abstimmung mit Fachabteilungen und externen Partnern, um Geschäftsanforderungen in wartbare Plattformlösungen zu übersetzen."
+        "Verwalte Jira (1.400 Nutzer) und Confluence Cloud (1.600 Nutzer) mit einem Atlassian-Lizenzvolumen von ~$700k-$800k/Jahr.",
+        "Entwickle und betreue ScriptRunner-, Backbone-Sync- und Mail-Integrationen für weniger manuelle Admin-Arbeit und saubere Daten.",
+        "Co-Leitung der Migration von Jira Data Center zu Cloud für 1.400 Nutzer inklusive technischer Prüfung, Architektur-Reviews und Compliance.",
+        "Sparte wiederkehrende Marketplace-Lizenzen im 1.400-1.600er Tier sowie Admin-Stunden (~80.000 €/Jahr Basis) durch eigene In-House-Apps.",
+        "Pflege eigene Jira- und Confluence-Sandboxes, damit Änderungen, Skripte und Upgrades vor Produktion getestet werden.",
+        "Leite Architektur-Reviews und behebe komplexe Störungen für hohe Betriebssicherheit.",
+        "Arbeite mit internen Teams und externen Partnern an wartbaren Plattformlösungen."
       ],
       it: [
-        "Ownership della Piattaforma Enterprise: Gestione e governance per 1.400 utenti Jira e 1.600 utenti Confluence Cloud, garantendo alta disponibilità e coerenza dei workflow.",
-        "Automazione & Integrazioni di Sistema: Progettazione e manutenzione di integrazioni ScriptRunner, Backbone Sync ed email per eliminare attività amministrative ripetitive, aumentare la coerenza e ridurre gli interventi manuali.",
-        "Co-Lead Migrazione Cloud: Co-guida della migrazione enterprise da Jira Data Center a Cloud per 1.400 utenti, curando due diligence tecnica, review architetturali e conformità normativa.",
-        "Risparmio Licenze & Sviluppo In-House: Gestione di un portafoglio licenze Atlassian di ~$700k–$800k/anno (prima dei risparmi), evitando licenze Marketplace ricorrenti nella fascia 1.400–1.600 utenti e riducendo le ore amministrative (~80k €/anno di costo admin) tramite app sviluppate internamente.",
-        "Disciplina Sandbox-First: Configurazione e manutenzione di sandbox dedicate Jira e Confluence per validare modifiche, script e aggiornamenti prima della produzione.",
-        "Sicurezza & Risoluzione Incidenti: Guida di review architetturali e risoluzione di difetti complessi a tutela di sicurezza, integrità dei dati e continuità operativa.",
-        "Allineamento Stakeholder & Fornitori: Collaborazione con team interni e vendor esterni per tradurre esigenze di business in soluzioni di piattaforma sostenibili."
+        "Amministro Jira (1.400 utenti) e Confluence Cloud (1.600 utenti) su un portafoglio licenze di ~$700k-$800k/anno.",
+        "Sviluppo e gestisco integrazioni ScriptRunner, Backbone Sync ed email per ridurre il lavoro manuale e mantenere i sistemi allineati.",
+        "Co-guidato la migrazione da Jira Data Center a Cloud per 1.400 utenti, gestendo due diligence tecnica, review architetturali e conformità.",
+        "Evitato licenze Marketplace ricorrenti nella fascia 1.400-1.600 utenti e ridotto le ore admin (~80k €/anno base) creando app interne mirate.",
+        "Gestisco sandbox dedicate Jira e Confluence per testare modifiche, script e aggiornamenti prima della produzione.",
+        "Guido review architetturali e risolvo difetti complessi per proteggere sicurezza e continuità.",
+        "Collaboro con team interni e fornitori esterni per trasformare esigenze operative in soluzioni stabili."
       ]
     }
   },
@@ -75,22 +75,22 @@ const ROLES = [
     endYear: 2025 + 7 / 12,
     bullets: {
       en: [
-        "KPI & P&L Performance: Managed a $1M annual division budget across 16 staff members while consistently exceeding targets (>97% CSAT, >80% billability, >95% client retention, 50% YoY upsell).",
-        "Division Leadership & Agile Transition: Led the Agile transformation of the Consulting Division, introducing standardized delivery frameworks and onboarding curricula to improve consistency across client engagements.",
-        "Go-to-Market & Account Expansion: Directed pre- and post-sales strategies for enterprise accounts, accelerating platform adoption and driving 50% year-over-year upsell growth.",
-        "Team Scaling & Capability Building: Led hiring, onboarding, and performance evaluations across the 16-person division to expand delivery capacity without sacrificing CSAT."
+        "Managed a $1M annual division budget and 16 staff while hitting >97% CSAT, >80% billability, >95% retention, and 50% YoY upsell.",
+        "Led the Agile transition for the Consulting Division, introducing standard delivery workflows and client onboarding tracks.",
+        "Directed pre- and post-sales work for enterprise accounts, growing platform adoption and upsells by 50% year over year.",
+        "Handled hiring, onboarding, and performance reviews across the 16-person team to scale delivery capacity."
       ],
       de: [
-        "KPI- & Budgetverantwortung: Steuerung eines $1M-Jahresbudgets für 16 Mitarbeitende bei konstanter Zielübererfüllung (>97 % CSAT, >80 % Auslastung, >95 % Kundenbindung, 50 % YoY-Upsell).",
-        "Bereichsleitung & Agile Transformation: Leitung der agilen Transformation der Consulting-Division mit standardisierten Delivery-Frameworks und Onboarding-Curricula für konsistentere Kundenprojekte.",
-        "Go-to-Market & Account-Wachstum: Steuerung von Pre- und Post-Sales-Strategien für Enterprise-Kunden zur Steigerung der Plattform-Adoption und 50 % jährlichem Upsell-Wachstum.",
-        "Teamaufbau & Skalierung: Recruiting, Einarbeitung und Leistungsbewertung im 16-köpfigen Team zum Ausbau der Delivery-Kapazität bei gleichbleibend hohem CSAT."
+        "Steuerte ein Jahresbudget von $1M für 16 Mitarbeitende mit >97 % CSAT, >80 % Auslastung, >95 % Kundenbindung und 50 % YoY-Upsell.",
+        "Leitete die agile Umstellung der Consulting-Division mit einheitlichen Delivery-Prozessen und Onboarding-Programmen.",
+        "Verantwortete Pre- und Post-Sales für Enterprise-Kunden und steigerte das jährliche Upsell-Wachstum auf 50 %.",
+        "Übernahm Recruiting, Einarbeitung und Leistungsbewertung im 16-köpfigen Team."
       ],
       it: [
-        "KPI & Performance Finanziaria: Gestione di un budget annuo di $1M su 16 risorse superando costantemente i target (>97% CSAT, >80% billability, >95% retention, +50% upsell YoY).",
-        "Leadership & Trasformazione Agile: Guida della trasformazione Agile della divisione Consulting, introducendo framework operativi standard e percorsi di onboarding per migliorare la coerenza di delivery.",
-        "Go-to-Market & Espansione Account: Direzione delle strategie pre e post-vendita su clienti enterprise, accelerando l'adozione della piattaforma e generando +50% di crescita upsell annua.",
-        "Crescita del Team: Selezione, onboarding e valutazioni di performance su 16 risorse per scalare la capacità di delivery mantenendo alta la soddisfazione cliente."
+        "Gestito un budget annuo di $1M e 16 risorse con >97% CSAT, >80% billability, >95% retention e +50% upsell YoY.",
+        "Guidato la transizione Agile della divisione Consulting, introducendo flussi standard e percorsi di onboarding.",
+        "Diretto le attività pre e post-vendita sugli account enterprise, portando la crescita upsell al 50% annuo.",
+        "Gestito assunzioni, onboarding e valutazioni di performance su 16 persone per scalare la delivery."
       ]
     }
   },
@@ -114,19 +114,19 @@ const ROLES = [
     endYear: 2023 + 2 / 12,
     bullets: {
       en: [
-        "Product Strategy & Delivery: Owned the Training Suite roadmap and Jira backlog, coordinating cross-functional releases and client UAT to deliver validated features on schedule.",
-        "Enterprise Requirements & Scoping: Led scoping workshops with enterprise clients as primary product SME, reducing rework by aligning acceptance criteria before engineering began.",
-        "User Enablement & Adoption: Created structured multimedia onboarding and technical documentation to shorten ramp-up time for new platform users."
+        "Owned the Training Suite roadmap and Jira backlog, coordinating feature releases and client UAT.",
+        "Ran enterprise scoping sessions as primary product SME to align acceptance criteria before engineering started.",
+        "Produced multimedia onboarding and technical docs to shorten ramp-up time for new users."
       ],
       de: [
-        "Produktstrategie & Delivery: Verantwortung für Roadmap und Jira-Backlog der Training Suite inklusive bereichsübergreifender Releases und Kunden-UAT.",
-        "Enterprise-Scoping: Leitung von Anforderungs-Workshops als zentraler Product SME, um Akzeptanzkriterien vor Entwicklungsstart abzusichern und Nacharbeit zu reduzieren.",
-        "User-Enablement & Adoption: Erstellung multimedialer Onboarding-Formate und technischer Dokumentationen zur schnelleren Einarbeitung neuer Nutzer."
+        "Verantwortete Roadmap und Jira-Backlog der Training Suite inklusive Releases und Kunden-UAT.",
+        "Leitete Scoping-Workshops für Enterprise-Kunden als zentraler Product SME, um Anforderungen vorab abzusichern.",
+        "Erstellte multimediale Onboarding-Materialien und technische Dokumentationen für neue Nutzer."
       ],
       it: [
-        "Strategia di Prodotto & Delivery: Ownership della roadmap Training Suite e del backlog Jira, coordinando rilasci cross-funzionali e UAT clienti.",
-        "Scoping & Requisiti Enterprise: Conduzione di workshop di scoping come Product SME principale per allineare criteri di accettazione prima dello sviluppo e ridurre le rilavorazioni.",
-        "Abilitazione & Adozione Utenti: Creazione di percorsi di onboarding multimediali e documentazione tecnica per accelerare l'avviamento dei nuovi utenti."
+        "Gestito la roadmap Training Suite e il backlog Jira, coordinando i rilasci e l'UAT clienti.",
+        "Condotto sessioni di scoping per clienti enterprise come Product SME principale prima dello sviluppo.",
+        "Creato materiali multimediali di onboarding e documentazione tecnica per accelerare l'avviamento."
       ]
     }
   },
@@ -150,19 +150,19 @@ const ROLES = [
     endYear: 2022 + 5 / 12,
     bullets: {
       en: [
-        "Global Agile Delivery: Served as Scrum Master and Product Owner across distributed development teams in EMEA, APAC, and AMS, improving cross-regional delivery cadence.",
-        "LMS Platform Ownership: Administered platform architecture for CSOD and Teachable and co-led global LMS vendor selection to consolidate enterprise learning operations.",
-        "Organizational Enablement: Designed blended learning frameworks and enterprise curricula supporting company-wide Agile transitions."
+        "Served as Scrum Master and Product Owner for development teams across EMEA, APAC, and AMS.",
+        "Administered CSOD and Teachable LMS platforms and co-led global LMS vendor selection.",
+        "Built blended learning programs supporting company-wide Agile transitions."
       ],
       de: [
-        "Globale Agile-Delivery: Scrum Master und Product Owner für verteilte Entwicklungsteams in EMEA, APAC und AMS zur Verbesserung der globalen Lieferkadenz.",
-        "LMS-Plattform-Verantwortung: Architektur und Administration für CSOD und Teachable sowie Co-Leitung der globalen LMS-Auswahl zur Konsolidierung der Lernplattform.",
-        "Organisations-Enablement: Entwicklung von Blended-Learning-Frameworks und Curricula zur Unterstützung unternehmensweiter Agile-Transformationen."
+        "Arbeitete als Scrum Master und Product Owner für Entwicklungsteams in EMEA, APAC und AMS.",
+        "Verwaltete die LMS-Plattformen CSOD und Teachable und co-leitete die globale LMS-Auswahl.",
+        "Entwickelte Blended-Learning-Programme für unternehmensweite Agile-Umstellungen."
       ],
       it: [
-        "Delivery Agile Globale: Scrum Master e Product Owner per team distribuiti in EMEA, APAC e AMS, migliorando il ritmo di consegna tra le regioni.",
-        "Ownership Piattaforme LMS: Gestione architetturale e amministrativa per CSOD e Teachable e co-guida della selezione LMS globale per consolidare la formazione aziendale.",
-        "Abilitazione Organizzativa: Progettazione di framework blended learning e percorsi formativi a supporto della transizione Agile aziendale."
+        "Operato come Scrum Master e Product Owner per team distribuiti in EMEA, APAC e AMS.",
+        "Amministrato le piattaforme LMS CSOD e Teachable e co-guidato la selezione LMS globale.",
+        "Progettato programmi blended learning a supporto della transizione Agile aziendale."
       ]
     }
   },
@@ -186,19 +186,19 @@ const ROLES = [
     endYear: 2018 + 2 / 12,
     bullets: {
       en: [
-        "Multi-Site SLA & Quality Ownership: Oversaw training, quality standards, workforce scheduling, and SLA compliance across two European delivery locations.",
-        "50-Person Org Leadership: Directed a 50-person multicultural organization, coaching team leads and restructuring workflows to improve regional productivity.",
-        "Incident, Outage & Change Management: Led crisis, outage, and change management protocols to stabilize service continuity and reduce operational disruption."
+        "Oversaw training, quality, scheduling, and SLA compliance across two European delivery hubs.",
+        "Led a 50-person multicultural team, coaching team leads and streamlining daily operations.",
+        "Managed crisis, outage, and change protocols to keep service disruptions low."
       ],
       de: [
-        "Standortübergreifende SLA- & Qualitätsverantwortung: Steuerung von Training, Qualitätsstandards, Einsatzplanung und SLA-Einhaltung an zwei europäischen Standorten.",
-        "Führung einer 50-köpfigen Organisation: Leitung eines multikulturellen Teams, Coaching von Teamleads und Prozessoptimierung zur Steigerung der regionalen Produktivität.",
-        "Incident-, Ausfall- & Change-Management: Leitung von Krisen-, Ausfall- und Change-Protokollen zur Sicherung der Betriebsstabilität und Reduzierung von Unterbrechungen."
+        "Verantwortete Training, Qualität, Einsatzplanung und SLA-Einhaltung an zwei europäischen Standorten.",
+        "Leitete eine 50-köpfige multikulturelle Organisation, coachte Teamleads und optimierte Abläufe.",
+        "Steuerte Krisen-, Ausfall- und Change-Protokolle zur Reduzierung von Betriebsunterbrechungen."
       ],
       it: [
-        "SLA & Qualità Multi-Sede: Supervisione di formazione, standard qualitativi, pianificazione turni e conformità SLA su due sedi europee.",
-        "Leadership su 50 Persone: Direzione di un'organizzazione multiculturale di 50 risorse, coaching dei team lead e ottimizzazione dei flussi per aumentare la produttività regionale.",
-        "Incident, Outage & Change Management: Guida dei protocolli di crisi, disservizio e change management per stabilizzare la continuità di servizio e ridurre i blocchi operativi."
+        "Supervisionato formazione, qualità, turni e SLA su due sedi europee.",
+        "Guidato un team multiculturale di 50 persone, formando i team lead e migliorando i flussi operativi.",
+        "Gestito protocolli di crisi, disservizio e change management per ridurre i blocchi di servizio."
       ]
     }
   }
@@ -539,7 +539,7 @@ function renderFeaturedAtlassianApps() {
       <a href="app.html?slug=${encodeURIComponent(p.slug)}" class="surface-card project-card project-card-link">
         <div>
           <div class="card-thumb">
-            <img src="${p.screenshot}" alt="${p.name}" loading="lazy" />
+            <img src="${p.screenshot}" alt="${p.name}" width="1280" height="820" loading="lazy" decoding="async" />
           </div>
           <h4 class="project-title">${p.shortTitle}</h4>
           <p class="project-desc">${p.shortDesc}</p>
@@ -1003,7 +1003,9 @@ window.renderEcosystem = renderEcosystem;
     if (!g) return;
     draggingId = g.dataset.nodeId;
     state.selectedNodeId = draggingId;
-    g.setPointerCapture(e.pointerId);
+    try {
+      svg.setPointerCapture(e.pointerId);
+    } catch (_) {}
     renderEcosystem();
   });
 
@@ -1018,9 +1020,12 @@ window.renderEcosystem = renderEcosystem;
     }
   });
 
-  svg.addEventListener("pointerup", () => {
+  const endDrag = () => {
     draggingId = null;
-  });
+  };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+  svg.addEventListener("lostpointercapture", endDrag);
 })();
 
 /* =========================================================================
@@ -1090,34 +1095,34 @@ function renderPropertyPreview() {
    ========================================================================= */
 const CV_ANSWERS = {
   migration: {
-    en: "At Scientific Games in Vienna (August 2025 – Current), Federico manages enterprise Jira (1,400 users) and Confluence Cloud (1,600 users) across a ~$700k–$800k/yr Atlassian licensing footprint after co-leading the Jira Data Center → Cloud migration (technical due diligence, architectural reviews, and compliance). He also built 9 Atlassian Forge apps & toolkits to avoid recurring Marketplace add-on spend and cut repetitive admin toil.",
-    de: "Bei Scientific Games in Wien (August 2025 – Aktuell) betreut Federico Enterprise Jira (1.400 Nutzer) und Confluence Cloud (1.600 Nutzer) bei einem Atlassian-Lizenzvolumen von ~$700k–$800k/Jahr nach der Co-Leitung der Jira-DC-zu-Cloud-Migration. Zudem hat er 9 Atlassian-Forge-Apps & Toolkits entwickelt, um Marketplace-Lizenzkosten und manuellen Admin-Aufwand zu reduzieren.",
-    it: "In Scientific Games a Vienna (Agosto 2025 – Attuale), Federico gestisce Jira (1.400 utenti) e Confluence Cloud (1.600 utenti) su un portafoglio licenze Atlassian di ~$700k–$800k/anno dopo aver co-guidato la migrazione da Jira Data Center a Cloud. Ha inoltre sviluppato 9 app e toolkit Forge per evitare costi di licenze Marketplace e ridurre il carico amministrativo."
+    en: "At Scientific Games in Vienna (Aug 2025 - Current), Federico manages Jira (1,400 users) and Confluence Cloud (1,600 users) across a ~$700k-$800k/yr estate. He co-led the Jira Data Center to Cloud migration and built 9 Atlassian Forge apps to cut Marketplace spend and manual admin work.",
+    de: "Bei Scientific Games in Wien (Aug 2025 - Aktuell) verwaltet Federico Jira (1.400 Nutzer) und Confluence Cloud (1.600 Nutzer) bei ~$700k-$800k/Jahr Lizenzvolumen. Er co-leitete die Jira-DC-zu-Cloud-Migration und baute 9 Atlassian-Forge-Apps.",
+    it: "In Scientific Games a Vienna (Ago 2025 - Attuale), Federico gestisce Jira (1.400 utenti) e Confluence Cloud (1.600 utenti) su un portafoglio di ~$700k-$800k/anno. Ha co-guidato la migrazione a Cloud e sviluppato 9 app Forge."
   },
   pivot: {
-    en: "As Director - Consulting Services (Contractor) at Pivot88 in Vienna (March 2023 – August 2025), Federico led the Agile transformation for the Consulting Division and managed a $1M annual budget across 16 staff with >97% CSAT, >80% billability, >95% retention, and 50% YoY upsell.",
-    de: "Als Director - Consulting Services (Contractor) bei Pivot88 in Wien (März 2023 – August 2025) leitete Federico die agile Transformation der Consulting-Division und verantwortete ein Jahresbudget von $1M für 16 Mitarbeitende mit >97 % CSAT, >80 % Billability, >95 % Kundenbindung und 50 % YoY-Upsell.",
-    it: "Come Director - Consulting Services (Contractor) in Pivot88 a Vienna (Marzo 2023 – Agosto 2025), Federico ha guidato la trasformazione Agile della divisione Consulting gestendo un budget annuo di $1M su 16 risorse con >97% CSAT, >80% billability, >95% retention e 50% YoY upsell."
+    en: "At Pivot88 in Vienna (Mar 2023 - Aug 2025), Federico managed a $1M annual consulting budget and 16 staff. Results: >97% CSAT, >80% billability, >95% retention, and 50% YoY upsell.",
+    de: "Bei Pivot88 in Wien (März 2023 - Aug 2025) steuerte Federico ein $1M-Jahresbudget für 16 Mitarbeitende. Ergebnisse: >97 % CSAT, >80 % Auslastung, >95 % Retention und 50 % YoY-Upsell.",
+    it: "In Pivot88 a Vienna (Mar 2023 - Ago 2025), Federico ha gestito un budget annuo di $1M e 16 risorse. Risultati: >97% CSAT, >80% billability, >95% retention e +50% upsell YoY."
   },
   scrapers: {
-    en: "Federico built two local automation pipelines: (1) Automated Job Searcher (job-collector) — a daily 19:30 Europe/Vienna Hermes cron job scraping LinkedIn, karriere.at, and Indeed into SQLite, scoring against targeting rules, and emailing a consolidated HTML digest with zero LLM token cost; and (2) Austrian Real Estate Scraper (Immo Scraper Studio) — monitoring Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien, and Ohne-Makler with cross-portal deduplication and 14/14 passing pytest tests.",
-    de: "Federico hat zwei lokale Automatisierungs-Pipelines entwickelt: (1) Automatisierte Jobsuche (job-collector) — ein täglicher 19:30-Uhr-Cron-Job für LinkedIn, karriere.at und Indeed mit SQLite-Deduplizierung, Regel-Scoring und HTML-E-Mail-Digest ohne LLM-Token-Kosten; sowie (2) Österreichischer Immobilien-Scraper (Immo Scraper Studio) — für Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien und Ohne-Makler mit portalübergreifender Deduplizierung und 14/14 bestandenen pytest-Tests.",
-    it: "Federico ha realizzato due pipeline locali: (1) Ricerca Lavoro Automatizzata (job-collector) — cron giornaliero alle 19:30 (Vienna) che raccoglie annunci da LinkedIn, karriere.at e Indeed in SQLite con scoring a regole e digest HTML a costo zero di token; e (2) Scraper Immobiliare Austria (Immo Scraper Studio) — monitor multi-portale su Willhaben, ImmoScout24, Immowelt, Der Standard Immobilien e Ohne-Makler con deduplicazione cross-portale e 14/14 test pytest superati."
+    en: "Federico built two local Python scrapers: Job Collector (daily 19:30 cron for LinkedIn, karriere.at, and Indeed with SQLite scoring and email digests) and Immo Scraper Studio (tracks 5 Austrian property portals with cross-portal deduplication and 14/14 passing pytest tests).",
+    de: "Federico entwickelte zwei lokale Python-Scraper: Job Collector (täglicher 19:30-Cron für LinkedIn, karriere.at und Indeed mit SQLite-Scoring und E-Mail-Digest) und Immo Scraper Studio (5 österreichische Immobilienportale mit Deduplizierung und 14/14 bestandenen Tests).",
+    it: "Federico ha realizzato due scraper locali in Python: Job Collector (cron giornaliero alle 19:30 su LinkedIn, karriere.at e Indeed con scoring SQLite e digest email) e Immo Scraper Studio (5 portali immobiliari austriaci con deduplicazione e 14/14 test superati)."
   },
   creds: {
-    en: "Certifications: Certified Scrum Master (CSM), Certified Scrum Product Owner (CSPO), and ISTQB Foundations. Languages: Italian (native), English (bilingual), German (B1), Hungarian (A2). Education: Bachelor Degree Business Administration at MCI Innsbruck (August 2025 – September 2028, forecasted graduation) and High School Diploma at Gregorio Ricci Curbastro High, Lugo (September 2005 – July 2010).",
-    de: "Zertifizierungen: Certified Scrum Master (CSM), Certified Scrum Product Owner (CSPO) und ISTQB Foundations. Sprachen: Italienisch (Muttersprache), Englisch (zweisprachig), Deutsch (B1), Ungarisch (A2). Ausbildung: Bachelorstudium Business Administration am MCI Innsbruck (August 2025 – September 2028, voraussichtlicher Abschluss) und Matura am Gregorio Ricci Curbastro High, Lugo (September 2005 – Juli 2010).",
-    it: "Certificazioni: Certified Scrum Master (CSM), Certified Scrum Product Owner (CSPO) e ISTQB Foundations. Lingue: Italiano (madrelingua), Inglese (bilingue), Tedesco (B1), Ungherese (A2). Formazione: Laurea Triennale in Business Administration presso MCI Innsbruck (Agosto 2025 – Settembre 2028, laurea prevista) e Diploma al Liceo Gregorio Ricci Curbastro, Lugo (Settembre 2005 – Luglio 2010)."
+    en: "Certifications: CSM, CSPO, and ISTQB Foundations. Languages: Italian (native), English (bilingual), German (B1), Hungarian (A2). Education: BBA at MCI Innsbruck (Aug 2025 - Sep 2028).",
+    de: "Zertifizierungen: CSM, CSPO und ISTQB Foundations. Sprachen: Italienisch (Muttersprache), Englisch (zweisprachig), Deutsch (B1), Ungarisch (A2). Studium: BBA am MCI Innsbruck (Aug 2025 - Sep 2028).",
+    it: "Certificazioni: CSM, CSPO e ISTQB Foundations. Lingue: Italiano (madrelingua), Inglese (bilingue), Tedesco (B1), Ungherese (A2). Formazione: BBA presso MCI Innsbruck (Ago 2025 - Set 2028)."
   },
   tcs: {
-    en: "Before Pivot88 and Scientific Games, Federico was Lead Instructional Designer at Tricentis GmbH in Vienna (April 2018 – June 2022; Scrum Master/PO across EMEA, APAC, AMS; CSOD & Teachable LMS) and Service Delivery Manager at Tata Consultancy Services in Budapest (January 2016 – March 2018; 50-person multicultural team across two European locations).",
-    de: "Vor Pivot88 und Scientific Games war Federico Lead Instructional Designer bei der Tricentis GmbH in Wien (April 2018 – Juni 2022; Scrum Master/PO in EMEA, APAC, AMS; CSOD & Teachable LMS) sowie Service Delivery Manager bei Tata Consultancy Services in Budapest (Januar 2016 – März 2018; 50-köpfiges multikulturelles Team an zwei europäischen Standorten).",
-    it: "Prima di Pivot88 e Scientific Games, Federico è stato Lead Instructional Designer in Tricentis GmbH a Vienna (Aprile 2018 – Giugno 2022; Scrum Master/PO tra EMEA, APAC e AMS; LMS CSOD e Teachable) e Service Delivery Manager in Tata Consultancy Services a Budapest (Gennaio 2016 – Marzo 2018; team multiculturale di 50 persone su due sedi europee)."
+    en: "Earlier roles: Lead Instructional Designer at Tricentis Vienna (2018-2022, Scrum Master/PO across EMEA, APAC, AMS; CSOD & Teachable LMS) and Service Delivery Manager at TCS Budapest (2016-2018, 50-person team across 2 European hubs).",
+    de: "Frühere Rollen: Lead Instructional Designer bei Tricentis Wien (2018-2022, Scrum Master/PO für EMEA, APAC, AMS; CSOD & Teachable LMS) und Service Delivery Manager bei TCS Budapest (2016-2018, 50-köpfiges Team an 2 Standorten).",
+    it: "Ruoli precedenti: Lead Instructional Designer in Tricentis Vienna (2018-2022, Scrum Master/PO su EMEA, APAC, AMS; LMS CSOD e Teachable) e Service Delivery Manager in TCS Budapest (2016-2018, team di 50 persone su 2 sedi europee)."
   },
   fallback: {
-    en: "Grounded CV summary: Federico Tassinari is an Application Manager & Atlassian Administrator in Vienna (taxus91@gmail.com, +43 6609498486) specializing in Jira Data Center, Confluence Cloud, Cloud migrations, Atlassian Forge apps, ScriptRunner, Backbone Sync, REST APIs, and local Python automation pipelines.",
-    de: "CV-Zusammenfassung: Federico Tassinari ist Application Manager & Atlassian Administrator in Wien (taxus91@gmail.com, +43 6609498486) mit Schwerpunkt auf Jira Data Center, Confluence Cloud, Cloud-Migrationen, Atlassian-Forge-Apps, ScriptRunner, Backbone Sync, REST-APIs und lokalen Python-Automatisierungen.",
-    it: "Riepilogo CV: Federico Tassinari è Application Manager & Amministratore Atlassian a Vienna (taxus91@gmail.com, +43 6609498486), specializzato in Jira Data Center, Confluence Cloud, migrazioni Cloud, app Atlassian Forge, ScriptRunner, Backbone Sync, REST API e automazioni Python."
+    en: "Federico Tassinari is an Atlassian Application Manager in Vienna (taxus91@gmail.com, +43 6609498486). He works on Jira Cloud, Confluence Cloud, migrations, Forge apps, ScriptRunner, Backbone Sync, REST APIs, and Python automations.",
+    de: "Federico Tassinari ist Atlassian Application Manager in Wien (taxus91@gmail.com, +43 6609498486). Schwerpunkte: Jira Cloud, Confluence Cloud, Migrationen, Forge-Apps, ScriptRunner, Backbone Sync, REST-APIs und Python-Automatisierungen.",
+    it: "Federico Tassinari è Atlassian Application Manager a Vienna (taxus91@gmail.com, +43 6609498486). Si occupa di Jira Cloud, Confluence Cloud, migrazioni, app Forge, ScriptRunner, Backbone Sync, REST API e automazioni Python."
   }
 };
 
@@ -1202,7 +1207,7 @@ function renderFullCvModal() {
       return `
       <div style="padding-bottom:0.9rem;border-bottom:1px solid var(--border-hairline);">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;">
-          <strong style="font-size:0.92rem;">${title} — ${r.company}, ${city}</strong>
+          <strong style="font-size:0.92rem;">${title} | ${r.company}, ${city}</strong>
           <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">${period}</span>
         </div>
         <ul class="role-bullets">
@@ -1440,7 +1445,7 @@ function renderFeaturedCaseStudies() {
       <a href="case-study.html?slug=${encodeURIComponent(cs.slug)}" class="surface-card project-card project-card-link cs-card">
         <div>
           <div class="card-thumb">
-            <img src="${cs.screenshot}" alt="${cs.title}" loading="lazy" />
+            <img src="${cs.screenshot}" alt="${cs.title}" width="1280" height="820" loading="lazy" decoding="async" />
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
             <span class="mono" style="font-size:0.68rem;color:var(--accent-primary);font-weight:600;">${cs.focusArea || cs.platform}</span>
